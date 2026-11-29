@@ -10,17 +10,22 @@
 import type { Post } from "@/lib/journal";
 import g_acropolis_tickets_athens_guide from "@/content/guides/acropolis-tickets-athens-guide";
 import g_ajanta_ellora_caves_guide from "@/content/guides/ajanta-ellora-caves-guide";
+import g_amber_fort_jaipur_guide from "@/content/guides/amber-fort-jaipur-guide";
 import g_angkor_wat_sunrise_tickets_guide from "@/content/guides/angkor-wat-sunrise-tickets-guide";
+import g_bayon_ta_prohm_angkor_thom_guide from "@/content/guides/bayon-ta-prohm-angkor-thom-guide";
 import g_best_time_to_visit_varanasi from "@/content/guides/best-time-to-visit-varanasi";
 import g_bhutan_black_necked_crane_festival_2026 from "@/content/guides/bhutan-black-necked-crane-festival-2026";
 import g_bodh_gaya_mahabodhi_temple_guide from "@/content/guides/bodh-gaya-mahabodhi-temple-guide";
 import g_borobudur_temple_climb_tickets_guide from "@/content/guides/borobudur-temple-climb-tickets-guide";
+import g_bukhara_travel_guide from "@/content/guides/bukhara-travel-guide";
 import g_buying_banarasi_silk_saree_varanasi from "@/content/guides/buying-banarasi-silk-saree-varanasi";
 import g_chhath_puja_varanasi_2026 from "@/content/guides/chhath-puja-varanasi-2026";
 import g_colosseum_tickets_rome_guide from "@/content/guides/colosseum-tickets-rome-guide";
+import g_cusco_travel_guide from "@/content/guides/cusco-travel-guide";
 import g_dev_deepawali_2026_varanasi_guide from "@/content/guides/dev-deepawali-2026-varanasi-guide";
 import g_diwali_in_varanasi_2026 from "@/content/guides/diwali-in-varanasi-2026";
 import g_durga_puja_kolkata_2026_guide from "@/content/guides/durga-puja-kolkata-2026-guide";
+import g_fatehpur_sikri_guide from "@/content/guides/fatehpur-sikri-guide";
 import g_fes_medina_guide from "@/content/guides/fes-medina-guide";
 import g_ganga_aarti_timings_varanasi from "@/content/guides/ganga-aarti-timings-varanasi";
 import g_golden_temple_amritsar_guide from "@/content/guides/golden-temple-amritsar-guide";
@@ -62,23 +67,29 @@ import g_varanasi_ghats_guide from "@/content/guides/varanasi-ghats-guide";
 import g_varanasi_in_winter from "@/content/guides/varanasi-in-winter";
 import g_varanasi_street_food_guide from "@/content/guides/varanasi-street-food-guide";
 import g_varanasi_sunrise_boat_ride_guide from "@/content/guides/varanasi-sunrise-boat-ride-guide";
+import g_victoria_memorial_old_calcutta_guide from "@/content/guides/victoria-memorial-old-calcutta-guide";
 import g_wadi_rum_desert_camp_guide from "@/content/guides/wadi-rum-desert-camp-guide";
 import g_where_to_stay_in_varanasi from "@/content/guides/where-to-stay-in-varanasi";
 
 export const dailyPosts: Post[] = [
   g_acropolis_tickets_athens_guide,
   g_ajanta_ellora_caves_guide,
+  g_amber_fort_jaipur_guide,
   g_angkor_wat_sunrise_tickets_guide,
+  g_bayon_ta_prohm_angkor_thom_guide,
   g_best_time_to_visit_varanasi,
   g_bhutan_black_necked_crane_festival_2026,
   g_bodh_gaya_mahabodhi_temple_guide,
   g_borobudur_temple_climb_tickets_guide,
+  g_bukhara_travel_guide,
   g_buying_banarasi_silk_saree_varanasi,
   g_chhath_puja_varanasi_2026,
   g_colosseum_tickets_rome_guide,
+  g_cusco_travel_guide,
   g_dev_deepawali_2026_varanasi_guide,
   g_diwali_in_varanasi_2026,
   g_durga_puja_kolkata_2026_guide,
+  g_fatehpur_sikri_guide,
   g_fes_medina_guide,
   g_ganga_aarti_timings_varanasi,
   g_golden_temple_amritsar_guide,
@@ -120,6 +131,7 @@ export const dailyPosts: Post[] = [
   g_varanasi_in_winter,
   g_varanasi_street_food_guide,
   g_varanasi_sunrise_boat_ride_guide,
+  g_victoria_memorial_old_calcutta_guide,
   g_wadi_rum_desert_camp_guide,
   g_where_to_stay_in_varanasi,
 ];
