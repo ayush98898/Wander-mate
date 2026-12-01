@@ -7,7 +7,7 @@ import { Reveal } from "@/components/site/reveal";
 import { Btn } from "@/components/site/ui";
 import { experiences, feelings } from "@/lib/content";
 import { cn } from "@/lib/utils";
-import { pageMeta } from "@/lib/seo";
+import { abs, breadcrumbs, JsonLd, ORG_ID, pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "Varanasi Experiences: Boats, Aarti & Food Walks",
@@ -20,8 +20,32 @@ const feelingLabel = Object.fromEntries(feelings.map((f) => [f.id, f.label]));
 const sorted = [...experiences].sort((a, b) => a.time.localeCompare(b.time));
 
 export default function ExperiencesPage() {
+  const schema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "Varanasi experiences by WanderMate",
+      url: abs("/experiences"),
+      itemListElement: sorted.map((e, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "TouristTrip",
+          name: e.title,
+          description: e.body,
+          url: abs(`/experiences#${e.slug}`),
+          image: abs(e.image),
+          touristType: e.feelings.map((f) => feelingLabel[f]),
+          provider: { "@id": ORG_ID },
+          itinerary: { "@type": "Place", name: "Varanasi, India" },
+        },
+      })),
+    },
+    breadcrumbs([["Experiences", "/experiences"]]),
+  ];
   return (
     <>
+      <JsonLd data={schema} />
       <PageHero
         image="/images/aarti-priest.jpg"
         label="Experiences · from 04:30 to midnight"

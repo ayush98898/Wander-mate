@@ -10,7 +10,9 @@
 
 import type { Metadata } from "next";
 
+import { brandSummary } from "@/lib/brand";
 import { site } from "@/lib/content";
+import { packages } from "@/lib/packages";
 
 /** Absolute URL on the site (site.url comes from NEXT_PUBLIC_SITE_URL). */
 export const abs = (path = "/") => new URL(path, site.url).toString();
@@ -86,10 +88,13 @@ export function organization() {
     "@type": "TravelAgency",
     "@id": ORG_ID,
     name: site.name,
+    alternateName: ["WanderMate Varanasi", "Wander Mate", "wandermate.in"],
     url: abs("/"),
     logo: abs("/images/logo-mark.png"),
     image: abs("/images/hero-ghats.jpg"),
-    description: site.description,
+    description: brandSummary,
+    disambiguatingDescription: site.description,
+    foundingLocation: { "@type": "City", name: "Varanasi", sameAs: "https://www.wikidata.org/wiki/Q80484" },
     slogan: "Feel the centuries.",
     telephone: `+${site.whatsapp}`,
     email: site.email,
@@ -103,8 +108,8 @@ export function organization() {
       addressCountry: "IN",
     },
     geo: { "@type": "GeoCoordinates", latitude: 25.3176, longitude: 82.9739 },
-    areaServed: ["India", "Nepal", "Sri Lanka", "Bhutan", "Cambodia", "Indonesia", "Japan", "Türkiye", "Jordan", "Egypt", "Morocco", "Uzbekistan", "Peru", "Greece", "Italy", "Thailand"],
-    knowsAbout: ["Heritage travel", "Cultural tourism", "Varanasi", "Ganga Aarti", "Pilgrimage tours", "Festivals of India"],
+    areaServed: [{ "@type": "City", name: "Varanasi", alternateName: ["Kashi", "Banaras"], sameAs: "https://www.wikidata.org/wiki/Q80484" }, "India", "Nepal", "Sri Lanka", "Bhutan", "Cambodia", "Indonesia", "Japan", "Türkiye", "Jordan", "Egypt", "Morocco", "Uzbekistan", "Peru", "Greece", "Italy", "Thailand"],
+    knowsAbout: ["Varanasi tours", "Kashi Vishwanath Temple", "Ganga Aarti", "The ghats of Varanasi", "Dev Deepawali", "Sarnath", "Banarasi silk", "Heritage travel", "Cultural tourism", "Pilgrimage tours", "Festivals of India"],
     founder: [
       { "@type": "Person", name: "Ayush Singh", jobTitle: "Co-founder" },
       { "@type": "Person", name: "Ritesh Singh", jobTitle: "Co-founder" },
@@ -113,11 +118,10 @@ export function organization() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Varanasi tours",
-      itemListElement: [
-        { "@type": "Offer", itemOffered: { "@type": "TouristTrip", name: "Kashi in Four Days", url: abs("/packages/kashi-in-four-days") } },
-        { "@type": "Offer", itemOffered: { "@type": "TouristTrip", name: "Banaras Unfiltered", url: abs("/packages/banaras-unfiltered") } },
-        { "@type": "Offer", itemOffered: { "@type": "TouristTrip", name: "Dev Deepawali 2026", url: abs("/packages/dev-deepawali-2026") } },
-      ],
+      itemListElement: packages.map((p) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "TouristTrip", name: p.name, description: p.seo.description, url: abs(`/packages/${p.slug}`) },
+      })),
     },
     contactPoint: {
       "@type": "ContactPoint",

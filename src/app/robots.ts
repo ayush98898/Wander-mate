@@ -10,7 +10,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "*", allow: "/" },
       // Search and AI answer engines, named so it is clear they are welcome to read and cite the site.
       {
-        userAgent: ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Applebot-Extended", "CCBot"],
+        userAgent: ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Applebot", "Applebot-Extended", "Perplexity-User", "DuckAssistBot", "Amazonbot", "MistralAI-User", "meta-externalagent", "CCBot"],
         allow: "/",
       },
     ],

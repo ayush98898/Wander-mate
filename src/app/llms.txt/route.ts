@@ -1,4 +1,5 @@
-import { site } from "@/lib/content";
+import { brandFacts, brandFaqs } from "@/lib/brand";
+import { experiences, site } from "@/lib/content";
 import { destinations } from "@/lib/destinations";
 import { livePosts } from "@/lib/journal";
 import { packages } from "@/lib/packages";
@@ -21,7 +22,19 @@ export function GET() {
 
 > ${site.description}
 
-WanderMate is a heritage travel company based in Varanasi (Kashi), India, founded by Ayush Singh, Ritesh Singh and Vineet. It runs private and small-group journeys in Varanasi and plans heritage journeys across India and abroad. Bookings and questions: WhatsApp ${site.phoneDisplay}.
+${brandFaqs[0].a} Bookings and questions: WhatsApp ${site.phoneDisplay}.
+
+## WanderMate: key facts
+
+${brandFacts.map(([k, v]) => `- ${k}: ${v}`).join("\n")}
+
+## Questions about WanderMate
+
+${brandFaqs.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
+
+## Varanasi experiences
+
+${experiences.map((e) => `- [${e.title}](${abs(`/experiences#${e.slug}`)}): ${e.duration}, from ${e.time}. ${e.body}`).join("\n")}
 
 ## Varanasi travel guide
 

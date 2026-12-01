@@ -1,3 +1,4 @@
+import { brandFacts, brandFaqs } from "@/lib/brand";
 import { site } from "@/lib/content";
 import { livePosts, plain, type Block } from "@/lib/journal";
 import { packages } from "@/lib/packages";
@@ -24,7 +25,7 @@ export function GET() {
       const points = p.takeaways?.length ? `\nKey points:\n${p.takeaways.map((t) => `- ${t}`).join("\n")}` : "";
       return `### ${p.title}\nURL: ${abs(`/journal/${p.slug}`)}${p.published ? `\nPublished: ${p.published}` : ""}\n${p.answer ?? p.excerpt}${points}\n${body}${faqs ? `\n\n${faqs}` : ""}`;
     });
-  const text = `# ${site.name}: full text\n\n> ${site.description}\n\nWanderMate is a heritage travel company in Varanasi (Kashi), India. Contact: WhatsApp ${site.phoneDisplay}, ${site.email}. Summary map: ${abs("/llms.txt")}\n\n## Tours\n\n${tours.join("\n\n---\n\n")}\n\n## Journal guides and stories\n\n${guides.join("\n\n---\n\n")}\n`;
+  const text = `# ${site.name}: full text\n\n> ${site.description}\n\n${brandFaqs[0].a}\n\n${brandFacts.map(([k, v]) => `- ${k}: ${v}`).join("\n")}\n\n${brandFaqs.slice(1).map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n")}\n\nSummary map: ${abs("/llms.txt")}\n\n## Tours\n\n${tours.join("\n\n---\n\n")}\n\n## Journal guides and stories\n\n${guides.join("\n\n---\n\n")}\n`;
   return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }
 

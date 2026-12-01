@@ -73,8 +73,8 @@ export default function Home() {
             Feel the <em>centuries.</em>
           </SplitHeading>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-bone/85 md:text-xl">
-            Heritage and cultural journeys across India and the world — temples, rituals, crafts and festivals, with the
-            people who keep them alive.
+            WanderMate is a heritage travel company from Varanasi: private and small-group tours of Kashi&apos;s ghats, temples
+            and the Ganga Aarti, and cultural journeys across India and the world, with the people who keep them alive.
           </p>
           <div className="mt-10">
             <HeroSearch />

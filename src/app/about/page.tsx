@@ -5,6 +5,7 @@ import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/site/reveal";
 import { SplitHeading } from "@/components/site/split-heading";
 import { Btn, Eyebrow } from "@/components/site/ui";
+import { brandFacts, brandFaqs } from "@/lib/brand";
 import { approach, site, team, whyKashi } from "@/lib/content";
 import { abs, breadcrumbs, JsonLd, ORG_ID, pageMeta } from "@/lib/seo";
 
@@ -34,6 +35,11 @@ export default function AboutPage() {
               worksFor: { "@id": ORG_ID },
               homeLocation: { "@type": "Place", name: "Varanasi, India" },
             })),
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: brandFaqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
           },
           breadcrumbs([["About", "/about"]]),
         ]}
@@ -143,6 +149,34 @@ export default function AboutPage() {
             <Btn href={site.instagram} variant="line">
               {site.instagramHandle}
             </Btn>
+          </div>
+        </div>
+      </section>
+
+      {/* WanderMate in brief: the plain facts, in the words every page and file uses. */}
+      <section className="py-24 md:py-32">
+        <div className="wrap">
+          <Eyebrow index="05" className="text-smoke">
+            In brief
+          </Eyebrow>
+          <h2 className="display mt-6 text-5xl md:text-7xl">
+            WanderMate <em>in brief</em>
+          </h2>
+          <dl className="mt-12 grid gap-px bg-ink/15 sm:grid-cols-2 lg:grid-cols-3">
+            {brandFacts.map(([k, v]) => (
+              <div key={k} className="bg-bone p-6">
+                <dt className="label text-smoke">{k}</dt>
+                <dd className="mt-2 font-display text-2xl">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-16 divide-y divide-ink/15 border-y border-ink/15">
+            {brandFaqs.map((f) => (
+              <div key={f.q} className="grid gap-4 py-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+                <h3 className="font-display text-2xl leading-snug md:text-3xl">{f.q}</h3>
+                <p className="text-lg leading-relaxed text-ink-2">{f.a}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
