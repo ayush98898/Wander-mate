@@ -40,6 +40,7 @@ export function Footer() {
             <p className="label text-bone/45">Discover</p>
             <ul className="mt-5 space-y-2.5">
               {[
+                ["/varanasi-travel-guide", "Varanasi travel guide"],
                 ["/experiences", "Experiences"],
                 ["/journal", "Journal"],
                 ["/about", "About WanderMate"],

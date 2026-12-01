@@ -23,6 +23,10 @@ export function GET() {
 
 WanderMate is a heritage travel company based in Varanasi (Kashi), India, founded by Ayush Singh, Ritesh Singh and Vineet. It runs private and small-group journeys in Varanasi and plans heritage journeys across India and abroad. Bookings and questions: WhatsApp ${site.phoneDisplay}.
 
+## Varanasi travel guide
+
+- [Varanasi travel guide](${abs("/varanasi-travel-guide")}): best time, how many days, how to reach, where to stay, Ganga Aarti timings, ghats, temples, food and day trips, each answered briefly with a link to the full guide.
+
 ## Varanasi tours
 
 ${tours.join("\n")}

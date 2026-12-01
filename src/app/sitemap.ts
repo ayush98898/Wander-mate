@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page("/", 1, "/images/hero-ghats.jpg", "weekly"),
     page("/journeys", 0.9, "/images/temple-tree.jpg", "weekly"),
+    page("/varanasi-travel-guide", 0.9, "/images/hero-ghats.jpg", "weekly"),
     page("/destinations", 0.8, "/images/ghats-panorama.jpg"),
     page("/experiences", 0.7, "/images/aarti-priest.jpg"),
     page("/journal", 0.7, "/images/priest-river.jpg", "weekly"),

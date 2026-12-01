@@ -193,8 +193,8 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
                   Before you go to <em>{d.name}</em>
                 </h2>
               </div>
-              <Btn href="/journal" variant="line">
-                All guides
+              <Btn href={d.slug === "kashi" ? "/varanasi-travel-guide" : "/journal"} variant="line">
+                {d.slug === "kashi" ? "Varanasi travel guide" : "All guides"}
               </Btn>
             </div>
             <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">

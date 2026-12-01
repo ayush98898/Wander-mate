@@ -16,7 +16,7 @@ export async function GET(req: Request) {
   }
   const today = todayIST();
   const fresh = livePosts().filter((p) => p.published === today || p.updated === today);
-  const urlList = [...fresh.map((p) => abs(`/journal/${p.slug}`)), abs("/journal"), abs("/"), abs("/sitemap.xml")];
+  const urlList = [...fresh.map((p) => abs(`/journal/${p.slug}`)), abs("/journal"), abs("/varanasi-travel-guide"), abs("/"), abs("/sitemap.xml")];
   const host = new URL(abs("/")).host;
   const res = await fetch("https://api.indexnow.org/indexnow", {
     method: "POST",
