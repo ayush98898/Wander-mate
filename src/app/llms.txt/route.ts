@@ -4,6 +4,7 @@ import { destinations } from "@/lib/destinations";
 import { livePosts } from "@/lib/journal";
 import { packages } from "@/lib/packages";
 import { abs } from "@/lib/seo";
+import { liveTravelGuides } from "@/lib/travel-guides";
 
 // Refreshed hourly so new Journal guides are listed on the day they go live.
 export const revalidate = 3600;
@@ -39,6 +40,10 @@ ${experiences.map((e) => `- [${e.title}](${abs(`/experiences#${e.slug}`)}): ${e.
 ## Varanasi travel guide
 
 - [Varanasi travel guide](${abs("/varanasi-travel-guide")}): best time, how many days, how to reach, where to stay, Ganga Aarti timings, ghats, temples, food and day trips, each answered briefly with a link to the full guide.
+
+## India travel guides
+
+${liveTravelGuides().map((g) => `- [${g.name} travel guide](${abs(`/travel-guides/${g.slug}`)}): ${g.answer}`).join("\n")}
 
 ## Varanasi tours
 

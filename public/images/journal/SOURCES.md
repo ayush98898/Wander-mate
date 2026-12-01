@@ -156,3 +156,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | cusco-pachacuti-statue.jpg | https://www.pexels.com/photo/27349434/ |
 | bukhara-minaret-brickwork.jpg | https://www.pexels.com/photo/19473668/ |
 | amber-fort-from-maota.jpg | https://www.pexels.com/photo/19446858/ |
+| jaipur-hawa-mahal-facade.jpg | https://www.pexels.com/photo/29002477/ |
+| jaipur-jal-mahal-sunset.jpg | https://www.pexels.com/photo/14337670/ |
+| jaipur-city-palace-blue-room.jpg | https://www.pexels.com/photo/19195961/ |
+| jaipur-albert-hall.jpg | https://www.pexels.com/photo/19149596/ |

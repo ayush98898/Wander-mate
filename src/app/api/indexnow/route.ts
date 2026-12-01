@@ -1,6 +1,7 @@
 import { INDEXNOW_KEY } from "@/lib/indexnow";
 import { livePosts, todayIST } from "@/lib/journal";
 import { abs } from "@/lib/seo";
+import { liveTravelGuides } from "@/lib/travel-guides";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +17,8 @@ export async function GET(req: Request) {
   }
   const today = todayIST();
   const fresh = livePosts().filter((p) => p.published === today || p.updated === today);
-  const urlList = [...fresh.map((p) => abs(`/journal/${p.slug}`)), abs("/journal"), abs("/varanasi-travel-guide"), abs("/"), abs("/sitemap.xml")];
+  const freshPlaces = liveTravelGuides().filter((g) => g.published === today || g.updated === today);
+  const urlList = [...fresh.map((p) => abs(`/journal/${p.slug}`)), ...freshPlaces.map((g) => abs(`/travel-guides/${g.slug}`)), abs("/travel-guides"), abs("/journal"), abs("/varanasi-travel-guide"), abs("/"), abs("/sitemap.xml")];
   const host = new URL(abs("/")).host;
   const res = await fetch("https://api.indexnow.org/indexnow", {
     method: "POST",

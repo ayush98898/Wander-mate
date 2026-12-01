@@ -8,6 +8,7 @@ import { livePosts } from "@/lib/journal";
 import { journeys } from "@/lib/journeys";
 import { packages } from "@/lib/packages";
 import { abs } from "@/lib/seo";
+import { liveTravelGuides } from "@/lib/travel-guides";
 
 /** Every public page, with its lead photograph so images can be indexed too. */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -25,6 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/", 1, "/images/hero-ghats.jpg", "weekly"),
     page("/journeys", 0.9, "/images/temple-tree.jpg", "weekly"),
     page("/varanasi-travel-guide", 0.9, "/images/hero-ghats.jpg", "weekly"),
+    page("/travel-guides", 0.8, "/images/hero-ghats.jpg", "weekly"),
+    ...liveTravelGuides().map((g) => ({ ...page(`/travel-guides/${g.slug}`, 0.8, g.image), lastModified: new Date(g.updated ?? g.published) })),
     page("/destinations", 0.8, "/images/ghats-panorama.jpg"),
     page("/experiences", 0.7, "/images/aarti-priest.jpg"),
     page("/journal", 0.7, "/images/priest-river.jpg", "weekly"),

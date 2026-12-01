@@ -3,6 +3,7 @@ import { site } from "@/lib/content";
 import { livePosts, plain, type Block } from "@/lib/journal";
 import { packages } from "@/lib/packages";
 import { abs } from "@/lib/seo";
+import { liveTravelGuides } from "@/lib/travel-guides";
 
 // Refreshed hourly so new guides are included on the day they go live.
 export const revalidate = 3600;
@@ -25,7 +26,13 @@ export function GET() {
       const points = p.takeaways?.length ? `\nKey points:\n${p.takeaways.map((t) => `- ${t}`).join("\n")}` : "";
       return `### ${p.title}\nURL: ${abs(`/journal/${p.slug}`)}${p.published ? `\nPublished: ${p.published}` : ""}\n${p.answer ?? p.excerpt}${points}\n${body}${faqs ? `\n\n${faqs}` : ""}`;
     });
-  const text = `# ${site.name}: full text\n\n> ${site.description}\n\n${brandFaqs[0].a}\n\n${brandFacts.map(([k, v]) => `- ${k}: ${v}`).join("\n")}\n\n${brandFaqs.slice(1).map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n")}\n\nSummary map: ${abs("/llms.txt")}\n\n## Tours\n\n${tours.join("\n\n---\n\n")}\n\n## Journal guides and stories\n\n${guides.join("\n\n---\n\n")}\n`;
+  const places = liveTravelGuides().map((g) => {
+    const glance = g.glance.map((f) => `- ${f.k}: ${f.v}`).join("\n");
+    const qa = [...g.questions, ...(g.faqs ?? [])].map((f) => `Q: ${f.q}\nA: ${plain(f.a)}`).join("\n");
+    const body = g.body.map(blockToText).filter(Boolean).join("\n");
+    return `### ${g.name} travel guide\nURL: ${abs(`/travel-guides/${g.slug}`)}\nUpdated: ${g.updated ?? g.published}\n${g.answer}\n\n${glance}\n\n${qa}\n${body}`;
+  });
+  const text = `# ${site.name}: full text\n\n> ${site.description}\n\n${brandFaqs[0].a}\n\n${brandFacts.map(([k, v]) => `- ${k}: ${v}`).join("\n")}\n\n${brandFaqs.slice(1).map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n")}\n\nSummary map: ${abs("/llms.txt")}\n\n## Tours\n\n${tours.join("\n\n---\n\n")}\n\n## India travel guides\n\n${places.join("\n\n---\n\n")}\n\n## Journal guides and stories\n\n${guides.join("\n\n---\n\n")}\n`;
   return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }
 

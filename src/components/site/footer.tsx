@@ -41,6 +41,7 @@ export function Footer() {
             <ul className="mt-5 space-y-2.5">
               {[
                 ["/varanasi-travel-guide", "Varanasi travel guide"],
+                ["/travel-guides", "India travel guides"],
                 ["/experiences", "Experiences"],
                 ["/journal", "Journal"],
                 ["/about", "About WanderMate"],
