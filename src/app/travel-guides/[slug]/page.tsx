@@ -67,8 +67,28 @@ export default async function TravelGuidePage({ params }: { params: Promise<{ sl
         name: g.name,
         ...(g.altNames?.length && { alternateName: g.altNames }),
         containedInPlace: { "@type": "State", name: g.state, containedInPlace: { "@type": "Country", name: "India" } },
+        includesAttraction: g.topPlaces.map((t) => ({ "@type": "TouristAttraction", name: t.name })),
       },
       citation: g.sources.map((c) => ({ "@type": "CreativeWork", name: c.name, url: c.url })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "@id": `${url}#top-places`,
+      name: `Top 10 places to visit in ${g.name}`,
+      numberOfItems: g.topPlaces.length,
+      itemListOrder: "https://schema.org/ItemListOrderAscending",
+      itemListElement: g.topPlaces.map((t, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "TouristAttraction",
+          name: t.name,
+          description: plain(t.line),
+          ...(t.image && { image: abs(t.image) }),
+          containedInPlace: { "@type": "City", name: g.name },
+        },
+      })),
     },
     {
       "@context": "https://schema.org",
@@ -118,11 +138,17 @@ export default async function TravelGuidePage({ params }: { params: Promise<{ sl
               <nav aria-label="In this guide" className="mt-8 hidden border-t border-ink/15 pt-5 lg:block">
                 <p className="label text-smoke">In this guide</p>
                 <ol className="mt-3 space-y-2">
-                  <li>
-                    <a href="#quick-answers" className="text-sm leading-snug text-ink-2 underline-offset-4 hover:text-ochre hover:underline">
-                      Quick answers
-                    </a>
-                  </li>
+                  {[
+                    ["highlights", "Highlights"],
+                    ["top-places", `Top 10 places in ${g.name}`],
+                    ["quick-answers", "Quick answers"],
+                  ].map(([id, label]) => (
+                    <li key={id}>
+                      <a href={`#${id}`} className="text-sm leading-snug text-ink-2 underline-offset-4 hover:text-ochre hover:underline">
+                        {label}
+                      </a>
+                    </li>
+                  ))}
                   {headings.map((h) => (
                     <li key={h.text}>
                       <a href={`#${headingId(h.text)}`} className="text-sm leading-snug text-ink-2 underline-offset-4 hover:text-ochre hover:underline">
@@ -140,6 +166,63 @@ export default async function TravelGuidePage({ params }: { params: Promise<{ sl
               <p className="label text-ochre">The short answer</p>
               <p className="mt-3 text-lg leading-relaxed text-ink">{g.answer}</p>
             </div>
+
+            {/* ---------- Highlights ---------- */}
+            <section aria-labelledby="highlights" className="mt-14 max-w-[68ch]">
+              <h2 id="highlights" className="display scroll-mt-28 text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.1]">
+                {g.name} <em>highlights</em>
+              </h2>
+              <p className="mt-3 text-ink-2">The moments not to miss.</p>
+              <ul className="mt-6 grid gap-x-8 border-t border-ink/15 sm:grid-cols-2">
+                {g.highlights.map((h) => (
+                  <li key={h} className="flex gap-3 border-b border-ink/12 py-4 leading-snug text-ink">
+                    <span aria-hidden className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-ochre" />
+                    <span>
+                      <RichText text={h} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {/* ---------- Top 10 places ---------- */}
+            <section aria-labelledby="top-places" className="mt-16">
+              <h2 id="top-places" className="display max-w-[68ch] scroll-mt-28 text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.1]">
+                Top {g.topPlaces.length} places to visit in <em>{g.name}</em>
+              </h2>
+              <ol className="mt-8 border-t border-ink/15">
+                {g.topPlaces.map((t, i) => (
+                  <li key={t.name} className="grid gap-6 border-b border-ink/12 py-8 md:grid-cols-[minmax(0,1fr)_14rem] md:gap-10">
+                    <div className="flex gap-5">
+                      <span className="display w-12 shrink-0 text-5xl leading-none text-ochre tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                      <div className="min-w-0">
+                        <p className="label text-smoke">{t.kind}</p>
+                        <h3 className="mt-1.5 font-display text-3xl leading-tight">{t.name}</h3>
+                        <p className="mt-3 leading-relaxed text-ink-2">
+                          <RichText text={t.line} />
+                        </p>
+                        <p className="label mt-4 text-smoke">
+                          Allow {t.time}
+                          {t.tip ? <span className="normal-case tracking-normal"> · {t.tip}</span> : null}
+                        </p>
+                      </div>
+                    </div>
+                    {t.image ? (
+                      <div className="relative aspect-[4/3] overflow-hidden bg-ink md:aspect-[4/5]">
+                        <Image
+                          src={t.image}
+                          alt={t.imageAlt ?? t.name}
+                          fill
+                          sizes="(min-width:768px) 14rem, 100vw"
+                          style={{ objectPosition: t.imagePosition }}
+                          className="object-cover"
+                        />
+                      </div>
+                    ) : null}
+                  </li>
+                ))}
+              </ol>
+            </section>
 
             {/* ---------- Quick answers ---------- */}
             <section aria-labelledby="quick-answers" className="mt-14 max-w-[68ch]">

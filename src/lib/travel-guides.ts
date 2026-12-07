@@ -28,6 +28,13 @@ export type TravelGuide = {
   imagePosition?: string;
   /** Six to eight key facts: best time, days needed, nearest airport, etc. */
   glance: { k: string; v: string }[];
+  /** Five to seven short "don't miss" moments that make the place, one line each (may use **bold**). */
+  highlights: string[];
+  /**
+   * The top 10 places to visit, in order of importance: name, what kind of place it is,
+   * one or two sentences on why it matters, and how long to allow. A photo where we have one.
+   */
+  topPlaces: { name: string; kind: string; line: string; time: string; tip?: string; image?: string; imageAlt?: string; imagePosition?: string }[];
   /** Eight to twelve questions people ask, each answered in two to four sentences. */
   questions: { q: string; a: string }[];
   /** The full guide: top sights, itineraries, food, where to stay, tips (Journal blocks). */

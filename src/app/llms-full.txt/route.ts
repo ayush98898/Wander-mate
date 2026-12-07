@@ -30,7 +30,9 @@ export function GET() {
     const glance = g.glance.map((f) => `- ${f.k}: ${f.v}`).join("\n");
     const qa = [...g.questions, ...(g.faqs ?? [])].map((f) => `Q: ${f.q}\nA: ${plain(f.a)}`).join("\n");
     const body = g.body.map(blockToText).filter(Boolean).join("\n");
-    return `### ${g.name} travel guide\nURL: ${abs(`/travel-guides/${g.slug}`)}\nUpdated: ${g.updated ?? g.published}\n${g.answer}\n\n${glance}\n\n${qa}\n${body}`;
+    const top = g.topPlaces.map((t, i) => `${i + 1}. ${t.name} (${t.kind}): ${plain(t.line)} Allow ${t.time}.`).join("\n");
+    const hl = g.highlights.map((h) => `- ${plain(h)}`).join("\n");
+    return `### ${g.name} travel guide\nURL: ${abs(`/travel-guides/${g.slug}`)}\nUpdated: ${g.updated ?? g.published}\n${g.answer}\n\n${glance}\n\nHighlights:\n${hl}\n\nTop ${g.topPlaces.length} places to visit in ${g.name}:\n${top}\n\n${qa}\n${body}`;
   });
   const text = `# ${site.name}: full text\n\n> ${site.description}\n\n${brandFaqs[0].a}\n\n${brandFacts.map(([k, v]) => `- ${k}: ${v}`).join("\n")}\n\n${brandFaqs.slice(1).map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n")}\n\nSummary map: ${abs("/llms.txt")}\n\n## Tours\n\n${tours.join("\n\n---\n\n")}\n\n## India travel guides\n\n${places.join("\n\n---\n\n")}\n\n## Journal guides and stories\n\n${guides.join("\n\n---\n\n")}\n`;
   return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
