@@ -27,6 +27,7 @@ export const nav = [
   { href: "/experiences", label: "Experiences", image: "/images/aarti-night.jpg" },
   { href: "/packages/banaras-unfiltered", label: "Solo Series", image: "/images/holi.jpg" },
   { href: "/journal", label: "Journal", image: "/images/priest-river.jpg" },
+  { href: "/travel-guides", label: "Travel guides", image: "/images/journal/jaipur-hawa-mahal-facade.jpg" },
   { href: "/about", label: "About", image: "/images/group.jpg" },
   { href: "/plan", label: "Plan a journey", image: "/images/river-clouds.jpg" },
 ];
