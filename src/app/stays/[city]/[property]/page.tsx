@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 
 import { BookingPanel } from "@/components/stays/booking-panel";
+import { ShortlistBar, ShortlistButton } from "@/components/stays/shortlist";
 import { SampleNotice, StaysBand, Tag } from "@/components/stays/ui";
 import { propertyBySlug } from "@/lib/stays/catalog";
 import { MEAL_PLANS, STAY_TYPES } from "@/lib/stays/labels";
@@ -40,6 +41,11 @@ export default async function PropertyPage({ params, searchParams }: Props) {
   const intParam = (v?: string) => (v && /^\d{1,2}$/.test(v) ? Number(v) : undefined);
   const chosenTier = p.tiers.find((t) => t.id === sp.tier)?.id ?? p.tiers[0]?.id;
   const keep = new URLSearchParams(Object.entries(sp).filter((e): e is [string, string] => typeof e[1] === "string" && e[0] !== "tier"));
+  const dateQuery = (() => {
+    const qs = new URLSearchParams();
+    for (const k of ["checkIn", "checkOut", "adults", "children"]) if (sp[k] && /^[\d-]{1,10}$/.test(sp[k]!)) qs.set(k, sp[k]!);
+    return qs.size ? `?${qs}` : "";
+  })();
   const tierHref = (id: string) => `?${new URLSearchParams([...keep, ["tier", id]])}#book`;
 
   const schema = [
@@ -92,8 +98,12 @@ export default async function PropertyPage({ params, searchParams }: Props) {
           {p.star_category ? <Tag>{p.star_category}-star</Tag> : null}
           {p.from_price ? <Tag>From {formatINR(p.from_price)} a night incl. taxes</Tag> : null}
         </div>
+        <div className="mt-6">
+          <ShortlistButton item={{ slug: p.slug, city: p.city_slug, name: p.name }} />
+        </div>
       </StaysBand>
       {p.sample_data ? <SampleNotice /> : null}
+      <ShortlistBar query={dateQuery} />
 
       {/* Gallery: the real rooms and views */}
       <section aria-label="Photos and video" className="bg-ink pb-2">

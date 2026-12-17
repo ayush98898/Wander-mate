@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 
 import { StaySearch } from "@/components/stays/search-bar";
+import { ShortlistBar } from "@/components/stays/shortlist";
 import { PackageCardView, PropertyCardView, StaysBand } from "@/components/stays/ui";
 import { activeCities, cityBySlug, packagesInCity, propertiesInCity } from "@/lib/stays/catalog";
+import { matchStays, parseStaySearch, rankForSearch } from "@/lib/stays/discovery";
 import { STAY_TYPES, TRIP_PURPOSES } from "@/lib/stays/labels";
 import { isYmd } from "@/lib/stays/money";
 import { abs, breadcrumbs, JsonLd, pageMeta } from "@/lib/seo";
@@ -32,7 +34,13 @@ export default async function CityPage({ params, searchParams }: Props) {
   if (!c) notFound();
   const type = sp.type && STAY_TYPES[sp.type] ? sp.type : undefined;
   const purpose = sp.purpose && TRIP_PURPOSES[sp.purpose] ? sp.purpose : undefined;
-  const [stays, packages, cities] = await Promise.all([propertiesInCity(c.id, { type, purpose }), packagesInCity(c.id), activeCities()]);
+  const [listed, packages, cities] = await Promise.all([propertiesInCity(c.id, { type, purpose }), packagesInCity(c.id), activeCities()]);
+  // With dates, each stay shows what this party would pay (the checkout total), bookable ones first.
+  const search = parseStaySearch(sp);
+  const matches = search && listed.length ? await matchStays(listed.map((s) => s.id), search) : null;
+  const stays = matches ? rankForSearch(listed, matches) : listed;
+  const open = matches ? stays.filter((s) => matches.get(s.id)?.ok) : stays;
+  const closed = matches ? stays.filter((s) => !matches.get(s.id)?.ok) : [];
 
   // Carry the guest's dates and party through to the property pages.
   const carry = new URLSearchParams();
@@ -88,19 +96,39 @@ export default async function CityPage({ params, searchParams }: Props) {
             <FilterRow label="Stay type" current={type} options={STAY_TYPES} href={(v) => filterHref("type", v)} />
             <FilterRow label="Trip" current={purpose} options={TRIP_PURPOSES} href={(v) => filterHref("purpose", v)} />
           </nav>
-          {stays.length ? (
+          {search ? (
+            <p className="mt-8 text-sm text-ink-2" aria-live="polite">
+              {open.length} of {stays.length} stay{stays.length === 1 ? "" : "s"} can take {search.adults} adult{search.adults > 1 ? "s" : ""}
+              {search.children ? ` and ${search.children} child${search.children > 1 ? "ren" : ""}` : ""} for your dates. Prices are the total for your stay, taxes
+              included, in the Stay tier.
+            </p>
+          ) : null}
+          {open.length ? (
             <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-              {stays.map((p) => (
-                <PropertyCardView key={p.id} p={p} query={query} />
+              {open.map((p) => (
+                <PropertyCardView key={p.id} p={p} query={query} match={matches?.get(p.id)} />
               ))}
             </div>
-          ) : (
+          ) : null}
+          {closed.length ? (
+            <div className="mt-16">
+              <h2 className="label text-smoke">Not available for your dates</h2>
+              <div className="mt-6 grid gap-x-8 gap-y-14 opacity-80 sm:grid-cols-2 lg:grid-cols-3">
+                {closed.map((p) => (
+                  <PropertyCardView key={p.id} p={p} query={query} match={matches?.get(p.id)} />
+                ))}
+              </div>
+            </div>
+          ) : null}
+          {stays.length ? null : (
             <p className="mt-12 text-ink-2">
               No stays match those filters. <Link href={`/stays/${c.slug}${query}`} className="ul">Show all stays</Link>
             </p>
           )}
         </div>
       </section>
+
+      <ShortlistBar query={query} />
 
       {areas.length ? (
         <section className="bg-paper py-16 md:py-24">

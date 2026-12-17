@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { ShortlistButton } from "@/components/stays/shortlist";
 import type { PackageCard, PropertyCard } from "@/lib/stays/catalog";
+import type { StayMatch } from "@/lib/stays/discovery";
 import { STAY_TYPES, TRIP_PURPOSES } from "@/lib/stays/labels";
 import { formatINR } from "@/lib/stays/money";
 
@@ -39,7 +41,7 @@ export function SampleNotice() {
   );
 }
 
-export function PropertyCardView({ p, query = "" }: { p: PropertyCard; query?: string }) {
+export function PropertyCardView({ p, query = "", match }: { p: PropertyCard; query?: string; match?: StayMatch | null }) {
   const img = p.media.find((m) => m.type === "image");
   return (
     <article className="group relative flex flex-col">
@@ -66,6 +68,17 @@ export function PropertyCardView({ p, query = "" }: { p: PropertyCard; query?: s
         {p.trip_purposes.length ? (
           <p className="mt-3 text-xs text-smoke">Good for: {p.trip_purposes.map((t) => TRIP_PURPOSES[t] ?? t).join(", ")}</p>
         ) : null}
+        {match?.ok ? (
+          <p className="mt-auto pt-4 text-sm">
+            <strong className="font-medium">{formatINR(match.total)}</strong> for {match.nights} night{match.nights > 1 ? "s" : ""}, taxes included
+            <span className="block text-xs text-smoke">
+              {match.rooms > 1 ? `${match.rooms} × ` : ""}
+              {match.roomName}, {match.planName} · {match.instant ? "Instant confirmation" : "On request: the hotel confirms within hours"}
+            </span>
+          </p>
+        ) : match ? (
+          <p className="mt-auto pt-4 text-sm text-ink-2">Not available for your dates. {match.reason}</p>
+        ) : (
         <p className="mt-auto pt-4 text-sm">
           {p.from_price ? (
             <>
@@ -75,6 +88,10 @@ export function PropertyCardView({ p, query = "" }: { p: PropertyCard; query?: s
             "Dates on request"
           )}
         </p>
+        )}
+        <div className="mt-4">
+          <ShortlistButton item={{ slug: p.slug, city: p.city_slug, name: p.name }} />
+        </div>
       </div>
     </article>
   );

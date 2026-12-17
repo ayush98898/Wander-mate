@@ -56,6 +56,7 @@ Last reviewed: 17 December 2026, at build time.
 | Separate, unbundled marketing consent | Built | Its own unticked checkbox at checkout |
 | Record when and how consent was given | Built | `consent_records`: purpose, yes/no, wording version, method, time, IP |
 | Withdraw as easily as given | Built | One click on the manage-booking page; recorded like the original choice; test |
+| Shortlist stores no personal data | Built | Only stay slugs and names in the guest's own browser (`localStorage`); no cookie, nothing sent to the server beyond the stays in the compare link |
 | Collect only what the booking needs | Built | Name, email, mobile, nationality (for the hotel's Form C); GSTIN only if the guest wants a business invoice |
 | Access, correction, erasure requests | Built (admin) | Admin → Guests: download all data as JSON; owner can erase. Correction is by email to `STAYS_PRIVACY_EMAIL` and an admin edit. |
 | Retention limits and deletion | Process and Open | Erasure is manual per guest. A scheduled rule (e.g. erase guests 3 years after their last stay, keeping invoices) is not built. |
@@ -101,6 +102,7 @@ Last reviewed: 17 December 2026, at build time.
 | Requirement | Status |
 | --- | --- |
 | Misleading advertising: no unprovable "best price" claims | Built: no such claims in the code; check marketing copy |
+| Search results: every stay that can't take the party is still shown, with the reason; ranking is instant, then on request, then unavailable, never by commission | Built: `rankForSearch` in `discovery.ts`; sponsored stays keep their "Sponsored" tag on cards and the compare page |
 | Reviews: verified guests only, negatives published, incentives disclosed | Open: Phase 2 (table exists; review request email is sent after checkout) |
 | Foreign guests: nationality passed to the hotel for Form C; no passport scans | Built |
 | Policy pages linked from the footer of every stays page and at checkout | Built (draft wording): terms, cancellation, payments, privacy, cookies, grievance, contact, reviews, accessibility, fair practices |
