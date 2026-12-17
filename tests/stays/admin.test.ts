@@ -8,7 +8,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { AdminError, bulkInventory, bulkRates, datesIn, eraseGuest, exportCsv, manualRefund, setStayStatus, toCsv } from "@/lib/stays/admin";
 import { decrypt, encrypt, hashPassword, totp, verifyPassword, verifyTotp } from "@/lib/stays/admin-auth";
 import type { Actor } from "@/lib/stays/audit";
-import { cancelBooking } from "@/lib/stays/booking";
+import { cancelBooking, setMarketingConsent } from "@/lib/stays/booking";
 import { one, q } from "@/lib/stays/db";
 
 import { checkout, day, inventory, pay, plan, useTestDb } from "./helpers";
@@ -137,5 +137,19 @@ describe("guests, refunds and exports", () => {
     const csv = await exportCsv("documents", day(-1), day(1), admin);
     expect(csv.split("\r\n")[0]).toContain("number");
     expect(await audited("finance_export")).toBeGreaterThan(0);
+  });
+
+  it("lets a guest withdraw marketing consent as easily as they gave it, and records it", async () => {
+    const p = await plan("heritage-room");
+    const started = await checkout({ checkIn: day(350), checkOut: day(351), rooms: [{ ratePlanId: p.id, rooms: 1, adults: 2, children: 0 }] }, { marketing: true });
+    const g = (await one<{ guest_id: string }>(`SELECT guest_id FROM bookings WHERE id = $1`, [started.bookingId]))!;
+    expect((await one<{ m: boolean }>(`SELECT marketing_opt_in m FROM guests WHERE id = $1`, [g.guest_id]))!.m).toBe(true);
+    await setMarketingConsent(started.bookingId, false, { type: "guest", ip: "203.0.113.9" });
+    expect((await one<{ m: boolean }>(`SELECT marketing_opt_in m FROM guests WHERE id = $1`, [g.guest_id]))!.m).toBe(false);
+    const last = await one<{ granted: boolean; method: string }>(
+      `SELECT granted, method FROM consent_records WHERE guest_id = $1 AND purpose = 'marketing' ORDER BY id DESC LIMIT 1`,
+      [g.guest_id],
+    );
+    expect(last).toEqual({ granted: false, method: "manage_booking" });
   });
 });

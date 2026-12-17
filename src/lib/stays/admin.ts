@@ -28,8 +28,8 @@ export async function dashboard(now = new Date()) {
         WHERE b.check_in = $1 AND b.status IN ('confirmed','checked_in') ORDER BY p.name`,
       [today],
     ),
-    q<{ id: string; code: string; guest: string; property: string; respond_by: string; check_in: string }>(
-      `SELECT b.id, b.code, g.name guest, p.name property, b.respond_by, b.check_in
+    q<{ id: string; code: string; guest: string; property: string; respond_by: string; check_in: string; urgent: boolean }>(
+      `SELECT b.id, b.code, g.name guest, p.name property, b.respond_by, b.check_in, b.respond_by < now() + interval '30 minutes' urgent
          FROM bookings b JOIN guests g ON g.id = b.guest_id JOIN properties p ON p.id = b.property_id
         WHERE b.status = 'on_request' ORDER BY b.respond_by`,
     ),

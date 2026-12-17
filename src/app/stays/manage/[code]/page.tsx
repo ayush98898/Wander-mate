@@ -5,6 +5,7 @@ import { connection } from "next/server";
 
 import { AutoRefresh } from "@/components/stays/auto-refresh";
 import { ManageActions } from "@/components/stays/manage-actions";
+import { MarketingConsent } from "@/components/stays/marketing-consent";
 import { StaysBand } from "@/components/stays/ui";
 import { site } from "@/lib/content";
 import { bookingDetail } from "@/lib/stays/booking";
@@ -188,6 +189,7 @@ export default async function ManageBooking({ params, searchParams }: Props) {
             canCancel={["confirmed", "on_request"].includes(b.status) && b.check_in >= todayIST()}
             canChange={b.status === "confirmed" && b.check_in > todayIST()}
           />
+          <MarketingConsent code={b.code} k={k!} initial={b.marketing_opt_in} />
           <section className="text-sm text-ink-2">
             <h2 className="label text-ink">Help</h2>
             <p className="mt-2">

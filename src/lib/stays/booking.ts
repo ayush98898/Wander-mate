@@ -806,6 +806,7 @@ export async function bookingDetail(id: string, db: Db = pool()) {
       guest_email: string;
       guest_mobile: string;
       nationality: string;
+      marketing_opt_in: boolean;
       taxable_total: number;
       tax_total: number;
       price_snapshot: Quote;
@@ -815,7 +816,7 @@ export async function bookingDetail(id: string, db: Db = pool()) {
     }
   >(
     `SELECT b.*, p.name property_name, p.slug property_slug, c.slug city_slug, p.address, p.check_in_time::text, p.check_out_time::text,
-            g.name guest_name, g.email guest_email, g.mobile guest_mobile, g.nationality
+            g.name guest_name, g.email guest_email, g.mobile guest_mobile, g.nationality, g.marketing_opt_in
        FROM bookings b JOIN properties p ON p.id = b.property_id JOIN cities c ON c.id = b.city_id JOIN guests g ON g.id = b.guest_id
       WHERE b.id = $1`,
     [id],
@@ -838,4 +839,29 @@ export async function bookingDetail(id: string, db: Db = pool()) {
     db,
   );
   return { ...b, items, documents, refunds };
+}
+
+// ---------------------------------------------------------------- consent
+
+/**
+ * Give or withdraw marketing consent from the manage-booking page, as easily
+ * as it was given. Applies to every guest record with the same email, and is
+ * recorded with the wording version, like the original choice.
+ */
+export async function setMarketingConsent(bookingId: string, granted: boolean, actor: Actor & { userAgent?: string | null }) {
+  return tx(async (t) => {
+    const g = await one<{ email: string }>(`SELECT g.email FROM bookings b JOIN guests g ON g.id = b.guest_id WHERE b.id = $1 AND g.erased_at IS NULL`, [bookingId], t);
+    if (!g) return 0;
+    const rows = await q<{ id: string }>(`UPDATE guests SET marketing_opt_in = $2 WHERE lower(email) = lower($1) AND erased_at IS NULL RETURNING id`, [g.email, granted], t);
+    for (const r of rows) {
+      await q(
+        `INSERT INTO consent_records (guest_id, booking_id, purpose, granted, text_version, method, ip, user_agent)
+         VALUES ($1, $2, 'marketing', $3, $4, 'manage_booking', $5, $6)`,
+        [r.id, bookingId, granted, consentText.marketing, actor.ip ?? null, actor.userAgent ?? null],
+        t,
+      );
+    }
+    await audit(t, actor, granted ? "marketing_consent_given" : "marketing_consent_withdrawn", "booking", bookingId);
+    return rows.length;
+  });
 }

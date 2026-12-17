@@ -72,7 +72,7 @@ export default async function Dashboard({ searchParams }: Props) {
                       <span className="text-smoke">{b.guest}</span>
                     </td>
                     <td>{b.property}, {formatDate(b.check_in)}</td>
-                    <td className={new Date(b.respond_by) < new Date(Date.now() + 30 * 60_000) ? "text-red-800" : ""}>
+                    <td className={b.urgent ? "text-red-800" : ""}>
                       <When at={b.respond_by} />
                     </td>
                   </tr>
