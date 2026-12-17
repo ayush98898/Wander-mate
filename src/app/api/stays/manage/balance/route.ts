@@ -3,7 +3,11 @@ import { one } from "@/lib/stays/db";
 import { body, bookingFromLink, clientIp, fakePaymentsAllowed, HttpError, json, rateLimit, route } from "@/lib/stays/http";
 import { razorpay, razorpayConfigured } from "@/lib/stays/razorpay";
 
-/** Open a payment for the balance still due on an advance booking. */
+/**
+ * Open a payment for the balance still due on an advance booking: before
+ * arrival, or at check-in for guests paying the rest on arrival (the concierge
+ * sends them this page's link or QR code).
+ */
 export const POST = route(async (req: Request) => {
   await rateLimit(`balance:${clientIp(req)}`, 10, 900);
   const b = await body<{ code?: string; k?: string }>(req);
@@ -14,7 +18,7 @@ export const POST = route(async (req: Request) => {
     [id],
   );
   const due = bk!.grand_total - (bk!.amount_paid - bk!.amount_refunded);
-  if (bk!.status !== "confirmed" || due <= 0) throw new HttpError(409, "Nothing is due on this booking.");
+  if (!["confirmed", "checked_in"].includes(bk!.status) || due <= 0) throw new HttpError(409, "Nothing is due on this booking.");
   const fake = fakePaymentsAllowed() && !razorpayConfigured();
   if (!fake && !razorpayConfigured()) throw new HttpError(503, "Online payment is not available yet. Please contact us.");
   const orderId = fake ? `fake_order_bal_${bk!.code}_${Date.now()}` : (await razorpay.createOrder(due, `${bk!.code}-BAL`, { booking_code: bk!.code, purpose: "balance" })).id;

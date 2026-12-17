@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { GrievanceForm } from "@/components/stays/grievance-form";
 import { StaysBand } from "@/components/stays/ui";
 import { legalPages } from "@/lib/stays/legal";
+import { getSettings } from "@/lib/stays/settings";
 import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -12,13 +13,13 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const page = legalPages().find((p) => p.slug === slug);
+  const page = legalPages(await getSettings()).find((p) => p.slug === slug);
   return page ? pageMeta({ title: `${page.title} · Curated Stays`, description: page.intro, path: `/stays/legal/${slug}` }) : {};
 }
 
 export default async function LegalPage({ params }: Props) {
   const { slug } = await params;
-  const page = legalPages().find((p) => p.slug === slug);
+  const page = legalPages(await getSettings()).find((p) => p.slug === slug);
   if (!page) notFound();
   return (
     <>

@@ -19,6 +19,7 @@ import {
   respondOnRequest,
 } from "@/lib/stays/booking";
 import { one, pool, q } from "@/lib/stays/db";
+import { publicQuote } from "@/lib/stays/http";
 import { QuoteError } from "@/lib/stays/quote";
 import { handleRazorpayWebhook } from "@/lib/stays/webhooks";
 
@@ -78,7 +79,7 @@ describe("GST", () => {
 describe("Price shown is price charged", () => {
   it("charges exactly the checkout total, and asks again if the price changed", async () => {
     const room = await plan("courtyard-room");
-    const req = { checkIn: day(50), checkOut: day(51), rooms: [{ ratePlanId: room.id, rooms: 1, adults: 2, children: 0 }] };
+    const req = { checkIn: day(50), checkOut: day(51), rooms: [{ ratePlanId: room.id, rooms: 1, adults: 2, children: 0 }], paymentOption: "full" as const };
     const quote = await buildQuote(pool(), req);
     const started = await checkout(req);
     expect(started.amountDueNow).toBe(quote.totals.total);
@@ -259,12 +260,13 @@ describe("On request", () => {
 describe("Cancellation", () => {
   it("refunds exactly what the policy promises, with a matching credit note", async () => {
     const room = await plan("heritage-suite");
-    const started = await checkout({ checkIn: day(30), checkOut: day(31), rooms: [{ ratePlanId: room.id, rooms: 1, adults: 2, children: 0 }] });
+    const started = await checkout({ checkIn: day(30), checkOut: day(31), rooms: [{ ratePlanId: room.id, rooms: 1, adults: 2, children: 0 }], paymentOption: "full" });
     await pay(started.bookingId, started.amountDueNow);
     const total = started.quote.totals.total;
+    expect(started.amountDueNow).toBe(total);
 
-    // 5 days before check-in: the Flexible policy refunds 50%.
-    const fiveDaysBefore = new Date(new Date(`${day(30)}T14:00:00+05:30`).getTime() - 5 * 86_400_000);
+    // 10 days before check-in: the standard policy refunds 50% (13 to 7 days before).
+    const fiveDaysBefore = new Date(new Date(`${day(30)}T14:00:00+05:30`).getTime() - 10 * 86_400_000);
     const preview = await cancellationPreview(started.bookingId, fiveDaysBefore);
     expect(preview).toEqual({ retained: total / 2, refund: total / 2, creditValue: total / 2 });
 
@@ -300,28 +302,15 @@ describe("Cancellation", () => {
   });
 });
 
-describe("Was price", () => {
-  it("uses the lowest price of the previous 30 days, and shows none after a rise", async () => {
+describe("No slashed prices", () => {
+  it("keeps the price history but never offers a was price to guests", async () => {
     const room = await plan("courtyard-room");
     const d = day(120);
-    await q(`DELETE FROM price_history WHERE rate_plan_id = $1 AND stay_date = $2`, [room.id, d]);
-    await q(
-      `INSERT INTO price_history (rate_plan_id, stay_date, selling_price, recorded_at) VALUES
-        ($1, $2, 1000000, now() - interval '40 days'),
-        ($1, $2,  900000, now() - interval '20 days'),
-        ($1, $2,  950000, now() - interval '10 days')`,
-      [room.id, d],
-    );
     await q(`UPDATE daily_rates SET selling_price = 800000 WHERE rate_plan_id = $1 AND stay_date = $2`, [room.id, d]);
-    // The trigger records today's ₹8,000; the comparison is with what came before it.
+    const history = await q<{ n: number }>(`SELECT count(*)::int n FROM price_history WHERE rate_plan_id = $1 AND stay_date = $2`, [room.id, d]);
+    expect(history[0].n).toBeGreaterThan(0);
     const quote = await buildQuote(pool(), { checkIn: d, checkOut: day(121), rooms: [{ ratePlanId: room.id, rooms: 1, adults: 2, children: 0 }] });
-    const item = quote.items[0];
-    // ₹9,000 was the lowest in the 30 days before today's ₹8,000 (₹10,000 was older; still in force at the window start, but higher).
-    expect(item.wasTotal).toBe(Math.round(900000 * (item.total / item.taxable)));
-
-    await q(`UPDATE daily_rates SET selling_price = 1100000 WHERE rate_plan_id = $1 AND stay_date = $2`, [room.id, d]);
-    const after = await buildQuote(pool(), { checkIn: d, checkOut: day(121), rooms: [{ ratePlanId: room.id, rooms: 1, adults: 2, children: 0 }] });
-    expect(after.items[0].wasTotal).toBeUndefined();
+    expect(JSON.stringify(publicQuote(quote))).not.toMatch(/was/i);
   });
 });
 

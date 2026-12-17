@@ -15,7 +15,7 @@
 import { createHash, randomBytes, randomInt } from "node:crypto";
 
 import { type Actor, audit, system } from "./audit";
-import { assertStayDates, decide, loadRatePlans, type Mode, nightRates, roomNights, wasPrice } from "./availability";
+import { assertStayDates, decide, loadRatePlans, type Mode, nightRates, roomNights } from "./availability";
 import { consentText, staysConfig } from "./config";
 import { type Db, one, pool, q, type Tx, tx } from "./db";
 import { issueCreditNote, issueInvoices } from "./documents";
@@ -25,15 +25,20 @@ import {
   allocateGuests,
   cancellationOutcome,
   type ExperienceInfo,
+  festivalPolicy,
+  type PaymentOption,
   type PolicySnapshot,
   priceExperience,
   priceRooms,
   QuoteError,
   type QuoteItem,
+  respondDeadline,
+  standardPolicy,
   totals,
   type Totals,
 } from "./quote";
 import { razorpay } from "./razorpay";
+import { festivalsForStay, getSettings } from "./settings";
 
 // ---------------------------------------------------------------- quotes
 
@@ -44,6 +49,8 @@ export type QuoteRequest = {
   experiences?: { slotId: string; quantity: number }[];
   packageSlug?: string | null;
   citySlug?: string;
+  /** How the guest wants to pay; an option not offered for these dates falls back to the default. */
+  paymentOption?: PaymentOption;
 };
 
 export type Quote = {
@@ -57,6 +64,8 @@ export type Quote = {
   mode: Mode;
   items: QuoteItem[];
   totals: Totals;
+  /** Festival periods the stay touches: paid in full, under the festival policy. */
+  festivals: string[];
   /** Live rooms left at instant availability, per rate plan: used for honest "x left" notes only. */
   roomsLeft: Record<string, number>;
   checkInTime: string;
@@ -105,8 +114,8 @@ async function loadSlots(db: Db, slotIds: string[], opts: { lock?: boolean; excl
 
 /** Expand a package into its rooms and experience slots for a given arrival. */
 async function expandPackage(db: Db, req: QuoteRequest) {
-  const pkg = await one<{ id: string; nights: number; status: string; sample_data: boolean; property_id: string }>(
-    `SELECT pk.id, pk.nights, pk.status, pk.sample_data, pk.property_id FROM packages pk JOIN cities c ON c.id = pk.city_id
+  const pkg = await one<{ id: string; name: string; nights: number; status: string; sample_data: boolean; property_id: string; festival: boolean }>(
+    `SELECT pk.id, pk.name, pk.nights, pk.status, pk.sample_data, pk.property_id, pk.festival FROM packages pk JOIN cities c ON c.id = pk.city_id
       WHERE pk.slug = $1 AND ($2::text IS NULL OR c.slug = $2)`,
     [req.packageSlug, req.citySlug ?? null],
     db,
@@ -147,12 +156,15 @@ export async function buildQuote(db: Db, req: QuoteRequest, opts: { lock?: boole
   assertStayDates(req.checkIn, req.checkOut, today, staysConfig.maxNights, staysConfig.maxDaysAhead);
 
   let packageId: string | null = null;
+  const settings = await getSettings(db);
   let roomReqs = req.rooms;
   let expReqs = req.experiences ?? [];
   let sample = false;
+  let festivalPackage: string | null = null;
   if (req.packageSlug) {
     const p = await expandPackage(db, req);
     packageId = p.pkg.id;
+    if (p.pkg.festival) festivalPackage = p.pkg.name;
     sample = p.pkg.sample_data;
     roomReqs = p.rooms;
     // Add-ons chosen on top of a package stay as add-ons.
@@ -175,6 +187,10 @@ export async function buildQuote(db: Db, req: QuoteRequest, opts: { lock?: boole
   );
   if (!property || property.status !== "active") throw new QuoteError("not_found", "This stay is not available.");
   sample = sample || property.sample_data;
+  const festivals = (await festivalsForStay(db, property.city_id, req.checkIn, req.checkOut)).map((f) => f.name);
+  if (festivalPackage && !festivals.length) festivals.push(festivalPackage);
+  const festivalTerms = festivals.length ? festivalPolicy(settings.cancellation.festivalFreeDateChanges, festivals) : null;
+  const standard = standardPolicy(settings.cancellation.standard);
 
   // Lock order: room types sorted by id, each locking its nights in date order.
   const ordered = [...roomReqs].sort((a, b) => plans.get(a.ratePlanId)!.roomTypeId.localeCompare(plans.get(b.ratePlanId)!.roomTypeId));
@@ -197,13 +213,9 @@ export async function buildQuote(db: Db, req: QuoteRequest, opts: { lock?: boole
     if (a.mode === "on_request") mode = "on_request";
     roomsLeft[plan.ratePlanId] = a.roomsLeft;
     const rates = await nightRates(db, plan.ratePlanId, req.checkIn, req.checkOut);
-    const item = priceRooms(plan, rates, allocateGuests(r.rooms, r.adults, r.children), req.checkIn, req.checkOut);
-    const was = r.rooms === 1 && r.adults + r.children <= plan.baseOccupancy ? await wasPrice(db, plan.ratePlanId, req.checkIn, req.checkOut, now) : null;
-    if (was && was.now === item.taxable) {
-      // Same tax treatment as today's price: compare like with like.
-      item.wasTotal = Math.round(was.was * (item.total / item.taxable));
-    }
-    items.push(item);
+    // Festival dates override the rate's policy; a rate with none uses the standard policy.
+    const policy = festivalTerms ?? plan.policy ?? standard;
+    items.push(priceRooms({ ...plan, policy }, rates, allocateGuests(r.rooms, r.adults, r.children), req.checkIn, req.checkOut));
   }
 
   const policy = items[0].policy;
@@ -241,7 +253,19 @@ export async function buildQuote(db: Db, req: QuoteRequest, opts: { lock?: boole
     children: roomReqs.reduce((a, r) => a + r.children, 0),
     mode,
     items,
-    totals: totals(items, req.checkIn, today, staysConfig.balanceDaysBefore),
+    totals: totals(
+      items,
+      req.checkIn,
+      today,
+      {
+        advanceBps: settings.payment.advanceBps,
+        balanceDaysBefore: settings.payment.balanceDaysBefore,
+        payOnArrival: settings.payment.payOnArrival,
+        festival: festivals.length > 0,
+      },
+      req.paymentOption,
+    ),
+    festivals,
     roomsLeft,
     checkInTime: property.check_in_time,
     sample,
@@ -269,6 +293,8 @@ export type CheckoutInput = {
   /** What the guest saw: checkout fails (and returns the new quote) if either changed. */
   expectedTotal: number;
   expectedMode: Mode;
+  /** The amount the guest saw on the Pay button, for the payment option chosen. */
+  expectedDueNow?: number;
   source?: Record<string, string>;
   ip?: string | null;
   userAgent?: string | null;
@@ -295,7 +321,14 @@ export async function startCheckout(input: CheckoutInput, now = new Date()): Pro
   return tx(async (t) => {
     const quote = await buildQuote(t, input.quote, { lock: true, now });
     if (quote.sample && !staysConfig.allowSample) throw new QuoteError("unavailable", "This is a sample listing and can't be booked.");
-    if (quote.totals.total !== input.expectedTotal || quote.mode !== input.expectedMode) throw new CheckoutChanged(quote);
+    if (
+      quote.totals.total !== input.expectedTotal ||
+      quote.mode !== input.expectedMode ||
+      (input.expectedDueNow !== undefined && quote.totals.dueNow !== input.expectedDueNow)
+    ) {
+      throw new CheckoutChanged(quote);
+    }
+    const settings = await getSettings(t);
 
     const g = input.guest;
     const guest = await one<{ id: string }>(
@@ -303,7 +336,7 @@ export async function startCheckout(input: CheckoutInput, now = new Date()): Pro
       [g.name.trim(), g.email.trim(), g.mobile.trim(), g.nationality.trim(), input.marketingOptIn],
       t,
     );
-    const holdExpiresAt = new Date(now.getTime() + staysConfig.holdMinutes * 60_000);
+    const holdExpiresAt = new Date(now.getTime() + settings.booking.holdMinutes * 60_000);
     const snapshotPolicy = { checkInTime: quote.checkInTime, items: quote.items.map((i) => ({ description: i.description, policy: i.policy })) };
     let booking: { id: string; code: string } | undefined;
     for (let attempt = 0; !booking; attempt++) {
@@ -313,14 +346,17 @@ export async function startCheckout(input: CheckoutInput, now = new Date()): Pro
           `INSERT INTO bookings (code, city_id, property_id, package_id, guest_id, status, mode, check_in, check_out, adults, children,
                                  arrival_time, special_requests, customer_gstin, customer_business,
                                  taxable_total, tax_total, grand_total, amount_due_now, balance_due_date,
-                                 price_snapshot, policy_snapshot, hold_expires_at, source)
-           VALUES ($1,$2,$3,$4,$5,'pending_payment',$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23)
+                                 price_snapshot, policy_snapshot, hold_expires_at, source,
+                                 payment_option, festival, free_date_changes)
+           VALUES ($1,$2,$3,$4,$5,'pending_payment',$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26)
            RETURNING id, code`,
           [
             bookingCode(), quote.cityId, quote.propertyId, quote.packageId, guest!.id, quote.mode, quote.checkIn, quote.checkOut,
             quote.adults, quote.children, g.arrivalTime || null, g.specialRequests || null, g.gstin || null, g.businessName || null,
             quote.totals.taxable, quote.totals.tax, quote.totals.total, quote.totals.dueNow, quote.totals.balanceDueDate,
             JSON.stringify(quote), JSON.stringify(snapshotPolicy), holdExpiresAt.toISOString(), JSON.stringify(input.source ?? {}),
+            quote.totals.paymentOption, quote.festivals.length > 0,
+            quote.festivals.length ? settings.cancellation.festivalFreeDateChanges : 0,
           ],
           t,
         );
@@ -376,6 +412,7 @@ export async function startCheckout(input: CheckoutInput, now = new Date()): Pro
       code: b.code,
       total: quote.totals.total,
       mode: quote.mode,
+      payment_option: quote.totals.paymentOption,
     });
     return { bookingId: b.id, code: b.code, amountDueNow: quote.totals.dueNow, mode: quote.mode, quote, holdExpiresAt: holdExpiresAt.toISOString() };
   });
@@ -474,6 +511,7 @@ type BookingRow = {
   amount_paid: number;
   amount_refunded: number;
   balance_due_date: string | null;
+  payment_option: PaymentOption;
   guest_id: string;
   property_id: string;
   arrival_time: string | null;
@@ -507,6 +545,9 @@ async function context(t: Tx, b: BookingRow) {
       nationality: g!.nationality,
       arrivalTime: b.arrival_time ?? "not given",
       requests: b.special_requests ?? "none",
+      paymentOption: b.payment_option,
+      balance: Math.max(0, b.grand_total - b.amount_paid),
+      balanceDueDate: b.balance_due_date,
     },
   };
 }
@@ -573,13 +614,15 @@ export async function recordCapturedPayment(p: CapturedPayment, actor: Actor = {
       return { outcome: "confirmed" as const, bookingId: b.id };
     }
 
-    const respondBy = new Date(now.getTime() + staysConfig.onRequestHours * 3_600_000);
+    // The hotel's answer time counts only inside the day window (8 am to 10 pm India time by default).
+    const sb = (await getSettings(t)).booking;
+    const respondBy = respondDeadline(now, sb.onRequestHours, sb.onRequestDayStart, sb.onRequestDayEnd);
     await q(`UPDATE bookings SET status = 'on_request', respond_by = $2, hold_expires_at = NULL, updated_at = now() WHERE id = $1`, [b.id, respondBy.toISOString()], t);
     const token = await createHotelToken(t, b.id, respondBy);
     const respondByText = respondBy.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" });
     const link = `${(process.env.NEXT_PUBLIC_SITE_URL ?? "https://wandermate.in").replace(/\/$/, "")}/stays/hotel/respond?token=${token}`;
     await notifyHotel(t, b, "on_request_hotel", { ...ctx.data, respondBy: respondByText, link }, ctx.property.hotel_email, ctx.property.hotel_whatsapp);
-    await enqueue(t, { bookingId: b.id, audience: "wandermate", channel: "email", template: "on_request_hotel", recipient: process.env.STAYS_OPS_EMAIL ?? "info@wandermate.in", data: { ...ctx.data, respondBy: respondByText, link } });
+    await enqueue(t, { bookingId: b.id, audience: "wandermate", channel: "email", template: "on_request_hotel", recipient: (await getSettings(t)).contacts.opsEmail, data: { ...ctx.data, respondBy: respondByText, link } });
     await enqueueGuest(t, b.id, ctx.guest, "on_request_pending", { ...ctx.data, respondBy: respondByText });
     await audit(t, actor, "booking_on_request", "booking", b.id, { status: b.status }, { status: "on_request", respond_by: respondBy });
     return { outcome: "on_request" as const, bookingId: b.id };

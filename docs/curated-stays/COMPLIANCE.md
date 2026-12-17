@@ -15,10 +15,10 @@ Last reviewed: 17 December 2026, at build time.
 
 | Requirement | Status | Where |
 | --- | --- | --- |
-| Show legal name, registered address, contact details, GSTIN | Needs input | `WM_*` environment variables, shown in the policy strip and contact page |
+| Show legal name, registered address, contact details, GSTIN | Built | WanderMate Journeys LLP, GSTIN 09AAFFW6659L1ZB and the principal place of business, in the site footer, `/contact`, the stays policy pages and every invoice |
 | Total price with full breakup before payment | Built | Price breakdown on the property page and checkout; test "total charged equals total shown" |
 | Cancellation and refund terms before payment | Built | One-line policy next to Pay, full policy linked; snapshotted on the booking |
-| Grievance officer: name, designation, contact on site | Needs input | `STAYS_GRIEVANCE_*` variables; `/stays/legal/grievance` |
+| Grievance officer: name, designation, contact on site | Needs input | Admin → Settings → Grievance officer; shown on `/stays/legal/grievance` |
 | Complaint ticket number | Built | `/stays/legal/grievance` form gives a ticket; guest gets a copy by email |
 | Acknowledge within 48 hours, resolve within one month | Built (tracking) and Process | Admin → Complaints flags overdue items; dashboard counts them |
 
@@ -26,7 +26,7 @@ Last reviewed: 17 December 2026, at build time.
 
 | Requirement | Status | Where |
 | --- | --- | --- |
-| "Was" price = lowest price in the prior 30 days | Built | `price_history` trigger and `wasPrice()`; test |
+| "Was" price = lowest price in the prior 30 days | Not used: WanderMate shows no struck-through or "% off" prices (decision of 17 Dec 2026). The price history is still recorded in case one is shown later | `price_history` trigger; test "No slashed prices" |
 | Label sponsored listings | Built | `sponsored` flag (Admin → Listings) shows a "Sponsored" tag wherever listed |
 | No manipulated ranking | Built | Listings are ordered by WanderMate's fixed sort order, never by commission; sponsored listings are labelled |
 | Give complainants a copy of the complaint as recorded | Built | Email with the complaint text and ticket |
@@ -83,7 +83,7 @@ Last reviewed: 17 December 2026, at build time.
 
 | Requirement | Status |
 | --- | --- |
-| GST-compliant invoices and credit notes | Built: gapless series per financial year (`INV/26-27/00001`), max 16 characters, supplier and recipient GSTIN, HSN/SAC, CGST+SGST or IGST by place of supply. Needs `WM_*` details. |
+| GST-compliant invoices and credit notes | Built: gapless series per financial year (`INV/26-27/00001`), max 16 characters, supplier and recipient GSTIN, HSN/SAC, CGST+SGST or IGST by place of supply. Supplier: WanderMate Journeys LLP. |
 | Room GST per room per night (5% up to ₹7,500, 18% above) | Built; test with ₹7,000 and ₹12,000 rooms in one booking |
 | Configurable GST for other products | Built: per experience and per rate plan (`gst_mode`, `gst_bps`) |
 | Merchant and commission invoice flows | Built: per property `invoice_flow` = `wandermate`, `hotel` or `eco_9_5`. **CA to confirm per hotel**, especially section 9(5). |

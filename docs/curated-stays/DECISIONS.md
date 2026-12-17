@@ -1,24 +1,35 @@
 # [Decide] items and their defaults
 
-The brief left these for WanderMate to decide. Each has a default so the build works now, and each can be changed without code unless noted.
+The brief left these for WanderMate to decide; the revised brief of 17 Dec 2026 locked most of them in. Each has a default so the build works now, and each can be changed without code unless noted. Settings changes are owner-only and audited, and apply to bookings made after the change.
 
 | Decision | Default | Change it |
 | --- | --- | --- |
-| How long a room is held while the guest pays | 15 minutes | `STAYS_HOLD_MINUTES` |
-| How long a hotel has to answer an on-request booking | 2 hours, then declined with a full refund | `STAYS_ON_REQUEST_HOURS` |
-| Advance payment | Set per rate plan: full, or a percentage (sample breakfast plans take 30%) | `rate_plans.payment_rule`, `advance_bps` |
-| When the balance is due | 14 days before check-in; a reminder email goes then | `STAYS_BALANCE_DAYS_BEFORE` |
-| Arrival reminder | 2 days before check-in | `STAYS_REMINDER_DAYS_BEFORE` |
-| Booking within the balance window | The guest pays in full at booking | Code: `quote.ts` |
-| Cancellation policies | Per rate plan. Samples: "Flexible" (100% back 7+ days before, 50% 3 to 6 days, none after) and "Festival" (non-refundable) | `cancellation_policies` table |
+| How long a room is held while the guest pays | 15 minutes (locked in 17 Dec 2026) | Admin → Settings → Holds and hotel answers |
+| How long a hotel has to answer an on-request booking | 2 hours counted between 8 am and 10 pm India time, then declined with a full refund | Admin → Settings → Holds and hotel answers |
+| Advance payment | 30% of the booking. A rate plan set to `payment_rule = full` takes full payment only | Admin → Settings → Payment |
+| How the guest pays | Guest chooses: in full; 30% now and the rest online by the due date; or 30% now and the rest on arrival (paid to WanderMate at check-in by the concierge's link or QR code, or online from Manage booking) | Admin → Settings → Payment (switch off "rest on arrival") |
+| When the online balance is due | 14 days before check-in; a reminder goes 3 days before that | Admin → Settings → Payment |
+| Arrival reminder | 2 days before check-in; it also reminds guests paying on arrival of the balance | Admin → Settings → Holds and hotel answers |
+| Booking within the balance window, or on festival dates | The guest pays in full at booking | Code: `paymentChoices()` in `quote.ts` |
+| Standard cancellation | Free until 14 days before check-in, 50% refund from 13 to 7 days, nothing inside 7 days. Applies to every rate plan without a policy of its own | Admin → Settings → Cancellation |
+| Festival dates | Paid in full, non-refundable, one free date change if the hotel has rooms (recorded on the booking in admin) | Admin → Settings → Festival dates and free date changes |
 | Hotel or WanderMate cancels | Full refund, always | Code: `cancelBooking` |
 | Refund when the guest's advance is less than the penalty | WanderMate keeps no more than was paid; nothing extra is charged | Code: `cancellationOutcome` |
 | Who invoices the guest | Per property: `wandermate` (merchant), `hotel` (commission, WanderMate invoices the hotel for commission) or `eco_9_5` | `properties.invoice_flow`. **CA to confirm.** |
 | GST on commission | 18%, SAC 998552 | `STAYS_COMMISSION_GST_BPS`, `STAYS_COMMISSION_SAC`. **CA to confirm.** |
-| GST on experiences and transfers | Placeholder rates in the sample data | `experiences.gst_bps`, `hsn_sac`. **CA to confirm each.** |
+| GST on experiences and transfers | Placeholder rates in the sample data; defaults 18% services, 5% transfers | `experiences.gst_bps`, `hsn_sac`; defaults in Admin → Settings → GST. **CA to confirm each.** |
 | Markup | Per rate plan, percent or fixed | `rate_plans.markup_type`, `markup_value`; or type a selling price in Admin → Rooms & rates |
 | Most rooms, nights and days ahead | 4 rooms, 30 nights, 400 days ahead | Code: `config.ts` |
 | Showing "rooms left" | Shown only when 2 or fewer are really free | Code: `booking-panel.tsx` |
 | Indexing by search engines | Off until launch | `STAYS_INDEX=1` |
 | Admin lockout | 5 wrong attempts locks for 15 minutes | Code: `src/app/admin/actions.ts` |
 | Admin session length | 12 hours | Code: `admin-auth.ts` |
+
+## Locked in on 17 December 2026
+
+| Item | Decision | Where |
+| --- | --- | --- |
+| Legal entity | WanderMate Journeys LLP, GSTIN 09AAFFW6659L1ZB (Uttar Pradesh, regular from 6 Oct 2026), 1st Floor, 23, Meera Nagar Colony, Chitaipur, Kanchanpur, Varanasi 221106 | `legalEntity` in `src/lib/content.ts`: footer, `/contact`, policy pages, every invoice |
+| Prices | Tax-inclusive, one price. No struck-through prices or "% off"; the price history is still recorded | `price_history` trigger; no was-price display |
+| Currency | Charged in INR only; USD, GBP and EUR shown for reference | Admin → Settings → Reference currencies |
+| Grievance officer, support contacts | Entered in admin, not in code | Admin → Settings |

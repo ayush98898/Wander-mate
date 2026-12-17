@@ -9,7 +9,7 @@
 // Reads DATABASE_URL (or POSTGRES_URL, as Vercel's Postgres integrations set).
 //
 // `build` prepares the database during a Vercel deployment, and does nothing elsewhere:
-//   preview     with a database: migrate, and load the sample data into an empty database
+//   preview     with a database: migrate, and load any sample-data file not loaded yet
 //   production  with STAYS_ENABLED=1: migrate only (never sample data)
 
 import { readdir, readFile } from "node:fs/promises";
@@ -82,9 +82,22 @@ async function migrate() {
   }
 }
 
+/** Load each sample-data file once. A file added later reaches databases seeded before it. */
 async function seed() {
+  await client.query(`CREATE TABLE IF NOT EXISTS schema_seeds (
+    name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())`);
+  await client.query("ALTER TABLE schema_seeds ENABLE ROW LEVEL SECURITY");
+  const done = new Set((await client.query("SELECT name FROM schema_seeds")).rows.map((r) => r.name));
+  // Databases seeded before seeds were tracked already hold the first file.
+  if (!done.size && (await client.query("SELECT count(*)::int n FROM cities")).rows[0].n > 0) {
+    const [first] = await files("db/seed");
+    await client.query("INSERT INTO schema_seeds (name) VALUES ($1)", [first]);
+    done.add(first);
+  }
   for (const f of await files("db/seed")) {
+    if (done.has(f)) continue;
     await client.query(await readFile(path.join(root, "db/seed", f), "utf8"));
+    await client.query("INSERT INTO schema_seeds (name) VALUES ($1)", [f]);
     console.log(`seeded ${f}`);
   }
 }
@@ -101,11 +114,7 @@ async function reset() {
 async function build() {
   const plan = buildPlan();
   await migrate();
-  if (plan === "preview") {
-    const empty = (await client.query("SELECT count(*)::int n FROM cities")).rows[0].n === 0;
-    if (empty) await seed();
-    else console.log("[stays-db] Sample data already loaded.");
-  }
+  if (plan === "preview") await seed();
 }
 
 try {

@@ -24,6 +24,7 @@ type Body = {
   marketingOptIn: unknown;
   expectedTotal: unknown;
   expectedMode: unknown;
+  expectedDueNow?: unknown;
   source?: Record<string, unknown>;
 };
 
@@ -68,6 +69,7 @@ export const POST = route(async (req: Request) => {
     marketingOptIn: b.marketingOptIn === true,
     expectedTotal: Number(b.expectedTotal),
     expectedMode: b.expectedMode,
+    expectedDueNow: Number.isInteger(b.expectedDueNow) ? Number(b.expectedDueNow) : undefined,
     source,
     ip,
     userAgent: req.headers.get("user-agent"),

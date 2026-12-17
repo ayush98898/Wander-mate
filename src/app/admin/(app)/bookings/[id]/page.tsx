@@ -7,13 +7,19 @@ import { can, requireAdmin } from "@/lib/stays/admin-auth";
 import { manageKey, managePath } from "@/lib/stays/http";
 import { formatDate, todayIST } from "@/lib/stays/money";
 
-import { cancelAction, manualRefundAction, noteAction, resendAction, respondAction, retryRefundsAction, stayStatusAction } from "../../../actions";
+import { cancelAction, freeDateChangeAction, manualRefundAction, noteAction, resendAction, respondAction, retryRefundsAction, stayStatusAction } from "../../../actions";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ ok?: string; err?: string }> };
 
 type Row = Record<string, unknown>;
 const str = (v: unknown) => (v === null || v === undefined ? "" : String(v));
 const num = (v: unknown) => Number(v ?? 0);
+
+const PAYMENT_LABEL: Record<string, string> = {
+  full: "Paid in full at booking",
+  advance_online: "Advance now, balance online before arrival",
+  advance_on_arrival: "Advance now, balance on arrival",
+};
 
 export default async function BookingDetail({ params, searchParams }: Props) {
   const a = await requireAdmin(["operations", "finance"]);
@@ -68,6 +74,31 @@ export default async function BookingDetail({ params, searchParams }: Props) {
               </dd>
               <dt className="text-smoke">Mode</dt>
               <dd>{str(b.mode).replace("_", " ")}</dd>
+              <dt className="text-smoke">Payment</dt>
+              <dd>
+                {PAYMENT_LABEL[str(b.payment_option)] ?? str(b.payment_option)}
+                {b.balance_due_date && num(b.amount_paid) < num(b.grand_total) ? (
+                  <span className="text-smoke">
+                    {" "}
+                    · balance {b.payment_option === "advance_on_arrival" ? "at check-in" : `due ${formatDate(str(b.balance_due_date))}`}
+                  </span>
+                ) : null}
+              </dd>
+              {b.festival ? (
+                <>
+                  <dt className="text-smoke">Festival</dt>
+                  <dd>
+                    Non-refundable · free date changes used {num(b.date_changes_used)} of {num(b.free_date_changes)}
+                    {ops && num(b.date_changes_used) < num(b.free_date_changes) && ["confirmed", "on_request"].includes(status) ? (
+                      <form action={freeDateChangeAction} className="mt-2 flex flex-wrap items-center gap-2">
+                        {hidden}
+                        <span className="text-xs text-smoke">After moving the stay to new dates the hotel has confirmed:</span>
+                        <button className={btnLineCls}>Record the free date change</button>
+                      </form>
+                    ) : null}
+                  </dd>
+                </>
+              ) : null}
               {b.respond_by && status === "on_request" ? (
                 <>
                   <dt className="text-smoke">Hotel answers by</dt>

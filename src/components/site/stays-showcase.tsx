@@ -18,7 +18,7 @@ const features = [
   },
   {
     title: "The price is the price",
-    body: "Taxes shown before you pay. Any “was” price is the lowest of the last 30 days, never an invented one.",
+    body: "One price, taxes included, shown before you pay. No struck-through prices, no countdowns, no fees added at the end.",
   },
   {
     title: "Instant, or on request",
@@ -26,7 +26,7 @@ const features = [
   },
   {
     title: "Pay your way",
-    body: "In full or a part now, by UPI, card or netbanking. Cancellation terms shown before you pay, and a GST invoice for every stay.",
+    body: "In full, or 30% now and the rest before you arrive or at check-in. UPI, card or netbanking, with a GST invoice for every stay.",
   },
 ];
 

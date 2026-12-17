@@ -49,13 +49,15 @@ type PlanRow = {
   on_request_allowed: boolean;
   plan_active: boolean;
   room_active: boolean;
-  policy_name: string;
-  policy_summary: string;
-  policy_non_refundable: boolean;
-  policy_tiers: PolicySnapshot["tiers"];
+  policy_name: string | null;
+  policy_summary: string | null;
+  policy_non_refundable: boolean | null;
+  policy_tiers: PolicySnapshot["tiers"] | null;
+  policy_free_date_changes: number | null;
 };
 
-export type LoadedPlan = RoomPlan & { propertyStatus: string; propertySample: boolean; active: boolean };
+/** A rate plan with no policy of its own (policy null) uses the standard policy from settings. */
+export type LoadedPlan = Omit<RoomPlan, "policy"> & { policy: PolicySnapshot | null; propertyStatus: string; propertySample: boolean; active: boolean };
 
 export async function loadRatePlans(db: Db, ids: string[]): Promise<Map<string, LoadedPlan>> {
   const rows = await q<PlanRow>(
@@ -63,11 +65,12 @@ export async function loadRatePlans(db: Db, ids: string[]): Promise<Map<string, 
             rt.name room_name, rp.name plan_name, rp.meal_plan, rt.base_occupancy, rt.max_adults, rt.max_children, rt.max_occupancy,
             rp.gst_mode, rp.gst_bps, rp.hsn_sac, p.contract_model, p.commission_bps, rp.payment_rule, rp.advance_bps,
             rp.on_request_allowed, rp.active plan_active, rt.active room_active,
-            cp.name policy_name, cp.summary policy_summary, cp.non_refundable policy_non_refundable, cp.tiers policy_tiers
+            cp.name policy_name, cp.summary policy_summary, cp.non_refundable policy_non_refundable, cp.tiers policy_tiers,
+            cp.free_date_changes policy_free_date_changes
        FROM rate_plans rp
        JOIN room_types rt ON rt.id = rp.room_type_id
        JOIN properties p ON p.id = rt.property_id
-       JOIN cancellation_policies cp ON cp.id = rp.cancellation_policy_id
+       LEFT JOIN cancellation_policies cp ON cp.id = rp.cancellation_policy_id
       WHERE rp.id = ANY($1::uuid[])`,
     [ids],
     db,
@@ -94,12 +97,16 @@ export async function loadRatePlans(db: Db, ids: string[]): Promise<Map<string, 
         paymentRule: r.payment_rule,
         advanceBps: r.advance_bps,
         onRequestAllowed: r.on_request_allowed,
-        policy: {
-          name: r.policy_name,
-          summary: r.policy_summary,
-          non_refundable: r.policy_non_refundable,
-          tiers: r.policy_tiers,
-        },
+        policy:
+          r.policy_name === null
+            ? null
+            : {
+                name: r.policy_name,
+                summary: r.policy_summary ?? "",
+                non_refundable: !!r.policy_non_refundable,
+                tiers: r.policy_tiers ?? [],
+                free_date_changes: r.policy_free_date_changes ?? 0,
+              },
         propertyStatus: r.property_status,
         propertySample: r.property_sample,
         active: r.plan_active && r.room_active,
@@ -210,43 +217,6 @@ export async function nightRates(db: Db, ratePlanId: string, checkIn: string, ch
     extraAdult: r.extra_adult,
     extraChild: r.extra_child,
   }));
-}
-
-/**
- * The "was" price for a stay at base occupancy: for each night, the lowest
- * selling price offered in the 30 days before the current price was set.
- * Returns null unless that is higher than today's price for every night
- * considered, so a "was / now" display is only possible when it is true.
- */
-export async function wasPrice(db: Db, ratePlanId: string, checkIn: string, checkOut: string, now = new Date()) {
-  const rows = await q<{ stay_date: string; current: number; was: number | null }>(
-    `WITH cur AS (
-       SELECT DISTINCT ON (stay_date) stay_date, selling_price, recorded_at
-         FROM price_history WHERE rate_plan_id = $1 AND stay_date >= $2 AND stay_date < $3
-        ORDER BY stay_date, recorded_at DESC, id DESC
-     )
-     SELECT cur.stay_date, cur.selling_price AS current,
-            (SELECT min(ph.selling_price) FROM price_history ph
-              WHERE ph.rate_plan_id = $1 AND ph.stay_date = cur.stay_date
-                AND ph.recorded_at < cur.recorded_at
-                AND (ph.recorded_at >= $4::timestamptz - interval '30 days'
-                     OR ph.id = (SELECT p2.id FROM price_history p2
-                                  WHERE p2.rate_plan_id = $1 AND p2.stay_date = cur.stay_date
-                                    AND p2.recorded_at < $4::timestamptz - interval '30 days'
-                                  ORDER BY p2.recorded_at DESC, p2.id DESC LIMIT 1))
-            ) AS was
-       FROM cur
-      WHERE cur.recorded_at >= $4::timestamptz - interval '30 days'
-      ORDER BY cur.stay_date`,
-    [ratePlanId, checkIn, checkOut, now.toISOString()],
-    db,
-  );
-  const nights = nightsBetween(checkIn, checkOut);
-  if (rows.length !== nights || rows.some((r) => r.was === null || r.was <= r.current)) return null;
-  return {
-    was: rows.reduce((a, r) => a + (r.was ?? 0), 0),
-    now: rows.reduce((a, r) => a + r.current, 0),
-  };
 }
 
 /** Per-day calendar for a room type and rate plan: price, and whether a 1-night stay could start. */

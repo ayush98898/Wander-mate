@@ -7,7 +7,14 @@
 import { accommodationGstBps, addDays, checkInMoment, formatDate, nightsBetween, type Paise, taxOn } from "./money";
 
 export type PolicyTier = { days_before: number; refund_bps: number };
-export type PolicySnapshot = { name: string; summary: string; non_refundable: boolean; tiers: PolicyTier[] };
+export type PolicySnapshot = {
+  name: string;
+  summary: string;
+  non_refundable: boolean;
+  tiers: PolicyTier[];
+  /** Date changes allowed free of charge, subject to availability (festival bookings). */
+  free_date_changes?: number;
+};
 
 export type RoomPlan = {
   ratePlanId: string;
@@ -51,8 +58,6 @@ export type QuoteItem = {
   paymentRule: "full" | "advance";
   advanceBps: number | null;
   policy: PolicySnapshot;
-  /** Lowest total for the same item in the 30 days before its current price, if higher than now. */
-  wasTotal?: Paise;
 };
 
 export type Occupancy = { adults: number; children: number };
@@ -163,23 +168,65 @@ export function priceExperience(e: ExperienceInfo, quantity: number, policy: Pol
   };
 }
 
+export type PaymentOption = "full" | "advance_online" | "advance_on_arrival";
+
+export type PaymentRules = {
+  advanceBps: number;
+  balanceDaysBefore: number;
+  payOnArrival: boolean;
+  /** Festival dates are always paid in full. */
+  festival: boolean;
+};
+
+export type PaymentChoice = {
+  option: PaymentOption;
+  dueNow: Paise;
+  balance: Paise;
+  /** The day the balance is due: before arrival online, or the check-in day when paid on arrival. */
+  balanceDueDate: string | null;
+};
+
 export type Totals = {
   taxable: Paise;
   tax: Paise;
   total: Paise;
   /** GST grouped by rate, for the breakup shown before payment. */
   taxByRate: { gst_bps: number; taxable: Paise; tax: Paise }[];
+  /** The ways this booking can be paid, and the one chosen. */
+  options: PaymentChoice[];
+  paymentOption: PaymentOption;
   dueNow: Paise;
   balance: Paise;
   balanceDueDate: string | null;
+  /** Why only full payment is offered, if so. */
+  fullOnlyReason: "festival" | "close_to_arrival" | "rate" | null;
 };
 
 /**
- * What the guest pays now. Advance rate plans take their advance % now and the
- * balance before arrival, unless arrival is already inside the balance window,
- * in which case everything is due now.
+ * The ways a booking can be paid. In full is always offered. An advance (30%
+ * by default) is offered unless the stay touches festival dates, arrival is
+ * already inside the balance window, or a rate plan takes full payment only.
+ * With an advance, the balance is paid online by the due date or, if
+ * WanderMate allows it, on arrival.
  */
-export function totals(items: QuoteItem[], checkIn: string, today: string, balanceDaysBefore: number): Totals {
+export function paymentChoices(items: QuoteItem[], checkIn: string, today: string, rules: PaymentRules) {
+  const total = sum(items.map((i) => i.total));
+  const options: PaymentChoice[] = [{ option: "full", dueNow: total, balance: 0, balanceDueDate: null }];
+  const balanceDueDate = addDays(checkIn, -rules.balanceDaysBefore);
+  let fullOnlyReason: Totals["fullOnlyReason"] = null;
+  if (rules.festival) fullOnlyReason = "festival";
+  else if (balanceDueDate <= today) fullOnlyReason = "close_to_arrival";
+  else if (items.some((i) => i.kind === "room" && i.paymentRule === "full")) fullOnlyReason = "rate";
+  else if (rules.advanceBps > 0 && rules.advanceBps < 10_000) {
+    const dueNow = Math.round((total * rules.advanceBps) / 10_000);
+    options.push({ option: "advance_online", dueNow, balance: total - dueNow, balanceDueDate });
+    if (rules.payOnArrival) options.push({ option: "advance_on_arrival", dueNow, balance: total - dueNow, balanceDueDate: checkIn });
+  }
+  return { options, fullOnlyReason };
+}
+
+/** Totals for the chosen payment option (or the first advance option, or full payment). */
+export function totals(items: QuoteItem[], checkIn: string, today: string, rules: PaymentRules, chosen?: PaymentOption): Totals {
   const lines = items.flatMap((i) => i.lines);
   const byRate = new Map<number, { gst_bps: number; taxable: Paise; tax: Paise }>();
   for (const l of lines) {
@@ -188,20 +235,76 @@ export function totals(items: QuoteItem[], checkIn: string, today: string, balan
     r.tax += l.tax;
     byRate.set(l.gst_bps, r);
   }
-  const total = sum(items.map((i) => i.total));
-  const balanceDueDate = addDays(checkIn, -balanceDaysBefore);
-  const advanceAllowed = balanceDueDate > today;
-  const dueNow = advanceAllowed
-    ? sum(items.map((i) => (i.paymentRule === "advance" && i.advanceBps ? Math.round((i.total * i.advanceBps) / 10_000) : i.total)))
-    : total;
+  const { options, fullOnlyReason } = paymentChoices(items, checkIn, today, rules);
+  const pick = options.find((o) => o.option === chosen) ?? options.find((o) => o.option === "advance_online") ?? options[0];
   return {
     taxable: sum(items.map((i) => i.taxable)),
     tax: sum(items.map((i) => i.tax)),
-    total,
+    total: sum(items.map((i) => i.total)),
     taxByRate: [...byRate.values()].sort((a, b) => a.gst_bps - b.gst_bps),
-    dueNow,
-    balance: total - dueNow,
-    balanceDueDate: total - dueNow > 0 ? balanceDueDate : null,
+    options,
+    paymentOption: pick.option,
+    dueNow: pick.dueNow,
+    balance: pick.balance,
+    balanceDueDate: pick.balanceDueDate,
+    fullOnlyReason,
+  };
+}
+
+// ---------------------------------------------------------------- on-request deadline
+
+const IST_OFFSET_MS = 330 * 60_000;
+
+/**
+ * The hotel's deadline to answer an on-request booking: `hours` counted only
+ * between `dayStart` and `dayEnd` o'clock, India time. A booking paid at 9:30 pm
+ * with 2 hours to answer is due at 9:30 am the next day.
+ */
+export function respondDeadline(now: Date, hours: number, dayStart = 8, dayEnd = 22): Date {
+  let left = hours * 3_600_000;
+  // Work in India time as if it were UTC, then shift back.
+  let t = now.getTime() + IST_OFFSET_MS;
+  for (let guard = 0; guard < 400; guard++) {
+    const day = Math.floor(t / 86_400_000) * 86_400_000;
+    const open = day + dayStart * 3_600_000;
+    const close = day + dayEnd * 3_600_000;
+    if (t < open) t = open;
+    if (t >= close) {
+      t = day + 86_400_000 + dayStart * 3_600_000;
+      continue;
+    }
+    if (t + left <= close) return new Date(t + left - IST_OFFSET_MS);
+    left -= close - t;
+    t = day + 86_400_000 + dayStart * 3_600_000;
+  }
+  return new Date(t - IST_OFFSET_MS);
+}
+
+/** The standard cancellation policy from settings, as a snapshot. */
+export function standardPolicy(tiers: PolicyTier[]): PolicySnapshot {
+  const sorted = [...tiers].sort((a, b) => b.days_before - a.days_before);
+  const parts = sorted.map((t, i) =>
+    i === 0 && t.refund_bps === 10_000
+      ? `Free cancellation until ${t.days_before} days before check-in`
+      : `${t.refund_bps / 100}% refund until ${t.days_before} days before`,
+  );
+  return {
+    name: "Standard",
+    summary: `${parts.join(", ")}, then non-refundable.`,
+    non_refundable: false,
+    tiers: sorted,
+  };
+}
+
+/** Festival bookings: non-refundable, with free date changes if the hotel has rooms. */
+export function festivalPolicy(freeDateChanges: number, festivals: string[]): PolicySnapshot {
+  const change = freeDateChanges > 0 ? ` One free date change${freeDateChanges > 1 ? ` (up to ${freeDateChanges})` : ""} if the hotel has availability.` : "";
+  return {
+    name: "Festival",
+    summary: `${festivals.join(", ")}: festival dates are non-refundable once booked.${change}`,
+    non_refundable: true,
+    tiers: [],
+    free_date_changes: freeDateChanges,
   };
 }
 
@@ -247,7 +350,13 @@ export function cancellationOutcome(
 
 /** Plain-language policy, e.g. for the voucher. */
 export function describePolicy(policy: PolicySnapshot, checkIn: string): string[] {
-  if (policy.non_refundable) return ["Non-refundable once booked."];
+  if (policy.non_refundable) {
+    const n = policy.free_date_changes ?? 0;
+    return [
+      "Non-refundable once booked.",
+      ...(n > 0 ? [`You can change your dates ${n === 1 ? "once" : `up to ${n} times`} free of charge, if the hotel has rooms on the new dates.`] : []),
+    ];
+  }
   const tiers = [...policy.tiers].sort((a, b) => b.days_before - a.days_before);
   const out = tiers.map(
     (t) =>

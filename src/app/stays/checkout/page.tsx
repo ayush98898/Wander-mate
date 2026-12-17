@@ -6,6 +6,7 @@ import { CheckoutFlow } from "@/components/stays/checkout-flow";
 import { StaysBand } from "@/components/stays/ui";
 import { one } from "@/lib/stays/db";
 import { isYmd } from "@/lib/stays/money";
+import { getSettings } from "@/lib/stays/settings";
 
 export const metadata: Metadata = { title: "Checkout", robots: { index: false, follow: false } };
 
@@ -40,6 +41,8 @@ export default async function CheckoutPage({ searchParams }: Props) {
   const adults = n(sp.adults, 1, 16, 2);
   const children = n(sp.children, 0, 12, 0);
   const pkg = sp.package && /^[a-z0-9-]+$/.test(sp.package) ? sp.package : undefined;
+  const settings = await getSettings();
+  const c = settings.currency;
 
   return (
     <>
@@ -48,6 +51,7 @@ export default async function CheckoutPage({ searchParams }: Props) {
         <CheckoutFlow
           propertyName={property.name}
           guests={{ adults, children }}
+          rates={c.show ? { USD: c.USD, GBP: c.GBP, EUR: c.EUR, asOf: c.asOf } : null}
           base={{
             checkIn: sp.checkIn!,
             checkOut: sp.checkOut!,

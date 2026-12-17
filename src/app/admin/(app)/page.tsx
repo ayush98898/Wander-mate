@@ -116,7 +116,10 @@ export default async function Dashboard({ searchParams }: Props) {
                       <Link className="underline" href={`/admin/bookings/${b.id}`}>{b.code}</Link>
                     </td>
                     <td>{b.guest}</td>
-                    <td className={b.balance_due_date < d.today ? "text-red-800" : ""}>{formatDate(b.balance_due_date)}</td>
+                    <td className={b.balance_due_date < d.today ? "text-red-800" : ""}>
+                      {formatDate(b.balance_due_date)}
+                      {b.payment_option === "advance_on_arrival" ? <span className="block text-xs text-smoke">on arrival: concierge sends the payment link</span> : null}
+                    </td>
                     <td className="text-right">
                       <Money p={b.due} />
                     </td>

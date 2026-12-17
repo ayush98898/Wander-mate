@@ -2,6 +2,7 @@ import { audit } from "@/lib/stays/audit";
 import { one, pool } from "@/lib/stays/db";
 import { body, bookingFromLink, clientIp, json, rateLimit, route, str } from "@/lib/stays/http";
 import { enqueue } from "@/lib/stays/notify";
+import { getSettings } from "@/lib/stays/settings";
 
 /**
  * A guest asks to change dates or rooms. WanderMate re-checks availability and
@@ -19,7 +20,7 @@ export const POST = route(async (req: Request) => {
     audience: "wandermate",
     channel: "email",
     template: "change_request",
-    recipient: process.env.STAYS_OPS_EMAIL ?? "info@wandermate.in",
+    recipient: (await getSettings()).contacts.opsEmail,
     data: { code: bk!.code, message },
   });
   await audit(pool(), { type: "guest", ip }, "change_requested", "booking", id, undefined, { message });

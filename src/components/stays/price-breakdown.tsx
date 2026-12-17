@@ -1,11 +1,12 @@
 import type { PublicQuote } from "@/lib/stays/http";
+import type { Totals } from "@/lib/stays/quote";
 import { formatDate, formatINR, formatINRExact, pct } from "@/lib/stays/money";
 
 /**
  * The full price, item by item, with GST by rate and the amount due now. Every
  * rupee the guest will pay is on this card before they reach the payment step.
  */
-export function PriceBreakdown({ quote, compact = false }: { quote: PublicQuote; compact?: boolean }) {
+export function PriceBreakdown({ quote, compact = false, rates }: { quote: PublicQuote; compact?: boolean; rates?: CurrencyRates | null }) {
   const t = quote.totals;
   return (
     <div className="text-sm">
@@ -16,15 +17,7 @@ export function PriceBreakdown({ quote, compact = false }: { quote: PublicQuote;
               <span className="block">{i.description}</span>
               {i.kind === "experience" ? <span className="block text-xs text-smoke">{formatDate(i.startDate)}</span> : null}
             </span>
-            <span className="shrink-0 text-right">
-              {i.wasTotal ? (
-                <span className="block text-xs text-smoke">
-                  <s aria-label={`was ${formatINR(i.wasTotal)}`}>{formatINR(i.wasTotal)}</s>{" "}
-                  <span className="sr-only">lowest price in the previous 30 days</span>
-                </span>
-              ) : null}
-              {formatINR(i.total)}
-            </span>
+            <span className="shrink-0 text-right">{formatINR(i.total)}</span>
           </li>
         ))}
       </ul>
@@ -52,17 +45,8 @@ export function PriceBreakdown({ quote, compact = false }: { quote: PublicQuote;
         <span className="label">Total, taxes included</span>
         <strong className="display text-3xl font-normal">{formatINR(t.total)}</strong>
       </div>
-      {t.balance > 0 ? (
-        <p className="mt-2 text-ink-2">
-          Pay <strong className="font-medium">{formatINR(t.dueNow)}</strong> now and {formatINR(t.balance)} by {formatDate(t.balanceDueDate!)}. We send a
-          payment link before then.
-        </p>
-      ) : (
-        <p className="mt-2 text-ink-2">Paid in full now.</p>
-      )}
-      {quote.items.some((i) => i.wasTotal) ? (
-        <p className="mt-2 text-xs text-smoke">Struck-through prices are the lowest price for the same stay in the 30 days before today&apos;s price.</p>
-      ) : null}
+      {rates ? <ReferencePrice paise={t.total} rates={rates} /> : null}
+      <p className="mt-2 text-ink-2">{paymentLine(t)}</p>
     </div>
   );
 }
@@ -75,8 +59,31 @@ export function ModeNote({ mode, checkInTime }: { mode: "instant" | "on_request"
     </p>
   ) : (
     <p className="text-sm text-amber-900">
-      <strong className="font-medium">On request.</strong> These dates need the hotel&apos;s confirmation. We take your payment, the hotel answers within a few hours,
-      and if they can&apos;t confirm we refund you in full automatically.
+      <strong className="font-medium">On request.</strong> These dates need the hotel&apos;s confirmation. We take your payment and the hotel answers within 2 hours
+      (counted between 8 am and 10 pm, India time). If they can&apos;t confirm, or don&apos;t answer in time, we refund you in full automatically.
+    </p>
+  );
+}
+
+/** What is paid now and later, in one plain sentence. */
+export function paymentLine(t: Pick<Totals, "paymentOption" | "dueNow" | "balance" | "balanceDueDate">) {
+  if (t.balance <= 0) return "Paid in full now.";
+  if (t.paymentOption === "advance_on_arrival") {
+    return `Pay ${formatINR(t.dueNow)} now and ${formatINR(t.balance)} on arrival, at check-in or online any time before.`;
+  }
+  return `Pay ${formatINR(t.dueNow)} now and ${formatINR(t.balance)} by ${formatDate(t.balanceDueDate!)}. We send a payment link before then.`;
+}
+
+export type CurrencyRates = { USD: number; GBP: number; EUR: number; asOf: string };
+
+/** Approximate amounts in other currencies. The guest is always charged in rupees. */
+export function ReferencePrice({ paise, rates }: { paise: number; rates: CurrencyRates }) {
+  const rupees = paise / 100;
+  const fmt = (code: "USD" | "GBP" | "EUR") =>
+    new Intl.NumberFormat("en-GB", { style: "currency", currency: code, maximumFractionDigits: 0 }).format(rupees / rates[code]);
+  return (
+    <p className="mt-1 text-right text-xs text-smoke">
+      About {fmt("USD")} · {fmt("GBP")} · {fmt("EUR")}. For reference only; you are charged in INR.
     </p>
   );
 }

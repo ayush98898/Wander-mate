@@ -72,13 +72,19 @@ export function render(template: Template, d: Record<string, unknown>): { subjec
   const date = (k: string) => (d[k] ? formatDate(String(d[k])) : "");
   const manage = `${base()}/stays/manage?code=${encodeURIComponent(s("code"))}`;
   const stay = `${s("property")}, ${date("checkIn")} to ${date("checkOut")}`;
+  const balanceLine = () =>
+    Number(d.balance ?? 0) <= 0
+      ? ""
+      : s("paymentOption") === "advance_on_arrival"
+        ? `\nBalance ${money("balance")}: pay at check-in through our concierge's link or QR code, or online any time before: ${manage}`
+        : `\nBalance ${money("balance")}: due by ${date("balanceDueDate")}. We send a payment link before then.`;
   switch (template) {
     case "booking_received":
       return { subject: `Booking ${s("code")} received`, text: `We have your booking ${s("code")} for ${stay}. Complete payment to confirm it.` };
     case "booking_confirmed":
       return {
         subject: `Confirmed: ${s("property")}, ${date("checkIn")}`,
-        text: `Your stay is confirmed. Booking ID ${s("code")}: ${stay}. Total ${money("total")}, paid ${money("paid")}.\nVoucher and GST invoice: ${manage}\nCancellation: ${s("policy")}`,
+        text: `Your stay is confirmed. Booking ID ${s("code")}: ${stay}. Total ${money("total")}, paid ${money("paid")}.${balanceLine()}\nVoucher and GST invoice: ${manage}\nCancellation: ${s("policy")}`,
       };
     case "on_request_pending":
       return {
@@ -105,7 +111,7 @@ export function render(template: Template, d: Record<string, unknown>): { subjec
     case "arrival_reminder":
       return {
         subject: `See you soon at ${s("property")}`,
-        text: `Check-in from ${s("checkInTime")} on ${date("checkIn")}. Address: ${s("address")}. ${s("access")}\nConcierge: ${site.phoneDisplay}\nYour booking: ${manage}`,
+        text: `Check-in from ${s("checkInTime")} on ${date("checkIn")}. Address: ${s("address")}. ${s("access")}${balanceLine()}\nConcierge: ${s("concierge") || site.phoneDisplay}\nYour booking: ${manage}`,
       };
     case "booking_cancelled":
       return {

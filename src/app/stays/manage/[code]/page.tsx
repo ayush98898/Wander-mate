@@ -7,8 +7,8 @@ import { AutoRefresh } from "@/components/stays/auto-refresh";
 import { ManageActions } from "@/components/stays/manage-actions";
 import { MarketingConsent } from "@/components/stays/marketing-consent";
 import { StaysBand } from "@/components/stays/ui";
-import { site } from "@/lib/content";
 import { bookingDetail } from "@/lib/stays/booking";
+import { getSettings } from "@/lib/stays/settings";
 import { one } from "@/lib/stays/db";
 import { checkManageKey } from "@/lib/stays/http";
 import { formatDate, formatINR, formatINRExact, todayIST } from "@/lib/stays/money";
@@ -34,6 +34,7 @@ const STATUS: Record<string, { title: string; body: string }> = {
 
 export default async function ManageBooking({ params, searchParams }: Props) {
   await connection();
+  const support = (await getSettings()).contacts;
   const { code } = await params;
   const { k, new: fresh } = await searchParams;
   const row = await one<{ id: string }>(`SELECT id FROM bookings WHERE code = upper($1)`, [decodeURIComponent(code)]);
@@ -41,7 +42,7 @@ export default async function ManageBooking({ params, searchParams }: Props) {
   const b = (await bookingDetail(row.id))!;
   const s = STATUS[b.status];
   const paid = b.amount_paid - b.amount_refunded;
-  const balance = b.status === "confirmed" ? Math.max(0, b.grand_total - paid) : 0;
+  const balance = ["confirmed", "checked_in"].includes(b.status) ? Math.max(0, b.grand_total - paid) : 0;
   const roomPolicy = b.items.find((i) => i.kind === "room")?.cancellation_policy;
   const linkQs = `code=${encodeURIComponent(b.code)}&k=${k}`;
   const respondBy = b.respond_by ? new Date(b.respond_by).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) : null;
@@ -123,7 +124,11 @@ export default async function ManageBooking({ params, searchParams }: Props) {
               ) : null}
               {balance ? (
                 <div className="flex justify-between font-medium">
-                  <dt>Balance due{b.balance_due_date ? ` by ${formatDate(b.balance_due_date)}` : ""}</dt>
+                  <dt>
+                    {b.payment_option === "advance_on_arrival"
+                      ? "Balance due on arrival (or pay online now)"
+                      : `Balance due${b.balance_due_date ? ` by ${formatDate(b.balance_due_date)}` : ""}`}
+                  </dt>
                   <dd>{formatINRExact(balance)}</dd>
                 </div>
               ) : null}
@@ -193,7 +198,7 @@ export default async function ManageBooking({ params, searchParams }: Props) {
           <section className="text-sm text-ink-2">
             <h2 className="label text-ink">Help</h2>
             <p className="mt-2">
-              WanderMate concierge: {site.phoneDisplay} · {site.email}
+              WanderMate concierge: {support.supportPhone} · {support.supportEmail}
             </p>
             <p className="mt-2">
               Something wrong? <Link href="/stays/legal/grievance" className="ul">Raise a complaint</Link> and get a ticket number.

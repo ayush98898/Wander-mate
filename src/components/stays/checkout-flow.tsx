@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { ModeNote, PriceBreakdown } from "@/components/stays/price-breakdown";
+import { type CurrencyRates, ModeNote, PriceBreakdown } from "@/components/stays/price-breakdown";
 import { payWithRazorpay } from "@/components/stays/razorpay-checkout";
 import { readSource } from "@/components/stays/utm";
 import type { PublicQuote } from "@/lib/stays/http";
 import { formatDate, formatINR, nightsBetween } from "@/lib/stays/money";
-import { describePolicy } from "@/lib/stays/quote";
+import { describePolicy, type PaymentOption } from "@/lib/stays/quote";
 
 type BaseRequest = {
   checkIn: string;
@@ -31,13 +31,29 @@ type Slot = {
   left: number;
 };
 
+const OPTION_TITLE: Record<PaymentOption, string> = {
+  full: "Pay in full now",
+  advance_online: "Pay part now, the rest online before arrival",
+  advance_on_arrival: "Pay part now, the rest on arrival",
+};
+
 const field = "mt-1.5 block min-h-12 w-full border border-ink/25 bg-paper px-3 text-ink focus:border-ink";
 
 /**
  * Checkout on one page, in the brief's order: the stay, optional add-ons (none
  * pre-selected), guest details, the exact policy and consent, then payment.
  */
-export function CheckoutFlow({ base, propertyName, guests }: { base: BaseRequest; propertyName: string; guests: { adults: number; children: number } }) {
+export function CheckoutFlow({
+  base,
+  propertyName,
+  guests,
+  rates,
+}: {
+  base: BaseRequest;
+  propertyName: string;
+  guests: { adults: number; children: number };
+  rates: CurrencyRates | null;
+}) {
   const router = useRouter();
   const [quote, setQuote] = useState<PublicQuote | null>(null);
   const [quoteError, setQuoteError] = useState<string | null>(null);
@@ -50,10 +66,15 @@ export function CheckoutFlow({ base, propertyName, guests }: { base: BaseRequest
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [changed, setChanged] = useState(false);
+  const [paymentOption, setPaymentOption] = useState<PaymentOption | null>(null);
 
   const request = useMemo(
-    () => ({ ...base, experiences: Object.entries(addons).filter(([, n]) => n > 0).map(([slotId, quantity]) => ({ slotId, quantity })) }),
-    [base, addons],
+    () => ({
+      ...base,
+      experiences: Object.entries(addons).filter(([, n]) => n > 0).map(([slotId, quantity]) => ({ slotId, quantity })),
+      ...(paymentOption ? { paymentOption } : {}),
+    }),
+    [base, addons, paymentOption],
   );
 
   const refresh = useCallback(async () => {
@@ -103,6 +124,7 @@ export function CheckoutFlow({ base, propertyName, guests }: { base: BaseRequest
           marketingOptIn: marketing,
           expectedTotal: quote.totals.total,
           expectedMode: quote.mode,
+          expectedDueNow: quote.totals.dueNow,
           source: readSource(),
         }),
       });
@@ -272,9 +294,54 @@ export function CheckoutFlow({ base, propertyName, guests }: { base: BaseRequest
           </div>
         </section>
 
+        {quote ? (
+          <section aria-labelledby="s-pay">
+            <h2 id="s-pay" className="display text-4xl">
+              {byExperience.length ? "4" : "3"}. How you&apos;d like to pay
+            </h2>
+            {quote.totals.options.length > 1 ? (
+              <fieldset className="mt-6 space-y-3">
+                <legend className="sr-only">Payment option</legend>
+                {quote.totals.options.map((o) => (
+                  <label
+                    key={o.option}
+                    className={`flex cursor-pointer items-start gap-3 border p-4 text-sm ${quote.totals.paymentOption === o.option ? "border-ink" : "border-ink/15"}`}
+                  >
+                    <input
+                      type="radio"
+                      name="paymentOption"
+                      className="mt-0.5 size-5 shrink-0 accent-ink"
+                      checked={quote.totals.paymentOption === o.option}
+                      onChange={() => setPaymentOption(o.option)}
+                    />
+                    <span>
+                      <span className="block font-medium">{OPTION_TITLE[o.option]}</span>
+                      <span className="mt-1 block text-ink-2">
+                        {o.option === "full"
+                          ? `${formatINR(o.dueNow)} now. Nothing more to pay.`
+                          : o.option === "advance_online"
+                            ? `${formatINR(o.dueNow)} now, ${formatINR(o.balance)} online by ${formatDate(o.balanceDueDate!)}. We send a payment link before then.`
+                            : `${formatINR(o.dueNow)} now, ${formatINR(o.balance)} when you arrive: pay at check-in through our concierge's link or QR code, or online from Manage booking any time before.`}
+                      </span>
+                    </span>
+                  </label>
+                ))}
+              </fieldset>
+            ) : (
+              <p className="mt-3 text-sm text-ink-2">
+                {quote.totals.fullOnlyReason === "festival"
+                  ? `These dates fall on ${quote.festivals.join(", ")}: festival stays are paid in full when you book.`
+                  : quote.totals.fullOnlyReason === "close_to_arrival"
+                    ? "Your stay is close enough that it is paid in full when you book."
+                    : "This rate is paid in full when you book."}
+              </p>
+            )}
+          </section>
+        ) : null}
+
         <section aria-labelledby="s4">
           <h2 id="s4" className="display text-4xl">
-            {byExperience.length ? "4" : "3"}. Cancellation and consent
+            {(byExperience.length ? 4 : 3) + (quote ? 1 : 0)}. Cancellation and consent
           </h2>
           {policies.map((p) => (
             <div key={p.summary} className="mt-4 border-l-2 border-ochre bg-paper p-4 text-sm">
@@ -313,7 +380,7 @@ export function CheckoutFlow({ base, propertyName, guests }: { base: BaseRequest
                 {quoteError} <Link href={`/stays/${base.citySlug}`} className="ul">Choose other dates</Link>
               </p>
             ) : quote ? (
-              <PriceBreakdown quote={quote} />
+              <PriceBreakdown quote={quote} rates={rates} />
             ) : (
               <p className="text-sm text-smoke">Checking live price…</p>
             )}

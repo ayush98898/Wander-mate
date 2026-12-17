@@ -1,33 +1,39 @@
 /*
  * Policy pages for Curated Stays. DRAFT wording written to the brief's
  * checklist: WanderMate's lawyer must review and replace it before launch.
- * Company details come from environment variables so they are set once.
+ * The legal entity is fixed in code; contacts, the grievance officer and the
+ * booking rules come from the admin Settings page.
  */
 
-import { site } from "@/lib/content";
+import { legalEntity } from "@/lib/content";
 
-import { staysConfig } from "./config";
+import { standardPolicy } from "./quote";
+import type { StaysSettings } from "./settings";
 
-export const company = () => ({
-  legalName: process.env.WM_LEGAL_NAME ?? "[Legal entity name to be added]",
-  address: process.env.WM_REGISTERED_ADDRESS ?? site.address,
-  gstin: process.env.WM_GSTIN ?? "[GSTIN to be added]",
-  email: site.email,
-  phone: site.phoneDisplay,
+export const company = (s: StaysSettings) => ({
+  legalName: legalEntity.name,
+  address: legalEntity.address,
+  gstin: legalEntity.gstin,
+  email: s.contacts.supportEmail,
+  phone: s.contacts.supportPhone,
   grievance: {
-    name: process.env.STAYS_GRIEVANCE_OFFICER_NAME ?? "[Grievance officer to be appointed]",
-    designation: process.env.STAYS_GRIEVANCE_OFFICER_TITLE ?? "Grievance Officer",
-    email: process.env.STAYS_GRIEVANCE_EMAIL ?? site.email,
-    phone: process.env.STAYS_GRIEVANCE_PHONE ?? site.phoneDisplay,
+    name: s.grievance.name || "[Grievance officer to be appointed]",
+    designation: s.grievance.designation || "Grievance Officer",
+    email: s.grievance.email || s.contacts.supportEmail,
+    phone: s.grievance.phone || s.contacts.supportPhone,
   },
-  privacyEmail: process.env.STAYS_PRIVACY_EMAIL ?? site.email,
+  privacyEmail: process.env.STAYS_PRIVACY_EMAIL ?? s.contacts.supportEmail,
   darkPatternCertificate: process.env.STAYS_DARK_PATTERN_CERT_URL ?? null,
 });
 
 export type LegalPage = { slug: string; title: string; intro: string; sections: { h: string; p: string[] }[] };
 
-export function legalPages(): LegalPage[] {
-  const c = company();
+export function legalPages(s: StaysSettings): LegalPage[] {
+  const c = company(s);
+  const pay = s.payment;
+  const advance = `${pay.advanceBps / 100}%`;
+  const standard = standardPolicy(s.cancellation.standard);
+  const changes = s.cancellation.festivalFreeDateChanges;
   return [
     {
       slug: "terms",
@@ -45,7 +51,8 @@ export function legalPages(): LegalPage[] {
           h: "Price and payment",
           p: [
             "The price you see includes all taxes. There are no booking or convenience fees. The total on the checkout page is the amount charged.",
-            "Some rates are paid in full when you book; others take an advance and the balance before arrival, as shown before you pay. We send a payment link for the balance. If the balance is not paid by the date shown, we may cancel the booking under its cancellation policy after reminding you.",
+            `You choose how to pay at checkout: in full; ${advance} now and the rest online by ${pay.balanceDaysBefore} days before check-in${pay.payOnArrival ? `; or ${advance} now and the rest on arrival` : ""}. Bookings made within ${pay.balanceDaysBefore} days of arrival, and stays on festival dates, are paid in full.`,
+            `For an online balance we send a payment link before it is due; if it is not paid by the date shown, we may cancel the booking under its cancellation policy after reminding you.${pay.payOnArrival ? " A balance due on arrival is paid to WanderMate at check-in, through our concierge's payment link or QR code, or online from Manage booking at any time before." : ""}`,
           ],
         },
         {
@@ -57,7 +64,7 @@ export function legalPages(): LegalPage[] {
         {
           h: "Cancellation and changes",
           p: [
-            "Each rate has its own cancellation policy, shown before you pay, on your voucher and in Manage booking. You can cancel online at any time before check-in and see your refund before you confirm.",
+            "The cancellation policy for your booking is shown before you pay, on your voucher and in Manage booking. You can cancel online at any time before check-in and see your refund before you confirm.",
             "If the hotel or WanderMate cancels, you get a full refund, and we will offer an alternative stay where we can (only with your agreement).",
           ],
         },
@@ -83,10 +90,10 @@ export function legalPages(): LegalPage[] {
       intro: "How cancellations and refunds work. The policy for your exact booking is shown before you pay and in Manage booking.",
       sections: [
         {
-          h: "Our standard policies",
+          h: "Our policies",
           p: [
-            "Flexible: free cancellation until 7 days before check-in, 50% refund until 3 days before, then non-refundable.",
-            "Festival dates (such as Dev Deepawali): non-refundable once booked.",
+            `Standard: ${standard.summary}`,
+            `Festival dates (such as Dev Deepawali): non-refundable once booked.${changes > 0 ? ` You can change your dates ${changes === 1 ? "once" : `up to ${changes} times`} free of charge if the hotel has rooms on the new dates.` : ""}`,
             "Days are counted to the hotel's check-in time on your arrival date, India time.",
           ],
         },
@@ -117,7 +124,7 @@ export function legalPages(): LegalPage[] {
           p: [
             "All prices are in Indian rupees and include GST. Any amounts shown in other currencies are for reference only; you are always charged in rupees.",
             "Hotel rooms carry GST of 5% where the room costs ₹7,500 or less a night, and 18% above that, worked out per room per night. Experiences and transfers carry the GST rate shown at checkout.",
-            "A struck-through price is the lowest price we offered for the same stay in the 30 days before today's price. We only show one when it is true.",
+            "We show one price: the price you pay. We don't show struck-through prices or percentage discounts.",
           ],
         },
         {
@@ -125,7 +132,7 @@ export function legalPages(): LegalPage[] {
           p: [
             "Payments are processed by Razorpay, an RBI-authorised payment aggregator: UPI, cards, net banking, wallets and EMI where available, and international cards.",
             "You enter your card or bank details in Razorpay's secure window. WanderMate never sees or stores your card number, CVV or expiry.",
-            `Advance rates take the advance shown at checkout; the balance is due ${staysConfig.balanceDaysBefore} days before check-in, and we send you a link.`,
+            `If you pay an advance, the balance is due online ${pay.balanceDaysBefore} days before check-in (we send you a link)${pay.payOnArrival ? ", or on arrival if you chose that at checkout" : ""}.`,
           ],
         },
       ],

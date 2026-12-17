@@ -16,6 +16,7 @@ import {
   bulkRates,
   eraseGuest,
   manualRefund,
+  recordFreeDateChange,
   resendGuestMessage,
   retryRefunds,
   setListingStatus,
@@ -41,6 +42,7 @@ import { type Actor, audit } from "@/lib/stays/audit";
 import { cancelBooking, type CancelBy, respondOnRequest } from "@/lib/stays/booking";
 import { one, pool, q } from "@/lib/stays/db";
 import { rateLimit } from "@/lib/stays/http";
+import { addFestival, parseGroup, removeFestival, saveGroup, SettingsError, type SettingsGroup } from "@/lib/stays/settings";
 
 // ---------------------------------------------------------------- helpers
 
@@ -94,7 +96,7 @@ async function act(fd: FormData, roles: Role[], fn: (a: Admin, actor: Actor) => 
     msg = await fn(admin, { type: "admin", id: admin.id, ip });
   } catch (e) {
     kind = "err";
-    if (e instanceof AdminError) msg = e.message;
+    if (e instanceof AdminError || e instanceof SettingsError) msg = e.message;
     else {
       console.error("[stays admin]", e);
       msg = "Something went wrong. Nothing was changed.";
@@ -374,5 +376,39 @@ export async function grievanceAction(fd: FormData) {
     if (op !== "acknowledge" && op !== "resolve" && op !== "close") throw new AdminError("Unknown change.");
     await updateGrievance(uuid(s(fd, "id")), op, s(fd, "outcome"), actor);
     return "Saved.";
+  });
+}
+
+// ---------------------------------------------------------------- festival date changes and settings
+
+export async function freeDateChangeAction(fd: FormData) {
+  await act(fd, ["operations"], async (_a, actor) => {
+    await recordFreeDateChange(uuid(s(fd, "id")), actor);
+    return "Free date change recorded.";
+  });
+}
+
+const GROUPS: SettingsGroup[] = ["booking", "payment", "cancellation", "gst", "currency", "contacts", "grievance"];
+
+/** Settings are the owner's: they change prices, payment terms and refunds for every booking that follows. */
+export async function settingsAction(fd: FormData) {
+  await act(fd, ["owner"], async (_a, actor) => {
+    const group = s(fd, "group") as SettingsGroup;
+    if (!GROUPS.includes(group)) throw new AdminError("Unknown settings group.");
+    const fields: Record<string, string> = {};
+    for (const [k, v] of fd.entries()) if (typeof v === "string") fields[k] = v;
+    await saveGroup(group, parseGroup(group, fields), actor);
+    return "Settings saved. New bookings use them from now; bookings already made keep the terms they were sold with.";
+  });
+}
+
+export async function festivalAction(fd: FormData) {
+  await act(fd, ["owner", "operations"], async (_a, actor) => {
+    if (s(fd, "remove")) {
+      await removeFestival(uuid(s(fd, "remove")), actor);
+      return "Festival dates removed.";
+    }
+    await addFestival({ cityId: uuid(s(fd, "city_id")), name: s(fd, "name"), startsOn: s(fd, "starts_on"), endsOn: s(fd, "ends_on") }, actor);
+    return "Festival dates added. Stays touching them are paid in full under the festival policy.";
   });
 }

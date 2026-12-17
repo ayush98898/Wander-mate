@@ -4,6 +4,7 @@ import { audit } from "@/lib/stays/audit";
 import { one, pool } from "@/lib/stays/db";
 import { body, clientIp, emailOk, HttpError, json, rateLimit, route, str } from "@/lib/stays/http";
 import { enqueue } from "@/lib/stays/notify";
+import { getSettings } from "@/lib/stays/settings";
 
 /** Log a complaint with a ticket number and send the guest a copy of it as recorded. */
 export const POST = route(async (req: Request) => {
@@ -27,7 +28,7 @@ export const POST = route(async (req: Request) => {
     audience: "wandermate",
     channel: "email",
     template: "grievance_received",
-    recipient: process.env.STAYS_GRIEVANCE_EMAIL ?? process.env.STAYS_OPS_EMAIL ?? "info@wandermate.in",
+    recipient: ((s) => s.grievance.email || s.contacts.opsEmail)(await getSettings()),
     data: { ticket, description: `${name} <${email}> ${mobile}\n\n${description}` },
   });
   await audit(pool(), { type: "guest", ip }, "grievance_received", "grievance", row!.id, undefined, { ticket });

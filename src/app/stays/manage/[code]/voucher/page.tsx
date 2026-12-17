@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 
 import { PrintButton } from "@/components/stays/print-button";
-import { site } from "@/lib/content";
 import { bookingDetail } from "@/lib/stays/booking";
+import { getSettings } from "@/lib/stays/settings";
 import { one } from "@/lib/stays/db";
 import { checkManageKey } from "@/lib/stays/http";
 import { formatDate, formatINRExact } from "@/lib/stays/money";
@@ -17,6 +17,7 @@ type Props = { params: Promise<{ code: string }>; searchParams: Promise<Record<s
 /** The voucher the guest shows at check-in. Print, or save as PDF from the print dialog. */
 export default async function Voucher({ params, searchParams }: Props) {
   await connection();
+  const support = (await getSettings()).contacts;
   const { code } = await params;
   const { k } = await searchParams;
   const row = await one<{ id: string }>(`SELECT id FROM bookings WHERE code = upper($1)`, [decodeURIComponent(code)]);
@@ -75,7 +76,7 @@ export default async function Voucher({ params, searchParams }: Props) {
         Please carry a government photo ID for every guest. Guests from outside India: your passport and visa, for the hotel&apos;s Form C.
       </p>
       <p className="mt-2 text-sm">
-        WanderMate concierge: {site.phoneDisplay} · {site.email}
+        WanderMate concierge: {support.supportPhone} · {support.supportEmail}
       </p>
       <div className="mt-10">
         <PrintButton />

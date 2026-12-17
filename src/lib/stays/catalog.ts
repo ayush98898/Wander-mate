@@ -6,7 +6,8 @@
 import { staysConfig } from "./config";
 import { type Db, one, pool, q } from "./db";
 import { accommodationGstBps, addDays, nightsBetween, taxOn, todayIST } from "./money";
-import type { PolicySnapshot } from "./quote";
+import { type PolicySnapshot, standardPolicy } from "./quote";
+import { getSettings } from "./settings";
 
 export type Media = { type: "image" | "video"; src: string; alt: string; poster?: string };
 export type Faq = { q: string; a: string };
@@ -142,17 +143,19 @@ export async function propertyBySlug(citySlug: string, slug: string, db: Db = po
   );
   const plans = await q<RoomTypeDetail["plans"][number] & { room_type_id: string }>(
     `SELECT rp.id, rp.room_type_id, rp.name, rp.meal_plan, rp.payment_rule, rp.advance_bps, rp.on_request_allowed,
-            json_build_object('name', cp.name, 'summary', cp.summary, 'non_refundable', cp.non_refundable, 'tiers', cp.tiers) policy
-       FROM rate_plans rp JOIN cancellation_policies cp ON cp.id = rp.cancellation_policy_id
+            CASE WHEN cp.id IS NULL THEN NULL ELSE json_build_object('name', cp.name, 'summary', cp.summary, 'non_refundable', cp.non_refundable,
+              'tiers', cp.tiers, 'free_date_changes', cp.free_date_changes) END policy
+       FROM rate_plans rp LEFT JOIN cancellation_policies cp ON cp.id = rp.cancellation_policy_id
       WHERE rp.active AND rp.room_type_id = ANY($1::uuid[]) ORDER BY rp.sort`,
     [rooms.map((r) => r.id)],
     db,
   );
   const cards = await propertiesInCity(p.city_id, {}, db);
+  const std = standardPolicy((await getSettings(db)).cancellation.standard);
   return {
     ...p,
     from_price: cards.find((c) => c.id === p.id)?.from_price ?? null,
-    rooms: rooms.map((r) => ({ ...r, plans: plans.filter((x) => x.room_type_id === r.id) })),
+    rooms: rooms.map((r) => ({ ...r, plans: plans.filter((x) => x.room_type_id === r.id).map((x) => ({ ...x, policy: x.policy ?? std })) })),
   };
 }
 
@@ -263,9 +266,10 @@ export async function packageBySlug(citySlug: string, slug: string, db: Db = poo
   if (!p) return null;
   const room = await one<{ rate_plan_id: string; name: string; max_adults: number; max_children: number; max_occupancy: number; policy: PolicySnapshot }>(
     `SELECT pc.rate_plan_id, rt.name, rt.max_adults, rt.max_children, rt.max_occupancy,
-            json_build_object('name', cp.name, 'summary', cp.summary, 'non_refundable', cp.non_refundable, 'tiers', cp.tiers) policy
+            CASE WHEN cp.id IS NULL THEN NULL ELSE json_build_object('name', cp.name, 'summary', cp.summary, 'non_refundable', cp.non_refundable,
+              'tiers', cp.tiers, 'free_date_changes', cp.free_date_changes) END policy
        FROM package_components pc JOIN rate_plans rp ON rp.id = pc.rate_plan_id JOIN room_types rt ON rt.id = rp.room_type_id
-       JOIN cancellation_policies cp ON cp.id = rp.cancellation_policy_id
+       LEFT JOIN cancellation_policies cp ON cp.id = rp.cancellation_policy_id
       WHERE pc.package_id = $1 AND pc.kind = 'room' LIMIT 1`,
     [p.id],
     db,
@@ -275,7 +279,7 @@ export async function packageBySlug(citySlug: string, slug: string, db: Db = poo
     ...p,
     room_rate_plan_id: room.rate_plan_id,
     room: { name: room.name, max_adults: room.max_adults, max_children: room.max_children, max_occupancy: room.max_occupancy },
-    policy: room.policy,
+    policy: room.policy ?? standardPolicy((await getSettings(db)).cancellation.standard),
     from_price_couple: await packageFromPrice(p.id, p.nights, db),
   };
 }

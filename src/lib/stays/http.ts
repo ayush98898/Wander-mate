@@ -95,7 +95,9 @@ export function parseQuoteRequest(raw: unknown): QuoteRequest {
     : [];
   const packageSlug = typeof r.packageSlug === "string" && /^[a-z0-9-]{1,80}$/.test(r.packageSlug) ? r.packageSlug : null;
   const citySlug = typeof r.citySlug === "string" && /^[a-z0-9-]{1,40}$/.test(r.citySlug) ? r.citySlug : undefined;
-  return { checkIn: r.checkIn, checkOut: r.checkOut, rooms, experiences, packageSlug, citySlug };
+  const paymentOption =
+    r.paymentOption === "full" || r.paymentOption === "advance_online" || r.paymentOption === "advance_on_arrival" ? r.paymentOption : undefined;
+  return { checkIn: r.checkIn, checkOut: r.checkOut, rooms, experiences, packageSlug, citySlug, paymentOption };
 }
 
 export function str(v: unknown, name: string, max: number, required = true): string {
@@ -124,6 +126,7 @@ export function publicQuote(q: Quote) {
     checkInTime: q.checkInTime,
     roomsLeft: q.roomsLeft,
     totals: q.totals,
+    festivals: q.festivals,
     items: q.items.map((i) => ({
       kind: i.kind,
       ref: i.ref,
@@ -134,7 +137,6 @@ export function publicQuote(q: Quote) {
       taxable: i.taxable,
       tax: i.tax,
       total: i.total,
-      wasTotal: i.wasTotal,
       paymentRule: i.paymentRule,
       advanceBps: i.advanceBps,
       policy: i.policy,

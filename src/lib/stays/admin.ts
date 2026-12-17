@@ -45,10 +45,10 @@ export async function dashboard(now = new Date()) {
        FROM m`,
       [monthStart],
     ),
-    q<{ id: string; code: string; guest: string; due: number; balance_due_date: string }>(
-      `SELECT b.id, b.code, g.name guest, (b.grand_total - b.amount_paid) due, b.balance_due_date
+    q<{ id: string; code: string; guest: string; due: number; balance_due_date: string; payment_option: string }>(
+      `SELECT b.id, b.code, g.name guest, (b.grand_total - b.amount_paid) due, b.balance_due_date, b.payment_option
          FROM bookings b JOIN guests g ON g.id = b.guest_id
-        WHERE b.status = 'confirmed' AND b.amount_paid < b.grand_total AND b.balance_due_date <= $1::date + 14
+        WHERE b.status IN ('confirmed','checked_in') AND b.amount_paid < b.grand_total AND b.balance_due_date <= $1::date + 14
         ORDER BY b.balance_due_date`,
       [today],
     ),
@@ -583,4 +583,19 @@ export async function auditEntries(f: { entity?: string; entityId?: string; acti
       ${where.length ? `WHERE ${where.join(" AND ")}` : ""} ORDER BY a.id DESC LIMIT 300`,
     args,
   );
+}
+
+/** Record a festival booking's free date change, once the stay has been moved to dates the hotel confirmed. */
+export async function recordFreeDateChange(bookingId: string, actor: Actor) {
+  await tx(async (t) => {
+    const b = await one<{ festival: boolean; free_date_changes: number; date_changes_used: number; status: string }>(
+      `SELECT festival, free_date_changes, date_changes_used, status FROM bookings WHERE id = $1 FOR UPDATE`,
+      [bookingId],
+      t,
+    );
+    if (!b) throw new AdminError("Booking not found.");
+    if (!b.festival || b.date_changes_used >= b.free_date_changes) throw new AdminError("No free date change is left on this booking.");
+    await q(`UPDATE bookings SET date_changes_used = date_changes_used + 1, updated_at = now() WHERE id = $1`, [bookingId], t);
+    await audit(t, actor, "free_date_change_used", "booking", bookingId, { used: b.date_changes_used }, { used: b.date_changes_used + 1 });
+  });
 }
