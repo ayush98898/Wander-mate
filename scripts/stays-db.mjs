@@ -108,8 +108,8 @@ async function build() {
   }
 }
 
-await client.connect();
 try {
+  await client.connect();
   if (cmd === "migrate") await migrate();
   else if (cmd === "build") await build();
   else if (cmd === "seed") await seed();
@@ -120,8 +120,9 @@ try {
   }
 } catch (e) {
   console.error(`[stays-db] ${e.message}`);
+  if (e.code === "28P01") console.error("[stays-db] The database rejected the password in DATABASE_URL / POSTGRES_URL.");
   // A preview still deploys the rest of the site if its database is unreachable.
   process.exitCode = cmd === "build" && buildPlan() === "preview" ? 0 : 1;
 } finally {
-  await client.end();
+  await client.end().catch(() => {});
 }
