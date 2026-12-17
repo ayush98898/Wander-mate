@@ -40,9 +40,9 @@ Last reviewed: 17 December 2026, at build time.
 | Pattern | Status |
 | --- | --- |
 | False urgency, fake "only 1 left" | Built: no countdown timers. "N rooms of this type left" appears only when 2 or fewer are really free for the chosen dates, read from live inventory at that moment. Lawyer to confirm they're happy with a true count; it can be removed in `booking-panel.tsx`. |
-| Basket sneaking, pre-ticked add-ons | Built: add-ons start at zero; no ticked boxes; test checks marketing is unticked |
+| Basket sneaking, pre-ticked add-ons | Built: add-ons start at "Not added" at checkout and after booking; no ticked boxes; tests check that a booking has no add-ons unless chosen and that marketing is unticked |
 | Drip pricing | Built: GST included in every price shown; no fees at payment; checkout refuses if the total changed |
-| Confirm-shaming, nagging, trick questions | Built: plain buttons, no pop-ups |
+| Confirm-shaming, nagging, trick questions | Built: plain buttons, no pop-ups. One add-on suggestion email per booking at most, with an opt-out on the booking page (test "Pre-arrival suggestion") |
 | Forced account creation | Built: no account; a signed link manages the booking |
 | Disguised ads | Built: sponsored label |
 | Hard-to-cancel | Built: cancel online from the booking page, with the refund shown first |
@@ -85,7 +85,7 @@ Last reviewed: 17 December 2026, at build time.
 | --- | --- |
 | GST-compliant invoices and credit notes | Built: gapless series per financial year (`INV/26-27/00001`), max 16 characters, supplier and recipient GSTIN, HSN/SAC, CGST+SGST or IGST by place of supply. Supplier: WanderMate Journeys LLP. |
 | Room GST per room per night (5% up to ₹7,500, 18% above) | Built; test with ₹7,000 and ₹12,000 rooms in one booking |
-| Configurable GST for other products | Built: per experience, per rate plan (`gst_mode`, `gst_bps`) and per tier component (its own rate, else the Settings default by kind). Tier components are WanderMate's own services and are on WanderMate's invoice in every invoice flow. **CA to confirm** the rate and SAC for each component (default SAC 998555). |
+| Configurable GST for other products | Built: per experience, per rate plan (`gst_mode`, `gst_bps`) and per tier component (its own rate, else the Settings default by kind). Add-ons and tier components are WanderMate's own services and are on WanderMate's invoice in every invoice flow; an add-on bought after booking gets its own invoice, and a cancellation credits every invoice in proportion. **CA to confirm** the rate and SAC for each component (default SAC 998555). |
 | Merchant and commission invoice flows | Built: per property `invoice_flow` = `wandermate`, `hotel` or `eco_9_5`. **CA to confirm per hotel**, especially section 9(5). |
 | GST reports for filing | Built: Admin → Finance → GST documents CSV |
 

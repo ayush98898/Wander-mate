@@ -49,12 +49,12 @@ export default async function Voucher({ params, searchParams }: Props) {
         <div><dt className="label">Arrival</dt><dd className="mt-1">{b.arrival_time ?? "Not given"}</dd></div>
         <div className="col-span-2"><dt className="label">Requests</dt><dd className="mt-1">{b.special_requests ?? "None"}</dd></div>
       </dl>
-      <h2 className="label mt-8">Booked</h2>
+      <h2 className="label mt-8">Booked{b.tier_name ? `: ${b.tier_name}` : ""}</h2>
       <ul className="mt-2 space-y-1 text-sm">
         {b.items.map((i, n) => (
           <li key={n}>
             {i.description}
-            {i.kind === "experience" ? ` · ${formatDate(i.start_date)}` : ""}
+            {i.kind !== "room" ? ` · ${formatDate(i.start_date)}` : ""}
           </li>
         ))}
       </ul>

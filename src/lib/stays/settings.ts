@@ -31,6 +31,8 @@ export type StaysSettings = {
     onRequestDayEnd: number;
     /** Arrival reminder, days before check-in. */
     reminderDaysBefore: number;
+    /** The one pre-arrival add-on suggestion goes this many days before arrival. */
+    addonTipDaysBefore: number;
   };
   payment: {
     /** Share paid at booking when the guest pays an advance. */
@@ -86,6 +88,7 @@ export function defaultSettings(): StaysSettings {
       onRequestDayStart: 8,
       onRequestDayEnd: 22,
       reminderDaysBefore: int("STAYS_REMINDER_DAYS_BEFORE", 2),
+      addonTipDaysBefore: 7,
     },
     payment: {
       advanceBps: 3000,
@@ -178,6 +181,7 @@ export function parseGroup(group: SettingsGroup, f: Record<string, string>): Sta
         onRequestDayStart: start,
         onRequestDayEnd: end,
         reminderDaysBefore: intIn(f.reminderDaysBefore, "Arrival reminder", 1, 14),
+        addonTipDaysBefore: intIn(f.addonTipDaysBefore, "Add-on suggestion", 2, 30),
       };
     }
     case "payment":

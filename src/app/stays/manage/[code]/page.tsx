@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 
 import { AutoRefresh } from "@/components/stays/auto-refresh";
+import { ExtrasPanel } from "@/components/stays/extras-panel";
 import { ManageActions } from "@/components/stays/manage-actions";
 import { MarketingConsent } from "@/components/stays/marketing-consent";
 import { StaysBand } from "@/components/stays/ui";
@@ -12,6 +13,7 @@ import { getSettings } from "@/lib/stays/settings";
 import { one } from "@/lib/stays/db";
 import { checkManageKey } from "@/lib/stays/http";
 import { formatDate, formatINR, formatINRExact, todayIST } from "@/lib/stays/money";
+import { extrasOffer } from "@/lib/stays/extras";
 import { describePolicy } from "@/lib/stays/quote";
 
 export const metadata: Metadata = { title: "Your booking", robots: { index: false, follow: false } };
@@ -45,6 +47,7 @@ export default async function ManageBooking({ params, searchParams }: Props) {
   const balance = ["confirmed", "checked_in"].includes(b.status) ? Math.max(0, b.grand_total - paid) : 0;
   const roomPolicy = b.items.find((i) => i.kind === "room")?.cancellation_policy;
   const linkQs = `code=${encodeURIComponent(b.code)}&k=${k}`;
+  const extras = await extrasOffer(b.id);
   const respondBy = b.respond_by ? new Date(b.respond_by).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) : null;
 
   return (
@@ -91,13 +94,13 @@ export default async function ManageBooking({ params, searchParams }: Props) {
           </section>
 
           <section>
-            <h2 className="label">What you booked</h2>
+            <h2 className="label">What you booked{b.tier_name ? `: ${b.tier_name}` : ""}</h2>
             <ul className="mt-3 divide-y divide-ink/10 border-y border-ink/10 text-sm">
               {b.items.map((i, n) => (
                 <li key={n} className="flex justify-between gap-4 py-3">
                   <span>
                     {i.description}
-                    {i.kind === "experience" ? <span className="block text-xs text-smoke">{formatDate(i.start_date)}</span> : null}
+                    {i.kind !== "room" ? <span className="block text-xs text-smoke">{formatDate(i.start_date)}</span> : null}
                   </span>
                   <span>{formatINR(i.total)}</span>
                 </li>
@@ -151,6 +154,19 @@ export default async function ManageBooking({ params, searchParams }: Props) {
                 ))}
               </ul>
             </section>
+          ) : null}
+
+          {extras.open ? (
+            <ExtrasPanel
+              code={b.code}
+              k={k!}
+              guests={b.adults + b.children}
+              upgrades={extras.upgrades}
+              addons={extras.addons}
+              settlement={extras.settlement}
+              optedOut={extras.optedOut}
+              currentTier={b.tier_name}
+            />
           ) : null}
 
           {roomPolicy ? (

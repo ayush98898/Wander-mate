@@ -249,7 +249,9 @@ describe("On request", () => {
     await pay(started.bookingId, started.amountDueNow);
     expect((await one<{ sold: number }>(`SELECT sold FROM experience_slots WHERE id = $1`, [boat!.id]))!.sold).toBe(1);
 
-    const later = new Date(Date.now() + 3 * 3_600_000);
+    // Just past the deadline the hotel was given (which skips the night, so it depends on the time of day).
+    const due = await one<{ respond_by: string }>(`SELECT respond_by FROM bookings WHERE id = $1`, [started.bookingId]);
+    const later = new Date(new Date(due!.respond_by).getTime() + 60_000);
     expect(await expireOnRequest(later)).toBeGreaterThanOrEqual(1);
     const b = await one<{ status: string; amount_refunded: number; amount_paid: number }>(`SELECT status, amount_refunded, amount_paid FROM bookings WHERE id = $1`, [started.bookingId]);
     expect(b!.status).toBe("declined");

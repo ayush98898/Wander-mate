@@ -98,6 +98,9 @@ export default async function SettingsPage({ searchParams }: Props) {
           <Field label="Arrival reminder (days before)">
             <input name="reminderDaysBefore" type="number" min={1} max={14} defaultValue={s.booking.reminderDaysBefore} className={inputCls} />
           </Field>
+          <Field label="Add-on suggestion (days before)" hint="The one pre-arrival suggestion, by email. Guests can opt out.">
+            <input name="addonTipDaysBefore" type="number" min={2} max={30} defaultValue={s.booking.addonTipDaysBefore} className={inputCls} />
+          </Field>
         </Group>
 
         <Group group="gst" title="GST defaults" owner={owner} intro="[Decide with CA] Used for experiences, add-ons and tier parts that have no rate of their own. Rooms follow the accommodation slabs in law.">

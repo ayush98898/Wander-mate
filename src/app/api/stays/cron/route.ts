@@ -3,6 +3,7 @@ import { timingSafeEqual } from "node:crypto";
 import { expireAbandonedCheckouts, expireOnRequest, processRefunds } from "@/lib/stays/booking";
 import { staysConfig } from "@/lib/stays/config";
 import { json } from "@/lib/stays/http";
+import { sendAddOnSuggestions } from "@/lib/stays/extras";
 import { deliverQueued } from "@/lib/stays/notify";
 import { queueReminders } from "@/lib/stays/reminders";
 
@@ -24,6 +25,7 @@ export async function GET(req: Request) {
     checkoutsExpired: await expireAbandonedCheckouts(),
     refundsSent: await processRefunds(),
     remindersQueued: await queueReminders(),
+    addOnSuggestions: (await sendAddOnSuggestions()).sent,
     messagesSent: await deliverQueued(100),
   };
   return json(result);

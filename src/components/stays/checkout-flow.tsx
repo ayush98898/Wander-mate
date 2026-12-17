@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
+import { AddOnPicker } from "@/components/stays/addon-picker";
 import { type CurrencyRates, ModeNote, PriceBreakdown } from "@/components/stays/price-breakdown";
 import { payWithRazorpay } from "@/components/stays/razorpay-checkout";
 import { readSource } from "@/components/stays/utm";
+import type { AddOnOffer } from "@/lib/stays/addons";
 import type { PublicQuote } from "@/lib/stays/http";
 import { formatDate, formatINR, nightsBetween } from "@/lib/stays/money";
 import { describePolicy, type PaymentOption } from "@/lib/stays/quote";
@@ -20,17 +22,6 @@ type BaseRequest = {
   rooms: { ratePlanId: string; rooms: number; adults: number; children: number }[];
 };
 
-type Slot = {
-  slot_id: string;
-  experience_id: string;
-  name: string;
-  description: string;
-  slot_date: string;
-  start_time: string;
-  price_unit: "person" | "group";
-  priceInclTax: number;
-  left: number;
-};
 
 const OPTION_TITLE: Record<PaymentOption, string> = {
   full: "Pay in full now",
@@ -58,7 +49,7 @@ export function CheckoutFlow({
   const router = useRouter();
   const [quote, setQuote] = useState<PublicQuote | null>(null);
   const [quoteError, setQuoteError] = useState<string | null>(null);
-  const [slots, setSlots] = useState<Slot[]>([]);
+  const [offers, setOffers] = useState<AddOnOffer[]>([]);
   const [addons, setAddons] = useState<Record<string, number>>({});
   const [g, setG] = useState({ name: "", email: "", mobile: "", nationality: "Indian", otherNationality: "", arrivalTime: "", specialRequests: "", gstin: "", businessName: "" });
   const [wantsGst, setWantsGst] = useState(false);
@@ -68,6 +59,7 @@ export function CheckoutFlow({
   const [error, setError] = useState<string | null>(null);
   const [changed, setChanged] = useState(false);
   const [paymentOption, setPaymentOption] = useState<PaymentOption | null>(null);
+  const partySize = guests.adults + guests.children;
 
   const request = useMemo(
     () => ({
@@ -93,18 +85,13 @@ export function CheckoutFlow({
   }, [refresh]);
 
   useEffect(() => {
-    fetch(`/api/stays/addons?city=${base.citySlug}&from=${base.checkIn}&to=${base.checkOut}`)
-      .then((r) => (r.ok ? r.json() : { slots: [] }))
-      .then((d: { slots: Slot[] }) => setSlots(d.slots))
+    const qs = new URLSearchParams({ city: base.citySlug, from: base.checkIn, to: base.checkOut, guests: String(partySize) });
+    if (base.tierId) qs.set("tier", base.tierId);
+    fetch(`/api/stays/addons?${qs}`)
+      .then((r) => (r.ok ? r.json() : { offers: [] }))
+      .then((d: { offers: AddOnOffer[] }) => setOffers(d.offers))
       .catch(() => {});
-  }, [base.citySlug, base.checkIn, base.checkOut]);
-
-  const partySize = guests.adults + guests.children;
-  const byExperience = useMemo(() => {
-    const m = new Map<string, Slot[]>();
-    for (const s of slots) m.set(s.experience_id, [...(m.get(s.experience_id) ?? []), s]);
-    return [...m.values()];
-  }, [slots]);
+  }, [base.citySlug, base.checkIn, base.checkOut, base.tierId, partySize]);
 
   const nationality = g.nationality === "Other" ? g.otherNationality : g.nationality;
   const policies = quote ? [...new Map(quote.items.filter((i) => i.kind === "room").map((i) => [i.policy.summary, i.policy])).values()] : [];
@@ -186,54 +173,21 @@ export function CheckoutFlow({
           {quote ? <div className="mt-4"><ModeNote mode={quote.mode} checkInTime={quote.checkInTime} /></div> : null}
         </section>
 
-        {byExperience.length ? (
+        {offers.length ? (
           <section aria-labelledby="s2">
             <h2 id="s2" className="display text-4xl">
-              2. Add experiences <span className="text-2xl text-smoke">(optional)</span>
+              2. Add-ons <span className="text-2xl text-smoke">(optional)</span>
             </h2>
-            <p className="mt-3 text-sm text-ink-2">Nothing here is selected unless you choose it.</p>
-            <ul className="mt-6 space-y-6">
-              {byExperience.map((group) => {
-                const first = group[0];
-                const chosen = group.find((s) => addons[s.slot_id]);
-                return (
-                  <li key={first.experience_id} className="border border-ink/15 p-4">
-                    <p className="font-medium">{first.name}</p>
-                    <p className="mt-1 text-sm text-ink-2">{first.description}</p>
-                    <p className="mt-1 text-sm">
-                      {formatINR(first.priceInclTax)} {first.price_unit === "person" ? "per person" : "per group"}, taxes included
-                    </p>
-                    <label className="mt-3 block text-sm">
-                      <span className="label">When</span>
-                      <select
-                        className={field}
-                        value={chosen?.slot_id ?? ""}
-                        onChange={(e) => {
-                          const next = { ...addons };
-                          for (const s of group) delete next[s.slot_id];
-                          if (e.target.value) next[e.target.value] = first.price_unit === "group" ? 1 : partySize;
-                          setAddons(next);
-                        }}
-                      >
-                        <option value="">Not added</option>
-                        {group.map((s) => (
-                          <option key={s.slot_id} value={s.slot_id} disabled={s.left < (s.price_unit === "group" ? 1 : partySize)}>
-                            {formatDate(s.slot_date, { weekday: "short", day: "numeric", month: "short" })} at {s.start_time.slice(0, 5)}
-                            {s.left < (s.price_unit === "group" ? 1 : partySize) ? " (full)" : ""}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  </li>
-                );
-              })}
-            </ul>
+            <p className="mt-3 text-sm text-ink-2">Nothing here is selected unless you choose it. You can also add these later from your booking page, until each one&apos;s cut-off.</p>
+            <div className="mt-6">
+              <AddOnPicker offers={offers} value={addons} onChange={setAddons} guests={partySize} />
+            </div>
           </section>
         ) : null}
 
         <section aria-labelledby="s3">
           <h2 id="s3" className="display text-4xl">
-            {byExperience.length ? "3" : "2"}. Lead guest
+            {offers.length ? "3" : "2"}. Lead guest
           </h2>
           <p className="mt-3 text-sm text-ink-2">We ask only for what the hotel needs for your booking. No account needed.</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -299,7 +253,7 @@ export function CheckoutFlow({
         {quote ? (
           <section aria-labelledby="s-pay">
             <h2 id="s-pay" className="display text-4xl">
-              {byExperience.length ? "4" : "3"}. How you&apos;d like to pay
+              {offers.length ? "4" : "3"}. How you&apos;d like to pay
             </h2>
             {quote.totals.options.length > 1 ? (
               <fieldset className="mt-6 space-y-3">
@@ -343,7 +297,7 @@ export function CheckoutFlow({
 
         <section aria-labelledby="s4">
           <h2 id="s4" className="display text-4xl">
-            {(byExperience.length ? 4 : 3) + (quote ? 1 : 0)}. Cancellation and consent
+            {(offers.length ? 4 : 3) + (quote ? 1 : 0)}. Cancellation and consent
           </h2>
           {policies.map((p) => (
             <div key={p.summary} className="mt-4 border-l-2 border-ochre bg-paper p-4 text-sm">

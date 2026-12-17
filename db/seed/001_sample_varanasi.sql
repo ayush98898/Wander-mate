@@ -113,10 +113,10 @@ INSERT INTO experiences (city_id, slug, name, description, provider, duration_mi
 SELECT c.id, v.slug, v.name, v.description, 'WanderMate', v.minutes, v.unit, v.price, v.net, v.gst, v.sac, v.media::jsonb, v.sort
 FROM cities c
 JOIN (VALUES
-  ('sunrise-boat-ride', 'Sunrise boat ride', 'A private rowing boat from Assi to Manikarnika as the city wakes.', 90, 'group', 250000, 150000, 500, '998555', '[{"type":"image","src":"/images/sunrise-boats.jpg","alt":"Boats at sunrise"}]', 1),
+  ('sunrise-boat-ride', 'Sunrise boat ride', 'A private rowing boat from Assi to Manikarnika as the city wakes.', 90, 'booking', 250000, 150000, 500, '998555', '[{"type":"image","src":"/images/sunrise-boats.jpg","alt":"Boats at sunrise"}]', 1),
   ('aarti-seating', 'Reserved aarti seating', 'Reserved seats on a boat facing the Dashashwamedh aarti.', 75, 'person', 90000, 50000, 1800, '999692', '[{"type":"image","src":"/images/aarti-priest.jpg","alt":"A priest during the evening aarti"}]', 2),
   ('guided-darshan', 'Guided darshan at Kashi Vishwanath', 'A WanderMate guide for the darshan queue, lockers and the temple corridor.', 120, 'person', 150000, 80000, 1800, '998555', '[{"type":"image","src":"/images/young-priests.jpg","alt":"Young priests at the temple"}]', 3),
-  ('airport-transfer', 'Airport transfer', 'Private car from Varanasi airport to the nearest point to your stay, with a porter for the lane.', 75, 'group', 220000, 160000, 500, '996601', '[{"type":"image","src":"/images/river-clouds.jpg","alt":"The road into Varanasi"}]', 4)
+  ('airport-transfer', 'Airport transfer', 'Private car from Varanasi airport to the nearest point to your stay, with a porter for the lane.', 75, 'booking', 220000, 160000, 500, '996601', '[{"type":"image","src":"/images/river-clouds.jpg","alt":"The road into Varanasi"}]', 4)
 ) AS v(slug, name, description, minutes, unit, price, net, gst, sac, media, sort) ON true
 WHERE c.slug = 'varanasi';
 

@@ -24,24 +24,25 @@ import { enqueue, enqueueGuest } from "./notify";
 import {
   allocateGuests,
   cancellationOutcome,
-  type ExperienceInfo,
   festivalPolicy,
   type PaymentOption,
   type PolicySnapshot,
   componentUnits,
   priceComponent,
-  priceExperience,
   priceRooms,
   QuoteError,
   type QuoteItem,
   respondDeadline,
   standardPolicy,
   totals,
+  placesOf,
   type Totals,
 } from "./quote";
 import { razorpay } from "./razorpay";
 import { festivalsForStay, getSettings } from "./settings";
 import { checkComponentCapacity, componentInfo, propertyTiers, serviceDate, type TierLevel } from "./tiers";
+import { loadSlots, priceAddOn } from "./addons";
+import { extraPaid } from "./extras";
 
 // ---------------------------------------------------------------- quotes
 
@@ -78,46 +79,6 @@ export type Quote = {
   checkInTime: string;
   sample: boolean;
 };
-
-type SlotRow = {
-  slot_id: string;
-  experience_id: string;
-  city_id: string;
-  name: string;
-  slot_date: string;
-  start_time: string;
-  capacity: number;
-  sold: number;
-  held: number;
-  stop_sell: boolean;
-  price_unit: "person" | "group";
-  price: number;
-  net_cost: number;
-  gst_bps: number;
-  hsn_sac: string;
-  active: boolean;
-};
-
-async function loadSlots(db: Db, slotIds: string[], opts: { lock?: boolean; excludeBookingId?: string } = {}) {
-  if (!slotIds.length) return new Map<string, SlotRow>();
-  if (opts.lock) {
-    // Lock, then read in a new statement (see roomNights for why).
-    await q(`SELECT 1 FROM experience_slots WHERE id = ANY($1::uuid[]) ORDER BY id FOR UPDATE`, [slotIds], db);
-  }
-  const rows = await q<SlotRow>(
-    `SELECT es.id slot_id, e.id experience_id, e.city_id, e.name, es.slot_date, es.start_time::text, es.capacity, es.sold, es.stop_sell,
-            e.price_unit, e.price, e.net_cost, e.gst_bps, e.hsn_sac, e.active,
-            (SELECT coalesce(sum(h.quantity),0)::int FROM inventory_holds h
-              WHERE h.slot_id = es.id AND h.status = 'active' AND h.expires_at > now()
-                AND ($2::uuid IS NULL OR h.booking_id <> $2::uuid)) AS held
-       FROM experience_slots es JOIN experiences e ON e.id = es.experience_id
-      WHERE es.id = ANY($1::uuid[])
-      ORDER BY es.id`,
-    [slotIds, opts.excludeBookingId ?? null],
-    db,
-  );
-  return new Map(rows.map((r) => [r.slot_id, r]));
-}
 
 /** Expand a package into its rooms and experience slots for a given arrival. */
 async function expandPackage(db: Db, req: QuoteRequest) {
@@ -228,26 +189,18 @@ export async function buildQuote(db: Db, req: QuoteRequest, opts: { lock?: boole
   const policy = items[0].policy;
   const slots = await loadSlots(db, expReqs.map((e) => e.slotId), opts);
   const slotDemand = new Map<string, number>();
+  const packageSlots = new Set(packageId ? expReqs.slice(0, expReqs.length - (req.experiences?.length ?? 0)).map((e) => e.slotId) : []);
+  const sale = { checkIn: req.checkIn, checkOut: req.checkOut, guests: roomReqs.reduce((a, r) => a + r.adults + r.children, 0), now };
   for (const e of expReqs) {
     const s = slots.get(e.slotId);
-    if (!s || !s.active || s.city_id !== property.city_id) throw new QuoteError("unavailable", "That experience is not available.");
-    if (s.slot_date < req.checkIn || s.slot_date > req.checkOut) throw new QuoteError("bad_request", `${s.name} must be during your stay.`);
-    const want = (slotDemand.get(e.slotId) ?? 0) + e.quantity;
-    slotDemand.set(e.slotId, want);
-    if (s.stop_sell || s.capacity - s.sold - s.held < want) throw new QuoteError("unavailable", `${s.name} is full at ${s.start_time.slice(0, 5)} on ${s.slot_date}.`);
-    const info: ExperienceInfo = {
-      experienceId: s.experience_id,
-      slotId: s.slot_id,
-      name: s.name,
-      date: s.slot_date,
-      startTime: s.start_time,
-      priceUnit: s.price_unit,
-      price: s.price,
-      netCost: s.net_cost,
-      gstBps: s.gst_bps,
-      hsnSac: s.hsn_sac,
-    };
-    items.push(priceExperience(info, s.price_unit === "group" ? 1 : e.quantity, policy));
+    if (!s || s.city_id !== property.city_id) throw new QuoteError("bad_request", "That experience is not available here.");
+    const before = slotDemand.get(e.slotId) ?? 0;
+    // A package's own experiences are part of the package: its policy, no cut-off.
+    const inPackage = packageSlots.has(e.slotId);
+    const item = priceAddOn(s, e.quantity, sale, before, !inPackage);
+    if (inPackage) item.policy = policy;
+    slotDemand.set(e.slotId, before + placesOf(item));
+    items.push(item);
   }
 
   // The tier: its components, each on its service date, priced and capacity-checked.
@@ -403,12 +356,13 @@ export async function startCheckout(input: CheckoutInput, now = new Date()): Pro
       const itemMode = item.kind === "room" ? quote.mode : "instant";
       await q(
         `INSERT INTO booking_items (booking_id, kind, room_type_id, rate_plan_id, experience_id, slot_id, start_date, end_date, quantity,
-                                    description, hsn_sac, lines, net_cost, taxable, tax, total, mode, cancellation_policy, component_id, supplier_id)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20)`,
+                                    description, hsn_sac, lines, net_cost, taxable, tax, total, mode, cancellation_policy, component_id, supplier_id, places)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21)`,
         [
           b.id, item.kind, item.ref.roomTypeId ?? null, item.ref.ratePlanId ?? null, item.ref.experienceId ?? null, item.ref.slotId ?? null,
           item.startDate, item.endDate, item.quantity, item.description, item.hsnSac, JSON.stringify(item.lines), item.netCost,
           item.taxable, item.tax, item.total, itemMode, JSON.stringify(item.policy), item.ref.componentId ?? null, item.ref.supplierId ?? null,
+          item.kind === "experience" ? placesOf(item) : null,
         ],
         t,
       );
@@ -422,7 +376,7 @@ export async function startCheckout(input: CheckoutInput, now = new Date()): Pro
       }
       if (item.kind === "experience") {
         await q(`INSERT INTO inventory_holds (booking_id, slot_id, quantity, expires_at) VALUES ($1,$2,$3,$4)`, [
-          b.id, item.ref.slotId, item.quantity, holdExpiresAt.toISOString(),
+          b.id, item.ref.slotId, placesOf(item), holdExpiresAt.toISOString(),
         ], t);
       }
     }
@@ -450,9 +404,16 @@ export async function startCheckout(input: CheckoutInput, now = new Date()): Pro
 }
 
 /** Record the gateway order created for a payment on this booking. */
-export async function attachOrder(bookingId: string, orderId: string, amount: number, purpose: "initial" | "balance", gateway = "razorpay") {
-  await q(`INSERT INTO payments (booking_id, purpose, gateway, gateway_order_id, amount) VALUES ($1,$2,$3,$4,$5)`, [
-    bookingId, purpose, gateway, orderId, amount,
+export async function attachOrder(
+  bookingId: string,
+  orderId: string,
+  amount: number,
+  purpose: "initial" | "balance" | "modification",
+  gateway = "razorpay",
+  extraId: string | null = null,
+) {
+  await q(`INSERT INTO payments (booking_id, purpose, gateway, gateway_order_id, amount, extra_id) VALUES ($1,$2,$3,$4,$5,$6)`, [
+    bookingId, purpose, gateway, orderId, amount, extraId,
   ]);
 }
 
@@ -467,11 +428,11 @@ export async function abandonCheckout(bookingId: string, reason: string) {
 
 // ---------------------------------------------------------------- inventory moves
 
-type ItemRef = { id: string; kind: "room" | "experience"; room_type_id: string | null; slot_id: string | null; start_date: string; end_date: string; quantity: number; mode: Mode; total: number; cancellation_policy: PolicySnapshot };
+type ItemRef = { id: string; kind: "room" | "experience"; room_type_id: string | null; slot_id: string | null; start_date: string; end_date: string; quantity: number; places: number; mode: Mode; total: number; cancellation_policy: PolicySnapshot };
 
 const itemsOf = (t: Tx, bookingId: string) =>
   q<ItemRef>(
-    `SELECT id, kind, room_type_id, slot_id, start_date, end_date, quantity, mode, total, cancellation_policy FROM booking_items
+    `SELECT id, kind, room_type_id, slot_id, start_date, end_date, quantity, coalesce(places, quantity) places, mode, total, cancellation_policy FROM booking_items
       WHERE booking_id = $1 ORDER BY kind DESC, room_type_id, slot_id`,
     [bookingId],
     t,
@@ -494,7 +455,7 @@ async function sellInventory(t: Tx, bookingId: string, items: ItemRef[], roomsTo
   const slots = await loadSlots(t, exps.map((e) => e.slot_id!), { lock: true, excludeBookingId: bookingId });
   for (const e of exps) {
     const s = slots.get(e.slot_id!);
-    if (!s || s.capacity - s.sold - s.held < e.quantity) return false;
+    if (!s || s.capacity - s.sold - s.held < e.places) return false;
   }
   if (roomsToo) {
     for (const i of rooms) {
@@ -503,7 +464,7 @@ async function sellInventory(t: Tx, bookingId: string, items: ItemRef[], roomsTo
       ], t);
     }
   }
-  for (const e of exps) await q(`UPDATE experience_slots SET sold = sold + $2 WHERE id = $1`, [e.slot_id, e.quantity], t);
+  for (const e of exps) await q(`UPDATE experience_slots SET sold = sold + $2 WHERE id = $1`, [e.slot_id, e.places], t);
   await q(`UPDATE inventory_holds SET status = 'consumed' WHERE booking_id = $1 AND status = 'active'`, [bookingId], t);
   return true;
 }
@@ -522,13 +483,13 @@ async function releaseInventory(t: Tx, bookingId: string, items: ItemRef[], room
     );
   }
   for (const e of items.filter((x) => x.kind === "experience").sort((a, b) => a.slot_id!.localeCompare(b.slot_id!))) {
-    await q(`UPDATE experience_slots SET sold = greatest(0, sold - $2) WHERE id = $1`, [e.slot_id, e.quantity], t);
+    await q(`UPDATE experience_slots SET sold = greatest(0, sold - $2) WHERE id = $1`, [e.slot_id, e.places], t);
   }
 }
 
 // ---------------------------------------------------------------- payments
 
-type BookingRow = {
+export type BookingRow = {
   id: string;
   code: string;
   status: string;
@@ -548,11 +509,16 @@ type BookingRow = {
   arrival_time: string | null;
   special_requests: string | null;
   respond_by: string | null;
+  city_id: string;
+  tier_id: string | null;
+  tier_level: TierLevel | null;
+  addon_tips_opt_out: boolean;
+  addon_tip_sent_at: string | null;
 };
 
-const lockBooking = (t: Tx, id: string) => one<BookingRow>(`SELECT * FROM bookings WHERE id = $1 FOR UPDATE`, [id], t);
+export const lockBooking = (t: Tx, id: string) => one<BookingRow>(`SELECT * FROM bookings WHERE id = $1 FOR UPDATE`, [id], t);
 
-async function context(t: Tx, b: BookingRow) {
+export async function context(t: Tx, b: BookingRow) {
   const g = await one<{ name: string; email: string; mobile: string; nationality: string }>(`SELECT name, email, mobile, nationality FROM guests WHERE id = $1`, [b.guest_id], t);
   const p = await one<{ name: string; hotel_email: string | null; hotel_whatsapp: string | null; check_in_time: string; address: string; accessibility_notes: string[] }>(
     `SELECT name, hotel_email, hotel_whatsapp, check_in_time::text, address, accessibility_notes FROM properties WHERE id = $1`,
@@ -583,7 +549,7 @@ async function context(t: Tx, b: BookingRow) {
   };
 }
 
-async function notifyHotel(t: Tx, b: BookingRow, template: "hotel_new_booking" | "hotel_cancellation" | "on_request_hotel", data: Record<string, unknown>, email: string | null, whatsapp: string | null) {
+export async function notifyHotel(t: Tx, b: BookingRow, template: "hotel_new_booking" | "hotel_cancellation" | "on_request_hotel" | "hotel_booking_updated", data: Record<string, unknown>, email: string | null, whatsapp: string | null) {
   if (email) await enqueue(t, { bookingId: b.id, audience: "hotel", channel: "email", template, recipient: email, data });
   if (whatsapp) await enqueue(t, { bookingId: b.id, audience: "hotel", channel: "whatsapp", template, recipient: whatsapp, data });
 }
@@ -594,12 +560,18 @@ async function notifyHotel(t: Tx, b: BookingRow, template: "hotel_new_booking" |
  * is cancelled. Suppliers see the lead guest's name and party size, not their
  * contact details: the concierge coordinates.
  */
-async function notifySuppliers(t: Tx, b: BookingRow, template: "supplier_job_sheet" | "supplier_cancellation", ctx: Awaited<ReturnType<typeof context>>) {
+export async function notifySuppliers(
+  t: Tx,
+  b: BookingRow,
+  template: "supplier_job_sheet" | "supplier_cancellation",
+  ctx: Awaited<ReturnType<typeof context>>,
+  extraId?: string,
+) {
   const rows = await q<{ supplier_id: string; name: string; email: string | null; whatsapp: string | null; description: string; start_date: string; quantity: number }>(
     `SELECT s.id supplier_id, s.name, s.email, s.whatsapp, i.description, i.start_date, i.quantity
        FROM booking_items i JOIN suppliers s ON s.id = i.supplier_id
-      WHERE i.booking_id = $1 AND s.active ORDER BY s.name, i.start_date`,
-    [b.id],
+      WHERE i.booking_id = $1 AND s.active AND ($2::uuid IS NULL OR i.extra_id = $2::uuid) ORDER BY s.name, i.start_date`,
+    [b.id, extraId ?? null],
     t,
   );
   const support = (await getSettings(t)).contacts.supportPhone;
@@ -616,7 +588,7 @@ async function notifySuppliers(t: Tx, b: BookingRow, template: "supplier_job_she
       support,
       jobs: mine.map((r) => `${formatDate(r.start_date)}: ${r.description.replace(/^[^:]+: /, "")} (× ${r.quantity})`).join("\n"),
     };
-    const key = `${template}:${b.id}:${id}`;
+    const key = `${template}:${extraId ?? b.id}:${id}`;
     if (mine[0].email) await enqueue(t, { bookingId: b.id, audience: "supplier", channel: "email", template, recipient: mine[0].email, data, dedupeKey: `${key}:email` });
     if (mine[0].whatsapp) await enqueue(t, { bookingId: b.id, audience: "supplier", channel: "whatsapp", template, recipient: mine[0].whatsapp, data, dedupeKey: `${key}:wa` });
   }
@@ -630,8 +602,8 @@ export type CapturedPayment = { orderId: string; paymentId: string; amount: numb
  */
 export async function recordCapturedPayment(p: CapturedPayment, actor: Actor = { type: "gateway" }, now = new Date()) {
   const result = await tx(async (t) => {
-    const pay = await one<{ id: string; booking_id: string; purpose: "initial" | "balance"; amount: number; status: string }>(
-      `SELECT id, booking_id, purpose, amount, status FROM payments WHERE gateway_order_id = $1 FOR UPDATE`,
+    const pay = await one<{ id: string; booking_id: string; purpose: "initial" | "balance" | "modification"; amount: number; status: string; extra_id: string | null }>(
+      `SELECT id, booking_id, purpose, amount, status, extra_id FROM payments WHERE gateway_order_id = $1 FOR UPDATE`,
       [p.orderId],
       t,
     );
@@ -651,6 +623,7 @@ export async function recordCapturedPayment(p: CapturedPayment, actor: Actor = {
     await enqueueGuest(t, b.id, ctx.guest, "payment_received", { ...ctx.data, amount: p.amount });
 
     if (pay.purpose === "balance") return { outcome: "balance_paid" as const, bookingId: b.id };
+    if (pay.purpose === "modification" && pay.extra_id) return extraPaid(t, b, pay.extra_id, p.amount, p.paymentId, actor);
 
     if (b.status !== "pending_payment" && b.status !== "expired") {
       // Paid for a booking that is no longer open (for example cancelled meanwhile): refund in full.
@@ -924,11 +897,13 @@ export async function bookingDetail(id: string, db: Db = pool()) {
       cancel_reason: string | null;
       created_at: string;
       hold_expires_at: string | null;
+      tier_name: string | null;
     }
   >(
-    `SELECT b.*, p.name property_name, p.slug property_slug, c.slug city_slug, p.address, p.check_in_time::text, p.check_out_time::text,
+    `SELECT b.*, t.name tier_name, p.name property_name, p.slug property_slug, c.slug city_slug, p.address, p.check_in_time::text, p.check_out_time::text,
             g.name guest_name, g.email guest_email, g.mobile guest_mobile, g.nationality, g.marketing_opt_in
        FROM bookings b JOIN properties p ON p.id = b.property_id JOIN cities c ON c.id = b.city_id JOIN guests g ON g.id = b.guest_id
+            LEFT JOIN tiers t ON t.id = b.tier_id
       WHERE b.id = $1`,
     [id],
     db,

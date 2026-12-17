@@ -14,6 +14,11 @@ export type PolicySnapshot = {
   tiers: PolicyTier[];
   /** Date changes allowed free of charge, subject to availability (festival bookings). */
   free_date_changes?: number;
+  /**
+   * When the terms count from: an add-on's own start (ISO time). Without it,
+   * the booking's check-in time.
+   */
+  starts_at?: string;
 };
 
 export type RoomPlan = {
@@ -44,7 +49,7 @@ export type Line = { date: string; unit: number; taxable: Paise; gst_bps: number
 
 export type QuoteItem = {
   kind: "room" | "experience" | "component";
-  ref: { ratePlanId?: string; roomTypeId?: string; experienceId?: string; slotId?: string; componentId?: string; supplierId?: string | null };
+  ref: { ratePlanId?: string; roomTypeId?: string; experienceId?: string; slotId?: string; componentId?: string; supplierId?: string | null; places?: number };
   description: string;
   hsnSac: string;
   startDate: string;
@@ -138,12 +143,43 @@ export type ExperienceInfo = {
   name: string;
   date: string;
   startTime: string;
-  priceUnit: "person" | "group";
+  priceUnit: AddOnUnit;
   price: Paise;
   netCost: Paise;
   gstBps: number;
   hsnSac: string;
+  supplierId?: string | null;
 };
+
+export type AddOnUnit = "person" | "couple" | "booking" | "hour";
+
+const UNIT_WORD: Record<AddOnUnit, [string, string]> = {
+  person: ["guest", "guests"],
+  couple: ["couple", "couples"],
+  booking: ["", ""],
+  hour: ["hour", "hours"],
+};
+
+/** An add-on's start, India time. */
+export const slotStart = (date: string, time: string) => new Date(`${date}T${time.slice(0, 5)}:00+05:30`);
+
+/** An add-on's own cancellation terms, counted from its own start. */
+export function addOnPolicy(a: { free_cancel_hours: number; non_refundable: boolean }, date: string, time: string): PolicySnapshot {
+  const h = a.free_cancel_hours;
+  const when = h === 0 ? "until it starts" : h % 24 === 0 ? `up to ${h / 24} day${h === 24 ? "" : "s"} before it starts` : `up to ${h} hours before it starts`;
+  return {
+    name: "Add-on terms",
+    summary: a.non_refundable ? "Non-refundable once booked." : `Free cancellation ${when}; non-refundable after that.`,
+    non_refundable: a.non_refundable,
+    tiers: a.non_refundable ? [] : [{ days_before: h / 24, refund_bps: 10_000 }],
+    starts_at: slotStart(date, time).toISOString(),
+  };
+}
+
+/** Places in a slot: one per unit, or one in all for hourly add-ons. */
+export const placesFor = (unit: AddOnUnit, units: number) => (unit === "hour" ? 1 : units);
+/** The places a priced add-on takes. */
+export const placesOf = (i: { quantity: number; ref: { places?: number } }) => i.ref.places ?? i.quantity;
 
 export function priceExperience(e: ExperienceInfo, quantity: number, policy: PolicySnapshot): QuoteItem {
   if (quantity < 1) throw new QuoteError("bad_request", "Choose at least one place.");
@@ -151,8 +187,8 @@ export function priceExperience(e: ExperienceInfo, quantity: number, policy: Pol
   const tax = taxOn(taxable, e.gstBps);
   return {
     kind: "experience",
-    ref: { experienceId: e.experienceId, slotId: e.slotId },
-    description: `${e.name} · ${e.startTime.slice(0, 5)}${e.priceUnit === "person" ? ` · ${quantity} guest${quantity > 1 ? "s" : ""}` : ""}`,
+    ref: { experienceId: e.experienceId, slotId: e.slotId, supplierId: e.supplierId ?? null, places: placesFor(e.priceUnit, quantity) },
+    description: `${e.name} · ${e.startTime.slice(0, 5)}${e.priceUnit === "booking" ? "" : ` · ${quantity} ${UNIT_WORD[e.priceUnit][quantity > 1 ? 1 : 0]}`}`,
     hsnSac: e.hsnSac,
     startDate: e.date,
     endDate: e.date,
@@ -386,7 +422,8 @@ export function cancellationOutcome(
   const total = sum(items.map((i) => i.total));
   if (fullRefund) return { retained: 0, refund: paid, creditValue: total };
   const startsAt = checkInMoment(checkIn, checkInTime);
-  const penalty = sum(items.map((i) => i.total - Math.round((i.total * refundBpsAt(i.policy, startsAt, now)) / 10_000)));
+  const at = (p: PolicySnapshot) => (p.starts_at ? new Date(p.starts_at) : startsAt);
+  const penalty = sum(items.map((i) => i.total - Math.round((i.total * refundBpsAt(i.policy, at(i.policy), now)) / 10_000)));
   const retained = Math.min(paid, penalty);
   return { retained, refund: paid - retained, creditValue: total - retained };
 }

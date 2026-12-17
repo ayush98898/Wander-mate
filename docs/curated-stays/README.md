@@ -38,6 +38,7 @@ Related documents:
 - **The total shown is the total charged.** If the price or availability changed between quote and payment, checkout refuses with the new quote (HTTP 409) rather than charging a different amount.
 - **No "was" prices.** `price_history` still records every price change, but guests only ever see one tax-inclusive price.
 - **Tiers.** A hotel's quote adds the chosen tier's components (Stay by default), each on its service date (arrival + day offset, never after departure), priced per booking, person, couple or hour, with its own GST. A component with a daily capacity is counted against live bookings, and the component rows are locked at checkout so two guests can't take the last boat.
+- **Add-ons.** Each add-on is checked against its own cut-off, the stay's dates and its live places (sold + active holds); slot rows are locked in id order at checkout. Each keeps its own cancellation terms, counted from when it starts. After booking, `extras.ts` sells add-ons and tier upgrades from Manage booking: on the balance if one is due, otherwise as a separate payment with its own invoice.
 - **No card data.** Payment happens in Razorpay's hosted checkout; only order and payment ids, amount and method (e.g. "upi") are stored.
 - **Audit log.** Every booking change, admin action, sign-in and export is written to `audit_log`. The admin can't edit or delete it.
 
@@ -96,7 +97,7 @@ The tests need a throwaway database; they wipe and reload it.
 TEST_DATABASE_URL=postgres://user:pass@localhost:5432/wm_stays_test npm test
 ```
 
-28 tests cover the brief's acceptance tests that can be automated (GST slabs, total equals charge, concurrent last-room bookings, hold release, duplicate and forged webhooks, on-request accept and expiry with refund, cancellation refund with credit note, "was" price, consent records, no card columns, audit entries) plus the admin (TOTP test vectors from RFC 6238, bulk edits, erasure, refund caps, CSV safety).
+53 tests cover the brief's acceptance tests that can be automated (GST slabs, total equals charge, concurrent last-room bookings, hold release, duplicate and forged webhooks, on-request accept and expiry with refund, cancellation refund with credit note, "was" price, consent records, no card columns, audit entries) plus the admin (TOTP test vectors from RFC 6238, bulk edits, erasure, refund caps, CSV safety), the booking rules, tiers, and add-ons (cut-offs, tier-included items hidden, own cancellation terms, separate payment and invoice, adding to the balance, upgrades, during-stay items, sold-out refund, credit notes across invoices, one suggestion with opt-out).
 
 ## Deploying on Vercel
 
@@ -152,11 +153,13 @@ Optional:
 | Role | Can |
 | --- | --- |
 | Owner | Everything, plus staff accounts and erasing a guest's data |
-| Operations | Dashboard, bookings (confirm or decline on-request, cancel, check-in, notes, resend), rooms and rates, listings, tiers and suppliers, guests (download data), complaints |
+| Operations | Dashboard, bookings (confirm or decline on-request, cancel, check-in, notes, resend), rooms and rates, listings, tiers, add-ons and suppliers, guests (download data), complaints |
 | Finance | Dashboard, bookings, refunds (retry or goodwill, with a credit note), CSV exports, audit log |
 | Content | Publish, pause or draft listings and packages |
 
 **Rooms & rates** shows 28 nights per room type: allotment, sold, held, free, how it sells, rules, and each rate plan's selling price and hotel net. Bulk edit by date range and weekday. Allotment is never set below rooms sold. A net rate alone sets selling = net + the plan's markup. A selling price typed in is kept as a manual price.
+
+**Add-ons** sets each add-on's group, unit, price, cost, GST, SAC, cut-off, free-cancellation hours or non-refundable, whether it can be added during the stay, its supplier and the tier component it matches; opens dates and times with places over a date range; and stops or reopens sales. Places are never set below those sold.
 
 **Tiers** sets up suppliers, tier components (cost, price, GST, capacity, supplier, on sale), what each of a hotel's three tiers adds (with quantity and day), and the hotel's signature moment. Every change is audited and applies to bookings made after it.
 

@@ -44,6 +44,7 @@ import { one, pool, q } from "@/lib/stays/db";
 import { rateLimit } from "@/lib/stays/http";
 import { addFestival, parseGroup, removeFestival, saveGroup, SettingsError, type SettingsGroup } from "@/lib/stays/settings";
 import { removeTierItem, saveComponent, saveSignatureMoment, saveSupplier, saveTier, setTierItem } from "@/lib/stays/tiers-admin";
+import { saveAddOn, setSlots, stopSellSlots } from "@/lib/stays/addons-admin";
 
 // ---------------------------------------------------------------- helpers
 
@@ -491,5 +492,55 @@ export async function tierAction(fd: FormData) {
       return "Signature moment saved.";
     }
     throw new AdminError("Unknown change.");
+  });
+}
+
+export async function addOnAction(fd: FormData) {
+  await act(fd, ["operations"], async (_a, actor) => {
+    const op = s(fd, "op");
+    if (op === "slots") {
+      const n = await setSlots(
+        {
+          experienceId: uuid(s(fd, "experience_id")),
+          from: s(fd, "from"),
+          to: s(fd, "to"),
+          times: s(fd, "times").split(","),
+          capacity: optInt(s(fd, "capacity"), "Places") ?? -1,
+        },
+        actor,
+      );
+      return `${n} slot${n === 1 ? "" : "s"} set.`;
+    }
+    if (op === "stop" || op === "resume") {
+      const n = await stopSellSlots({ experienceId: uuid(s(fd, "experience_id")), from: s(fd, "from"), to: s(fd, "to"), stop: op === "stop" }, actor);
+      return `${op === "stop" ? "Stopped" : "Reopened"} ${n} slot${n === 1 ? "" : "s"}.`;
+    }
+    const gst = Number(s(fd, "gst_percent"));
+    if (!Number.isFinite(gst)) throw new AdminError("Check the GST rate.");
+    await saveAddOn(
+      {
+        id: optUuid(s(fd, "id")) ?? undefined,
+        cityId: uuid(s(fd, "city_id")),
+        slug: s(fd, "slug"),
+        name: s(fd, "name"),
+        description: s(fd, "description"),
+        group: s(fd, "group"),
+        priceUnit: s(fd, "price_unit"),
+        price: optPaise(s(fd, "price"), "price") ?? -1,
+        netCost: optPaise(s(fd, "net_cost"), "cost") ?? 0,
+        gstBps: Math.round(gst * 100),
+        hsnSac: s(fd, "hsn_sac") || "998555",
+        durationMinutes: optInt(s(fd, "duration"), "Duration"),
+        cutoffHours: optInt(s(fd, "cutoff_hours"), "Cut-off") ?? 24,
+        duringStay: s(fd, "during_stay") === "on",
+        freeCancelHours: optInt(s(fd, "free_cancel_hours"), "Free cancellation") ?? 24,
+        nonRefundable: s(fd, "non_refundable") === "on",
+        supplierId: optUuid(s(fd, "supplier_id")),
+        sameAsComponentId: optUuid(s(fd, "same_as_component_id")),
+        active: s(fd, "active") === "on",
+      },
+      actor,
+    );
+    return "Add-on saved. New bookings use it from now on.";
   });
 }

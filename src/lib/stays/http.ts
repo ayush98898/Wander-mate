@@ -7,11 +7,12 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 import { CheckoutChanged, type Quote, type QuoteRequest } from "./booking";
+import { ExtrasChanged, type ExtrasQuote, type ExtrasRequest } from "./extras";
 import { staysConfig } from "./config";
 import { one } from "./db";
 import { isSelfServePreview, previewSecret } from "./env";
 import { isYmd } from "./money";
-import { QuoteError } from "./quote";
+import { QuoteError, type QuoteItem } from "./quote";
 import { razorpayConfigured } from "./razorpay";
 
 export class HttpError extends Error {
@@ -37,6 +38,7 @@ export function route<A extends unknown[]>(fn: (req: Request, ...rest: A) => Pro
     } catch (e) {
       if (e instanceof HttpError) return json({ error: e.message, code: e.code }, e.status);
       if (e instanceof CheckoutChanged) return json({ error: e.message, code: "changed", quote: publicQuote(e.quote) }, 409);
+      if (e instanceof ExtrasChanged) return json({ error: e.message, code: "changed", quote: publicExtras(e.quote) }, 409);
       if (e instanceof QuoteError) return json({ error: e.message, code: e.code }, e.code === "not_found" ? 404 : 422);
       console.error("[stays]", e);
       return json({ error: "Something went wrong on our side. You have not been charged.", code: "server" }, 500);
@@ -78,6 +80,16 @@ const uuid = (v: unknown, name: string) => {
   if (typeof v !== "string" || !/^[0-9a-f-]{36}$/i.test(v)) throw new HttpError(400, `Invalid ${name}.`);
   return v;
 };
+
+/** Validate an add-ons or upgrade request from Manage booking. */
+export function parseExtrasRequest(raw: unknown): ExtrasRequest {
+  const r = (raw ?? {}) as Record<string, unknown>;
+  const addons = Array.isArray(r.addons)
+    ? r.addons.slice(0, 12).map((x: Record<string, unknown>) => ({ slotId: uuid(x.slotId, "add-on"), quantity: int(x.quantity, 1, 20, "number") }))
+    : [];
+  const tierId = r.tierId === undefined || r.tierId === null || r.tierId === "" ? null : uuid(r.tierId, "tier");
+  return { addons, tierId };
+}
 
 /** Validate a quote request from the browser. */
 export function parseQuoteRequest(raw: unknown): QuoteRequest {
@@ -129,7 +141,14 @@ export function publicQuote(q: Quote) {
     totals: q.totals,
     festivals: q.festivals,
     tier: q.tier,
-    items: q.items.map((i) => ({
+    items: publicItems(q.items),
+  };
+}
+export type PublicQuote = ReturnType<typeof publicQuote>;
+
+/** Items as a guest may see them: no net costs. */
+export function publicItems(items: QuoteItem[]) {
+  return items.map((i) => ({
       kind: i.kind,
       ref: i.ref,
       description: i.description,
@@ -143,10 +162,13 @@ export function publicQuote(q: Quote) {
       advanceBps: i.advanceBps,
       policy: i.policy,
       lines: i.lines.map((l) => ({ date: l.date, unit: l.unit, taxable: l.taxable, gst_bps: l.gst_bps, tax: l.tax })),
-    })),
-  };
+    }));
 }
-export type PublicQuote = ReturnType<typeof publicQuote>;
+
+export function publicExtras(q: ExtrasQuote) {
+  return { items: publicItems(q.items), taxable: q.taxable, tax: q.tax, total: q.total, settlement: q.settlement, upgrade: q.upgrade };
+}
+export type PublicExtras = ReturnType<typeof publicExtras>;
 
 // ---------------------------------------------------------------- manage-booking links
 

@@ -89,23 +89,21 @@ async function insertDoc(
   lines: DocLine[],
   refersTo: string | null,
   reason: string | null,
+  extraId: string | null = null,
 ) {
   const number = await nextNumber(t, kind);
   const s = sumDoc(lines);
   const row = await one<{ id: string }>(
-    `INSERT INTO tax_documents (kind, number, booking_id, refers_to, supplier, recipient, place_of_supply, lines, taxable, cgst, sgst, igst, total, reason)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) RETURNING id`,
-    [kind, number, bookingId, refersTo, JSON.stringify(supplier), JSON.stringify(recipient), pos, JSON.stringify(lines), s.taxable, s.cgst, s.sgst, s.igst, s.total, reason],
+    `INSERT INTO tax_documents (kind, number, booking_id, refers_to, supplier, recipient, place_of_supply, lines, taxable, cgst, sgst, igst, total, reason, extra_id)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) RETURNING id`,
+    [kind, number, bookingId, refersTo, JSON.stringify(supplier), JSON.stringify(recipient), pos, JSON.stringify(lines), s.taxable, s.cgst, s.sgst, s.igst, s.total, reason, extraId],
     t,
   );
   return { id: row!.id, number, ...s };
 }
 
-/** Issue the booking's tax invoice(s) once. Safe to call again: existing documents are kept. */
-export async function issueInvoices(t: Tx, bookingId: string) {
-  const existing = await one(`SELECT id FROM tax_documents WHERE booking_id = $1 AND kind IN ('invoice','commission_invoice')`, [bookingId], t);
-  if (existing) return;
-
+/** Who invoices whom for a booking: supplier, recipient and place of supply. */
+async function parties(t: Tx, bookingId: string) {
   const b = await one<{
     guest_name: string;
     guest_email: string;
@@ -128,15 +126,25 @@ export async function issueInvoices(t: Tx, bookingId: string) {
     t,
   );
   if (!b) throw new Error("booking not found");
-  const items = await q<ItemRow>(`SELECT kind, description, hsn_sac, quantity, lines FROM booking_items WHERE booking_id = $1 ORDER BY kind DESC, start_date`, [bookingId], t);
-
   const wm = wandermateSupplier();
   const guest = b.customer_gstin
     ? { name: b.customer_business ?? b.guest_name, gstin: b.customer_gstin, email: b.guest_email }
     : { name: b.guest_name, email: b.guest_email };
   // Place of supply for accommodation and for services at the destination: where the property is.
   const pos = b.p_state_code;
-  const intra = wm.state_code === pos;
+  return { b, wm, guest, pos, intra: wm.state_code === pos };
+}
+
+/** Issue the booking's tax invoice(s) once. Safe to call again: existing documents are kept. */
+export async function issueInvoices(t: Tx, bookingId: string) {
+  const existing = await one(`SELECT id FROM tax_documents WHERE booking_id = $1 AND kind IN ('invoice','commission_invoice') AND extra_id IS NULL`, [bookingId], t);
+  if (existing) return;
+  const { b, wm, guest, pos, intra } = await parties(t, bookingId);
+  const items = await q<ItemRow>(
+    `SELECT kind, description, hsn_sac, quantity, lines FROM booking_items WHERE booking_id = $1 AND extra_id IS NULL ORDER BY kind DESC, start_date`,
+    [bookingId],
+    t,
+  );
 
   const rooms = items.filter((i) => i.kind === "room");
   // Experiences and tier components are WanderMate's own services, invoiced by WanderMate whatever the room flow.
@@ -178,26 +186,59 @@ export async function issueInvoices(t: Tx, bookingId: string) {
 }
 
 /**
- * Credit `creditValue` (tax-inclusive) against the booking's guest invoice,
- * spread over its lines in proportion, with any rounding on the last line.
+ * A separate invoice for something added after booking (add-ons or a tier
+ * upgrade). Only WanderMate's own services: rooms are never added this way.
+ * Safe to call again.
+ */
+export async function issueExtraInvoice(t: Tx, bookingId: string, extraId: string) {
+  if (await one(`SELECT 1 FROM tax_documents WHERE extra_id = $1 AND kind = 'invoice'`, [extraId], t)) return;
+  const { wm, guest, pos, intra } = await parties(t, bookingId);
+  const items = await q<ItemRow>(
+    `SELECT kind, description, hsn_sac, quantity, lines FROM booking_items WHERE booking_id = $1 AND extra_id = $2 ORDER BY start_date`,
+    [bookingId, extraId],
+    t,
+  );
+  if (!items.length) return;
+  return insertDoc(t, "invoice", bookingId, wm, guest, pos, items.flatMap((i) => itemLines(i, intra)), null, null, extraId);
+}
+
+/**
+ * Credit `creditValue` (tax-inclusive) against the booking's guest invoices:
+ * each invoice carries its share of the booking, spread over its lines in
+ * proportion, with any rounding on the last line.
  */
 export async function issueCreditNote(t: Tx, bookingId: string, creditValue: Paise, reason: string) {
   if (creditValue <= 0) return null;
-  const inv = await one<{ id: string; lines: DocLine[]; total: number; supplier: object; recipient: object; place_of_supply: string }>(
-    `SELECT id, lines, total, supplier, recipient, place_of_supply FROM tax_documents WHERE booking_id = $1 AND kind = 'invoice'`,
+  const invoices = await q<{ id: string; lines: DocLine[]; total: number; supplier: object; recipient: object; place_of_supply: string }>(
+    `SELECT id, lines, total, supplier, recipient, place_of_supply FROM tax_documents WHERE booking_id = $1 AND kind = 'invoice' ORDER BY issued_at, number`,
     [bookingId],
     t,
   );
-  if (!inv) return null;
+  const booking = await one<{ grand_total: number }>(`SELECT grand_total FROM bookings WHERE id = $1`, [bookingId], t);
+  let first = null;
+  for (const inv of invoices) {
+    const doc = await creditInvoice(t, bookingId, inv, booking?.grand_total ?? inv.total, creditValue, reason);
+    first ??= doc;
+  }
+  return first;
+}
+
+async function creditInvoice(
+  t: Tx,
+  bookingId: string,
+  inv: { id: string; lines: DocLine[]; total: number; supplier: object; recipient: object; place_of_supply: string },
+  grandTotal: number,
+  creditValue: Paise,
+  reason: string,
+) {
   const already = await one<{ credited: number }>(
     `SELECT coalesce(sum(total), 0)::bigint credited FROM tax_documents WHERE refers_to = $1 AND kind = 'credit_note'`,
     [inv.id],
     t,
   );
-  // In the "hotel" flow the guest invoice covers experiences only, so it carries its
-  // share of the credit; the hotel credits the rooms on its own invoice.
-  const booking = await one<{ grand_total: number }>(`SELECT grand_total FROM bookings WHERE id = $1`, [bookingId], t);
-  const share = booking && inv.total < booking.grand_total ? Math.round((creditValue * inv.total) / booking.grand_total) : creditValue;
+  // Each invoice carries its share of the credit. In the "hotel" flow the guest
+  // invoices cover services only; the hotel credits the rooms on its own invoice.
+  const share = inv.total < grandTotal ? Math.round((creditValue * inv.total) / grandTotal) : creditValue;
   const value = Math.min(share, inv.total - (already?.credited ?? 0));
   if (value <= 0) return null;
   const f = value / inv.total;

@@ -31,7 +31,11 @@ export type Template =
   | "manage_code"
   | "change_request"
   | "supplier_job_sheet"
-  | "supplier_cancellation";
+  | "supplier_cancellation"
+  | "hotel_booking_updated"
+  | "extras_confirmed"
+  | "extras_refunded"
+  | "addon_suggestion";
 
 export type Message = {
   bookingId?: string | null;
@@ -60,8 +64,10 @@ export async function enqueueGuest(
   template: Template,
   data: Record<string, unknown>,
   dedupe?: string,
+  emailOnly = false,
 ) {
   await enqueue(db, { bookingId, audience: "guest", channel: "email", template, recipient: guest.email, data, dedupeKey: dedupe && `${dedupe}:email` });
+  if (emailOnly) return;
   await enqueue(db, { bookingId, audience: "guest", channel: "sms", template, recipient: guest.mobile, data, dedupeKey: dedupe && `${dedupe}:sms` });
 }
 
@@ -86,7 +92,7 @@ export function render(template: Template, d: Record<string, unknown>): { subjec
     case "booking_confirmed":
       return {
         subject: `Confirmed: ${s("property")}, ${date("checkIn")}`,
-        text: `Your stay is confirmed. Booking ID ${s("code")}: ${stay}. Total ${money("total")}, paid ${money("paid")}.${balanceLine()}\nVoucher and GST invoice: ${manage}\nCancellation: ${s("policy")}`,
+        text: `Your stay is confirmed. Booking ID ${s("code")}: ${stay}. Total ${money("total")}, paid ${money("paid")}.${balanceLine()}\nVoucher and GST invoice: ${manage}\nCancellation: ${s("policy")}\nAdd experiences or upgrade your stay, until each one's cut-off: ${manage}`,
       };
     case "on_request_pending":
       return {
@@ -132,6 +138,28 @@ export function render(template: Template, d: Record<string, unknown>): { subjec
       return {
         subject: `Complaint ${s("ticket")} received`,
         text: `We have recorded your complaint as ticket ${s("ticket")}. A copy of what you sent:\n\n${s("description")}\n\nWe will acknowledge it within 48 hours and resolve it within one month.`,
+      };
+    case "hotel_booking_updated":
+      return {
+        subject: `Updated: booking ${s("code")}`,
+        text: `Booking ${s("code")} for ${stay} has changed.${d.tier ? `\nNow booked as: ${s("tier")}.` : ""}\nAdded:\n${s("added")}\nLead guest: ${s("guestName")}, ${s("guests")}.`,
+      };
+    case "extras_confirmed":
+      return {
+        subject: `Added to your booking ${s("code")}`,
+        text: `${d.tier ? `Your stay is now ${s("tier")}.\n` : ""}Added to your stay at ${s("property")}:\n${s("added")}\n\n${
+          s("settlement") === "balance" ? `${money("amount")} has been added to your balance.` : `Paid: ${money("amount")}. Your GST invoice is on your booking page.`
+        }${balanceLine()}\nYour booking: ${manage}`,
+      };
+    case "extras_refunded":
+      return {
+        subject: `Couldn't add to booking ${s("code")}`,
+        text: `Sorry, ${s("added")} sold out while you were paying. We are refunding ${money("amount")} in full to your original payment method.`,
+      };
+    case "addon_suggestion":
+      return {
+        subject: `A week to go: make the most of ${s("property")}`,
+        text: `Your stay at ${s("property")} starts on ${date("checkIn")}. A few things guests love, with places still free on your dates:\n${s("ideas")}\n\nAdd any of them, or upgrade your stay, from your booking page until each one's cut-off: ${s("link")}\n\nThis is the only suggestion we send. To stop it for future bookings too, use "No more suggestions" on that page.`,
       };
     case "supplier_job_sheet":
       return {

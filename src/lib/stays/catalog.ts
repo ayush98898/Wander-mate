@@ -246,7 +246,7 @@ async function packageFromPrice(packageId: string, nights: number, db: Db): Prom
     db,
   );
   const expTotal = exps.reduce((a, e) => {
-    const qty = e.price_unit === "group" ? 1 : e.per_guest ? 2 : 1;
+    const qty = e.price_unit === "booking" ? 1 : e.per_guest ? 2 : 1;
     const taxable = e.price * qty;
     return a + taxable + taxOn(taxable, e.gst_bps);
   }, 0);
