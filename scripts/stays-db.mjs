@@ -4,8 +4,13 @@
 //   node scripts/stays-db.mjs migrate        apply db/migrations/*.sql in order (once each)
 //   node scripts/stays-db.mjs seed           load db/seed/*.sql (sample Varanasi data)
 //   node scripts/stays-db.mjs reset          drop everything, migrate, seed (refuses in production)
+//   node scripts/stays-db.mjs build          run before `next build` (see below)
 //
-// Reads DATABASE_URL.
+// Reads DATABASE_URL (or POSTGRES_URL, as Vercel's Postgres integrations set).
+//
+// `build` prepares the database during a Vercel deployment, and does nothing elsewhere:
+//   preview     with a database: migrate, and load the sample data into an empty database
+//   production  with STAYS_ENABLED=1: migrate only (never sample data)
 
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
@@ -14,7 +19,22 @@ import { fileURLToPath } from "node:url";
 import pg from "pg";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const url = process.env.DATABASE_URL;
+// Prefer the direct (unpooled) connection for schema changes where the host offers one.
+const url = process.env.DATABASE_URL_UNPOOLED || process.env.POSTGRES_URL_NON_POOLING || process.env.DATABASE_URL || process.env.POSTGRES_URL;
+const cmd = process.argv[2];
+
+/** What the build step should do here, if anything. */
+function buildPlan() {
+  if (process.env.VERCEL !== "1" || !url) return null;
+  if (process.env.VERCEL_ENV === "preview" && process.env.STAYS_ENABLED !== "0") return "preview";
+  if (process.env.VERCEL_ENV === "production" && process.env.STAYS_ENABLED === "1") return "production";
+  return null;
+}
+
+if (cmd === "build" && !buildPlan()) {
+  console.log("[stays-db] Nothing to prepare for this build.");
+  process.exit(0);
+}
 if (!url) {
   console.error("DATABASE_URL is not set.");
   process.exit(1);
@@ -62,19 +82,30 @@ async function reset() {
   await seed();
 }
 
-const cmd = process.argv[2];
+async function build() {
+  const plan = buildPlan();
+  await migrate();
+  if (plan === "preview") {
+    const empty = (await client.query("SELECT count(*)::int n FROM cities")).rows[0].n === 0;
+    if (empty) await seed();
+    else console.log("[stays-db] Sample data already loaded.");
+  }
+}
+
 await client.connect();
 try {
   if (cmd === "migrate") await migrate();
+  else if (cmd === "build") await build();
   else if (cmd === "seed") await seed();
   else if (cmd === "reset") await reset();
   else {
-    console.error("usage: stays-db.mjs migrate|seed|reset");
+    console.error("usage: stays-db.mjs migrate|seed|reset|build");
     process.exitCode = 1;
   }
 } catch (e) {
-  console.error(e.message);
-  process.exitCode = 1;
+  console.error(`[stays-db] ${e.message}`);
+  // A preview still deploys the rest of the site if its database is unreachable.
+  process.exitCode = cmd === "build" && buildPlan() === "preview" ? 0 : 1;
 } finally {
   await client.end();
 }

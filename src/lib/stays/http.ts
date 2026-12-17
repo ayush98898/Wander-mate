@@ -9,8 +9,10 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { CheckoutChanged, type Quote, type QuoteRequest } from "./booking";
 import { staysConfig } from "./config";
 import { one } from "./db";
+import { isSelfServePreview, previewSecret } from "./env";
 import { isYmd } from "./money";
 import { QuoteError } from "./quote";
+import { razorpayConfigured } from "./razorpay";
 
 export class HttpError extends Error {
   constructor(
@@ -145,7 +147,7 @@ export type PublicQuote = ReturnType<typeof publicQuote>;
 // ---------------------------------------------------------------- manage-booking links
 
 function secret() {
-  const s = process.env.STAYS_LINK_SECRET;
+  const s = process.env.STAYS_LINK_SECRET || previewSecret("link");
   if (!s || s.length < 32) {
     if (process.env.NODE_ENV === "production") throw new Error("STAYS_LINK_SECRET must be set (32+ characters)");
     return "dev-only-link-secret-change-me-dev-only-link-secret";
@@ -178,5 +180,8 @@ export async function bookingFromLink(code: unknown, key: unknown) {
 }
 
 export function fakePaymentsAllowed() {
-  return process.env.STAYS_FAKE_PAYMENTS === "1" && process.env.NODE_ENV !== "production" && process.env.VERCEL_ENV !== "production";
+  if (process.env.VERCEL_ENV === "production") return false;
+  // A preview without Razorpay keys simulates payment, so the whole flow can be tried.
+  if (isSelfServePreview() && process.env.STAYS_FAKE_PAYMENTS !== "0" && !razorpayConfigured()) return true;
+  return process.env.STAYS_FAKE_PAYMENTS === "1" && process.env.NODE_ENV !== "production";
 }

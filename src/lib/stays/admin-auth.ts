@@ -10,6 +10,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { one, q } from "./db";
+import { previewSecret } from "./env";
 
 export type Role = "owner" | "operations" | "finance" | "content";
 export type Admin = { id: string; email: string; name: string; role: Role };
@@ -75,7 +76,7 @@ export const otpauthUrl = (secret: string, email: string) =>
 // ---------------------------------------------------------------- encryption at rest
 
 function key() {
-  const k = process.env.STAYS_ENCRYPTION_KEY;
+  const k = process.env.STAYS_ENCRYPTION_KEY || previewSecret("encryption");
   if (!k) {
     if (process.env.NODE_ENV === "production") throw new Error("STAYS_ENCRYPTION_KEY must be set");
     return createHash("sha256").update("dev-only-encryption-key").digest();

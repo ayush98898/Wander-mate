@@ -3,6 +3,8 @@
  * a sensible default, so WanderMate can change it in Vercel without a code change.
  */
 
+import { isSelfServePreview } from "./env";
+
 const int = (name: string, fallback: number) => {
   const v = process.env[name];
   const n = v ? Number.parseInt(v, 10) : Number.NaN;
@@ -10,13 +12,14 @@ const int = (name: string, fallback: number) => {
 };
 
 export const staysConfig = {
-  /** The whole section (pages, API, menu link) is off unless STAYS_ENABLED=1. */
+  /** The whole section (pages, API, menu link) is off unless STAYS_ENABLED=1, or a Vercel preview with a database. */
   get enabled() {
-    return process.env.STAYS_ENABLED === "1";
+    return process.env.STAYS_ENABLED === "1" || isSelfServePreview();
   },
-  /** Allow sample (seed) properties to be booked. Never on in production. */
+  /** Allow sample (seed) properties to be booked. Never on in production; on by default in previews. */
   get allowSample() {
-    return process.env.STAYS_ALLOW_SAMPLE === "1" && process.env.VERCEL_ENV !== "production";
+    if (process.env.VERCEL_ENV === "production") return false;
+    return process.env.STAYS_ALLOW_SAMPLE === "1" || (isSelfServePreview() && process.env.STAYS_ALLOW_SAMPLE !== "0");
   },
   /** [Decide] Minutes a room is held while the guest pays. */
   get holdMinutes() {

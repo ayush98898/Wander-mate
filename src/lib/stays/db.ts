@@ -1,5 +1,7 @@
 import pg from "pg";
 
+import { databaseUrl } from "./env";
+
 // Dates come back as plain 'YYYY-MM-DD' strings, never shifted by the server's time zone.
 pg.types.setTypeParser(1082, (v: string) => v);
 // bigint (money in paise) as number: safe up to ₹90 lakh crore.
@@ -13,7 +15,7 @@ const g = globalThis as unknown as { __staysPool?: pg.Pool };
 
 export function pool(): pg.Pool {
   if (!g.__staysPool) {
-    const url = process.env.DATABASE_URL;
+    const url = databaseUrl();
     if (!url) throw new Error("DATABASE_URL is not set");
     g.__staysPool = new pg.Pool({
       connectionString: url,
