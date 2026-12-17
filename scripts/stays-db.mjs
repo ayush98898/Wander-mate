@@ -40,7 +40,23 @@ if (!url) {
   process.exit(1);
 }
 
-const client = new pg.Client({ connectionString: url });
+/** Same rules as connectionConfig() in src/lib/stays/env.ts. */
+function connectionConfig(u) {
+  let parsed;
+  try {
+    parsed = new URL(u);
+  } catch {
+    return { connectionString: u };
+  }
+  const mode = parsed.searchParams.get("sslmode");
+  const hosted = /supabase\.(com|co)$|neon\.tech$/.test(parsed.hostname);
+  if (mode === "disable" || mode === "verify-full" || (!mode && !hosted)) return { connectionString: u };
+  parsed.searchParams.delete("sslmode");
+  const ca = process.env.DATABASE_CA_CERT;
+  return { connectionString: parsed.toString(), ssl: ca ? { rejectUnauthorized: true, ca } : { rejectUnauthorized: false } };
+}
+
+const client = new pg.Client(connectionConfig(url));
 
 async function files(dir) {
   return (await readdir(path.join(root, dir))).filter((f) => f.endsWith(".sql")).sort();

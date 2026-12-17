@@ -90,7 +90,7 @@ TEST_DATABASE_URL=postgres://user:pass@localhost:5432/wm_stays_test npm test
 
 ## Deploying on Vercel
 
-1. **Database.** Create a Postgres database in the Mumbai region (for example Neon, Supabase or AWS RDS `ap-south-1`). Keeping data and logs in India also helps with the CERT-In 180-day log rule. Turn on daily backups and test a restore once.
+1. **Database.** Create a Postgres database in the Mumbai region (for example Neon, Supabase or AWS RDS `ap-south-1`). Keeping data and logs in India also helps with the CERT-In 180-day log rule. On Supabase, migration `002` turns on row level security and removes the browser-facing API roles' access, so guest data is never readable with the project's public key. Turn on daily backups and test a restore once.
 2. **Run the migration and seed** against it from your computer with `npm run db:migrate`. Skip `db:seed` in production, or run it to see sample hotels on staging: sample rows can never be booked in production.
 3. **Set the environment variables** below in Vercel, for Preview (staging) and Production separately.
 4. **Razorpay webhook.** In the Razorpay dashboard add `https://www.wandermate.in/api/stays/webhooks/razorpay` with the events `payment.captured`, `order.paid`, `payment.failed`, `refund.processed` and `refund.failed`, and use the same secret as `RAZORPAY_WEBHOOK_SECRET`.
@@ -103,7 +103,7 @@ Required in production:
 
 | Variable | What it is |
 | --- | --- |
-| `DATABASE_URL` | Postgres connection string |
+| `DATABASE_URL` | Postgres connection string (`POSTGRES_URL`, as Vercel's Supabase and Neon integrations set it, also works). On Supabase use the pooler URL (`…pooler.supabase.com`), since Vercel cannot reach Supabase's direct IPv6 address. |
 | `STAYS_ENABLED` | `1` turns on the pages, admin and API |
 | `NEXT_PUBLIC_STAYS_ENABLED` | `1` adds "Curated Stays" to the site menu |
 | `STAYS_LINK_SECRET` | 32+ random characters; signs guests' manage-booking links. Changing it breaks links already sent. |
@@ -122,6 +122,7 @@ Optional:
 
 | Variable | Default | What it is |
 | --- | --- | --- |
+| `DATABASE_CA_CERT` | none | The database provider's root certificate (PEM). When set, the server's certificate is checked against it; without it, hosted databases (`sslmode=require`, Supabase, Neon) are encrypted but not verified. Set it in production. |
 | `STAYS_INDEX` | off | `1` lets search engines index `/stays`. Leave off until launch. |
 | `STAYS_DARK_PATTERN_CERT_URL` | none | Link to the yearly dark-pattern self-audit certificate (from 1 January 2027) |
 | `STAYS_HOLD_MINUTES` | 15 | Minutes a room is held during payment |

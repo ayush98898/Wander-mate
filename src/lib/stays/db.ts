@@ -1,6 +1,6 @@
 import pg from "pg";
 
-import { databaseUrl } from "./env";
+import { connectionConfig, databaseUrl } from "./env";
 
 // Dates come back as plain 'YYYY-MM-DD' strings, never shifted by the server's time zone.
 pg.types.setTypeParser(1082, (v: string) => v);
@@ -18,9 +18,8 @@ export function pool(): pg.Pool {
     const url = databaseUrl();
     if (!url) throw new Error("DATABASE_URL is not set");
     g.__staysPool = new pg.Pool({
-      connectionString: url,
+      ...connectionConfig(url),
       max: Number(process.env.DATABASE_POOL_MAX ?? 5),
-      ssl: /sslmode=require|supabase|neon/.test(url) ? { rejectUnauthorized: false } : undefined,
     });
   }
   return g.__staysPool;
