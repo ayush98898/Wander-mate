@@ -52,7 +52,7 @@ export async function pay(bookingId: string, amount: number) {
   const i = ++n;
   const orderId = `order_test_${i}_${bookingId.slice(0, 6)}`;
   await attachOrder(bookingId, orderId, amount, "initial", "fake");
-  const paymentId = `pay_test_${i}`;
+  const paymentId = `pay_test_${i}_${bookingId.slice(0, 8)}`;
   const res = await recordCapturedPayment({ orderId, paymentId, amount, method: "upi" });
   return { orderId, paymentId, res };
 }
