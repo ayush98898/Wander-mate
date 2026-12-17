@@ -5,6 +5,7 @@ import { formatINRExact } from "@/lib/stays/money";
 import { getSettings } from "@/lib/stays/settings";
 import { componentGst, TIER_LEVELS, TIER_NAMES } from "@/lib/stays/tiers";
 import { COMPONENT_KINDS, PRICE_UNITS, SUPPLIER_KINDS, tiersOverview } from "@/lib/stays/tiers-admin";
+import { allVehicleOptions, vehicleOptionsText } from "@/lib/stays/vehicles-admin";
 
 import { componentAction, supplierAction, tierAction } from "../../actions";
 
@@ -33,7 +34,8 @@ function Select({ name, value, options, empty }: { name: string; value?: string 
 export default async function TiersPage({ searchParams }: Props) {
   await requireAdmin(["operations"]);
   const sp = await searchParams;
-  const [data, cities, settings] = await Promise.all([tiersOverview(), activeCities(), getSettings()]);
+  const [data, cities, settings, vehicleRows] = await Promise.all([tiersOverview(), activeCities(), getSettings(), allVehicleOptions()]);
+  const vehiclesOf = (id: string) => vehicleRows.filter((o) => o.component_id === id);
   const cityOpts = cities.map((c) => [c.id, c.name] as [string, string]);
   const supplierName = (id: string | null) => data.suppliers.find((x) => x.id === id)?.name ?? "—";
 
@@ -138,7 +140,8 @@ export default async function TiersPage({ searchParams }: Props) {
         <Panel title="Components">
           <p className="mb-3 text-sm text-smoke">
             Prices are per unit, before GST. Leave GST empty to use the Settings default ({settings.gst.servicesBps / 100}% for services,{" "}
-            {settings.gst.transportBps / 100}% for transfers). Leave capacity empty for no daily limit.
+            {settings.gst.transportBps / 100}% for transfers). Leave capacity empty for no daily limit. Boats and cars are priced per vehicle: list
+            each size with the guests it takes, and each party gets the cheapest set that seats everyone. &ldquo;A day&rdquo; then counts vehicles.
           </p>
           <div className="overflow-x-auto">
             <table className={tableCls}>
@@ -163,8 +166,22 @@ export default async function TiersPage({ searchParams }: Props) {
                         {c.active ? "" : " · paused"}
                       </span>
                     </td>
-                    <td className="tabular-nums">{formatINRExact(c.price)}</td>
-                    <td className="tabular-nums">{formatINRExact(c.net_cost)}</td>
+                    {c.price_unit === "vehicle" ? (
+                      <>
+                        <td className="text-xs" colSpan={2}>
+                          {vehiclesOf(c.id).map((o) => (
+                            <span key={o.id} className="block whitespace-nowrap tabular-nums">
+                              {o.name}, up to {o.seats}: {formatINRExact(o.price)} (cost {formatINRExact(o.net_cost)}){o.per_day ? `, ${o.per_day} a day` : ""}
+                            </span>
+                          ))}
+                        </td>
+                      </>
+                    ) : (
+                      <>
+                        <td className="tabular-nums">{formatINRExact(c.price)}</td>
+                        <td className="tabular-nums">{formatINRExact(c.net_cost)}</td>
+                      </>
+                    )}
                     <td>{componentGst(c, settings) / 100}%{c.gst_bps === null ? " (default)" : ""}</td>
                     <td>{c.capacity_per_day ?? "No limit"}</td>
                     <td>{supplierName(c.supplier_id)}</td>
@@ -200,8 +217,8 @@ export default async function TiersPage({ searchParams }: Props) {
                   <Field label="Priced per">
                     <Select name="price_unit" value={c?.price_unit ?? "booking"} options={PRICE_UNITS} />
                   </Field>
-                  <Field label="Selling price, ₹ before GST">
-                    <input name="price" inputMode="decimal" defaultValue={c ? rupees(c.price) : ""} className={inputCls} required />
+                  <Field label="Selling price, ₹ before GST" hint="Per vehicle: from the list below">
+                    <input name="price" inputMode="decimal" defaultValue={c ? rupees(c.price) : ""} className={inputCls} />
                   </Field>
                   <Field label="Our cost, ₹">
                     <input name="net_cost" inputMode="decimal" defaultValue={c ? rupees(c.net_cost) : ""} className={inputCls} />
@@ -221,6 +238,17 @@ export default async function TiersPage({ searchParams }: Props) {
                   <label className="flex items-center gap-2 self-end pb-2 text-sm">
                     <input type="checkbox" name="active" defaultChecked={c?.active ?? true} /> On sale
                   </label>
+                  <div className="sm:col-span-4">
+                    <Field label="Boats or cars (when priced per vehicle), one per line: name | guests | price ₹ | cost ₹ | a day">
+                      <textarea
+                        name="vehicles"
+                        rows={3}
+                        defaultValue={c ? vehicleOptionsText(vehiclesOf(c.id)) : ""}
+                        placeholder={"Private rowing boat | 4 | 3000 | 2000 | 6\nPrivate motor boat | 10 | 5800 | 4000 | 3"}
+                        className={`${inputCls} font-mono text-xs`}
+                      />
+                    </Field>
+                  </div>
                   <div className="sm:col-span-4">
                     <button className={btnCls}>Save component</button>
                   </div>

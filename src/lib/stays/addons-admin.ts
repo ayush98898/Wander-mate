@@ -8,6 +8,7 @@
 import { AdminError } from "./admin";
 import { ADDON_GROUPS, ADDON_UNITS } from "./addons";
 import { type Actor, audit } from "./audit";
+import { saveVehicleOptions, type VehicleOptionInput } from "./vehicles-admin";
 import { one, pool, q, tx } from "./db";
 import { addDays, isYmd, todayIST } from "./money";
 
@@ -46,9 +47,17 @@ export type AddOnInput = {
   supplierId: string | null;
   sameAsComponentId: string | null;
   active: boolean;
+  /** Sizes of boat or car, for add-ons priced per vehicle. */
+  vehicles?: VehicleOptionInput[];
 };
 
 export async function saveAddOn(i: AddOnInput, actor: Actor) {
+  if (i.priceUnit === "vehicle") {
+    if (!i.vehicles?.length) throw new AdminError("List at least one boat or car: name | guests | price | cost | a day.");
+    // The price shown in lists: the smallest boat or car.
+    const smallest = [...i.vehicles].sort((a, b) => a.seats - b.seats || a.price - b.price)[0];
+    i = { ...i, price: smallest.price, netCost: smallest.netCost };
+  }
   if (!/^[a-z0-9-]{2,60}$/.test(i.slug)) throw new AdminError("The short name may use a–z, 0–9 and hyphens only.");
   if (!Number.isInteger(i.price) || i.price < 0 || !Number.isInteger(i.netCost) || i.netCost < 0) throw new AdminError("Check the price and cost.");
   if (!Number.isInteger(i.gstBps) || i.gstBps < 0 || i.gstBps > 2800) throw new AdminError("GST must be between 0% and 28%.");
@@ -91,6 +100,7 @@ export async function saveAddOn(i: AddOnInput, actor: Actor) {
           WHERE id = $1`,
         [i.id, ...v],
       );
+      if (i.vehicles) await tx((t) => saveVehicleOptions(t, { experienceId: i.id! }, i.vehicles!));
       await audit(pool(), actor, "addon_updated", "experience", i.id, before, i);
       return i.id;
     }
@@ -100,6 +110,7 @@ export async function saveAddOn(i: AddOnInput, actor: Actor) {
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18) RETURNING id`,
       v,
     );
+    if (i.vehicles) await tx((t) => saveVehicleOptions(t, { experienceId: row!.id }, i.vehicles!));
     await audit(pool(), actor, "addon_added", "experience", row!.id, undefined, i);
     return row!.id;
   } catch (e) {

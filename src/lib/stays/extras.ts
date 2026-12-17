@@ -20,9 +20,9 @@ import { issueExtraInvoice } from "./documents";
 import { managePath } from "./http";
 import { addDays, todayIST } from "./money";
 import { enqueueGuest } from "./notify";
-import { componentUnits, placesOf, priceComponent, QuoteError, type QuoteItem, sum } from "./quote";
+import { placesOf, priceComponent, QuoteError, type QuoteItem, sum } from "./quote";
 import { getSettings } from "./settings";
-import { checkComponentCapacity, componentInfo, propertyTiers, serviceDate, TIER_LEVELS, type TierLevel } from "./tiers";
+import { checkComponentCapacity, componentInfo, planComponents, propertyTiers, serviceDate, TIER_LEVELS, type TierLevel } from "./tiers";
 
 export type ExtrasRequest = { addons?: { slotId: string; quantity: number }[]; tierId?: string | null };
 
@@ -73,15 +73,13 @@ async function priceUpgrade(db: Db, b: BookingRow, targetId: string, lock: boole
   const parts = target.components.filter((c) => !have.has(c.component_id));
   const wants = parts.map((c) => {
     if (!c.active) throw new QuoteError("unavailable", `${target.name} is not available right now: ${c.name} is paused.`);
-    return { c, date: serviceDate(b.check_in, b.check_out, c.day_offset), units: componentUnits(c.price_unit, guests, c.quantity) };
+    return { c, date: serviceDate(b.check_in, b.check_out, c.day_offset) };
   });
-  await checkComponentCapacity(
-    db,
-    wants.map((w) => ({ componentId: w.c.component_id, name: w.c.name, date: w.date, units: w.units, capacity: w.c.capacity_per_day })),
-    { lock },
-  );
+  const rooms = (await one<{ n: number }>(`SELECT coalesce(sum(quantity),0)::int n FROM booking_items WHERE booking_id = $1 AND kind = 'room'`, [b.id], db))?.n ?? 1;
+  // The booking's own parts still take their boats and cars, so nothing is excluded.
+  const planned = await planComponents(db, wants, { guests, rooms }, { lock });
   const policy = await roomPolicy(db, b.id);
-  const items = wants.map((w) => priceComponent(componentInfo(w.c, settings), w.units, w.date, target.name, policy));
+  const items = planned.map((w) => priceComponent(componentInfo(w.c, settings), w.units, w.date, target.name, policy, w.fleet));
   return { target, current, items };
 }
 
@@ -241,8 +239,15 @@ export async function applyExtra(t: Tx, b: BookingRow, extraId: string, actor: A
     try {
       await checkComponentCapacity(
         t,
-        parts.map((p) => ({ componentId: p.ref.componentId!, name: p.description, date: p.startDate, units: p.quantity, capacity: caps.find((c) => c.id === p.ref.componentId)?.capacity_per_day ?? null })),
-        { lock: true, excludeBookingId: b.id },
+        parts.map((p) => ({
+          componentId: p.ref.componentId!,
+          name: p.description,
+          date: p.startDate,
+          units: p.quantity,
+          capacity: caps.find((c) => c.id === p.ref.componentId)?.capacity_per_day ?? null,
+          vehicles: p.ref.vehicles,
+        })),
+        { lock: true },
       );
     } catch (e) {
       if (e instanceof QuoteError) return false;
@@ -253,12 +258,12 @@ export async function applyExtra(t: Tx, b: BookingRow, extraId: string, actor: A
   for (const i of x.items) {
     await q(
       `INSERT INTO booking_items (booking_id, kind, experience_id, slot_id, component_id, supplier_id, start_date, end_date, quantity,
-                                  description, hsn_sac, lines, net_cost, taxable, tax, total, mode, cancellation_policy, extra_id, places)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,'instant',$17,$18,$19)`,
+                                  description, hsn_sac, lines, net_cost, taxable, tax, total, mode, cancellation_policy, extra_id, places, vehicles)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,'instant',$17,$18,$19,$20)`,
       [
         b.id, i.kind, i.ref.experienceId ?? null, i.ref.slotId ?? null, i.ref.componentId ?? null, i.ref.supplierId ?? null,
         i.startDate, i.endDate, i.quantity, i.description, i.hsnSac, JSON.stringify(i.lines), i.netCost, i.taxable, i.tax, i.total,
-        JSON.stringify(i.policy), extraId, i.kind === "experience" ? placesOf(i) : null,
+        JSON.stringify(i.policy), extraId, i.kind === "experience" ? placesOf(i) : null, i.ref.vehicles ? JSON.stringify(i.ref.vehicles) : null,
       ],
       t,
     );

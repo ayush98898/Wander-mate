@@ -27,7 +27,6 @@ import {
   festivalPolicy,
   type PaymentOption,
   type PolicySnapshot,
-  componentUnits,
   priceComponent,
   priceRooms,
   QuoteError,
@@ -40,7 +39,7 @@ import {
 } from "./quote";
 import { razorpay } from "./razorpay";
 import { festivalsForStay, getSettings } from "./settings";
-import { checkComponentCapacity, componentInfo, propertyTiers, serviceDate, type TierLevel } from "./tiers";
+import { componentInfo, planComponents, propertyTiers, serviceDate, type TierLevel } from "./tiers";
 import { loadSlots, priceAddOn } from "./addons";
 import { extraPaid } from "./extras";
 
@@ -214,14 +213,10 @@ export async function buildQuote(db: Db, req: QuoteRequest, opts: { lock?: boole
       const guests = roomReqs.reduce((a, r) => a + r.adults + r.children, 0);
       const wants = chosen.components.map((c) => {
         if (!c.active) throw new QuoteError("unavailable", `${chosen.name} is not available right now: ${c.name} is paused.`);
-        return { c, date: serviceDate(req.checkIn, req.checkOut, c.day_offset), units: componentUnits(c.price_unit, guests, c.quantity) };
+        return { c, date: serviceDate(req.checkIn, req.checkOut, c.day_offset) };
       });
-      await checkComponentCapacity(
-        db,
-        wants.map((w) => ({ componentId: w.c.component_id, name: w.c.name, date: w.date, units: w.units, capacity: w.c.capacity_per_day })),
-        opts,
-      );
-      for (const w of wants) items.push(priceComponent(componentInfo(w.c, settings), w.units, w.date, chosen.name, policy));
+      const planned = await planComponents(db, wants, { guests, rooms: totalRooms }, opts);
+      for (const w of planned) items.push(priceComponent(componentInfo(w.c, settings), w.units, w.date, chosen.name, policy, w.fleet));
     }
   }
 
@@ -356,13 +351,14 @@ export async function startCheckout(input: CheckoutInput, now = new Date()): Pro
       const itemMode = item.kind === "room" ? quote.mode : "instant";
       await q(
         `INSERT INTO booking_items (booking_id, kind, room_type_id, rate_plan_id, experience_id, slot_id, start_date, end_date, quantity,
-                                    description, hsn_sac, lines, net_cost, taxable, tax, total, mode, cancellation_policy, component_id, supplier_id, places)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21)`,
+                                    description, hsn_sac, lines, net_cost, taxable, tax, total, mode, cancellation_policy, component_id, supplier_id, places, vehicles)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22)`,
         [
           b.id, item.kind, item.ref.roomTypeId ?? null, item.ref.ratePlanId ?? null, item.ref.experienceId ?? null, item.ref.slotId ?? null,
           item.startDate, item.endDate, item.quantity, item.description, item.hsnSac, JSON.stringify(item.lines), item.netCost,
           item.taxable, item.tax, item.total, itemMode, JSON.stringify(item.policy), item.ref.componentId ?? null, item.ref.supplierId ?? null,
           item.kind === "experience" ? placesOf(item) : null,
+          item.ref.vehicles ? JSON.stringify(item.ref.vehicles) : null,
         ],
         t,
       );
@@ -586,7 +582,10 @@ export async function notifySuppliers(
       party: b.adults + b.children,
       arrivalTime: ctx.data.arrivalTime,
       support,
-      jobs: mine.map((r) => `${formatDate(r.start_date)}: ${r.description.replace(/^[^:]+: /, "")} (× ${r.quantity})`).join("\n"),
+      // Boats and cars already say which and how many ("1 × Private motor boat").
+      jobs: mine
+        .map((r) => `${formatDate(r.start_date)}: ${r.description.replace(/^[^:]+: /, "")}${/ \d+ × /.test(r.description) ? "" : ` (× ${r.quantity})`}`)
+        .join("\n"),
     };
     const key = `${template}:${extraId ?? b.id}:${id}`;
     if (mine[0].email) await enqueue(t, { bookingId: b.id, audience: "supplier", channel: "email", template, recipient: mine[0].email, data, dedupeKey: `${key}:email` });

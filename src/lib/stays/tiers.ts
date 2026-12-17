@@ -7,7 +7,7 @@
 
 import { type Db, one, q } from "./db";
 import { addDays, nightsBetween, type Paise, taxOn } from "./money";
-import { type ComponentInfo, componentUnits, QuoteError } from "./quote";
+import { type ComponentInfo, componentUnits, fleetLines, planFleet, QuoteError, sum, type VehicleOption } from "./quote";
 import type { StaysSettings } from "./settings";
 
 export const TIER_LEVELS = ["stay", "experience", "signature"] as const;
@@ -47,6 +47,8 @@ export type TierComponentRow = {
   day_offset: number;
   /** The tier that adds this component (the signature moment belongs to 'stay'). */
   level: TierLevel;
+  /** For components priced per vehicle: the sizes of boat or car, smallest first. */
+  options: VehicleOption[];
 };
 
 export type PropertyTier = {
@@ -101,15 +103,17 @@ export async function propertyTiers(db: Db, propertyId: string): Promise<{ tiers
     db,
   );
   const signature = await one<SignatureMoment>(`SELECT name, description, component_id FROM signature_moments WHERE property_id = $1`, [propertyId], db);
+  const options = await componentOptions(db, [...items.map((i) => i.component_id), ...(signature?.component_id ? [signature.component_id] : [])]);
+  for (const i of items) i.options = options.get(i.component_id) ?? [];
   let sigRow: TierComponentRow | null = null;
   if (signature?.component_id) {
-    const c = await one<Omit<TierComponentRow, "quantity" | "day_offset" | "level">>(
+    const c = await one<Omit<TierComponentRow, "quantity" | "day_offset" | "level" | "options">>(
       `SELECT id component_id, slug, name, description, kind, price_unit, price, net_cost, gst_bps, hsn_sac, capacity_per_day, supplier_id, active
          FROM tier_components WHERE id = $1`,
       [signature.component_id],
       db,
     );
-    if (c) sigRow = { ...c, quantity: 1, day_offset: 0, level: "stay" };
+    if (c) sigRow = { ...c, quantity: 1, day_offset: 0, level: "stay", options: options.get(c.component_id) ?? [] };
   }
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const strip = ({ tier_id, ...i }: (typeof items)[number]) => i;
@@ -137,42 +141,145 @@ export const serviceDate = (checkIn: string, checkOut: string, dayOffset: number
 const LIVE = `b.status IN ('on_request','confirmed','checked_in')
               OR (b.status = 'pending_payment' AND b.hold_expires_at > now())`;
 
+/** Active vehicle options of these components, smallest first. */
+export async function componentOptions(db: Db, componentIds: string[]) {
+  const out = new Map<string, VehicleOption[]>();
+  if (!componentIds.length) return out;
+  const rows = await q<{ component_id: string; id: string; name: string; seats: number; price: number; net_cost: number; per_day: number | null }>(
+    `SELECT component_id, id, name, seats, price, net_cost, per_day FROM price_options
+      WHERE component_id = ANY($1::uuid[]) AND active ORDER BY seats, sort, name`,
+    [[...new Set(componentIds)]],
+    db,
+  );
+  for (const r of rows) {
+    const list = out.get(r.component_id) ?? [];
+    list.push({ id: r.id, name: r.name, seats: r.seats, price: r.price, netCost: r.net_cost, perDay: r.per_day });
+    out.set(r.component_id, list);
+  }
+  return out;
+}
+
 /**
- * Refuse a tier whose components are full on their service dates. With
- * `lock`, the component rows are locked first so two checkouts for the last
- * boat queue up.
+ * What live bookings already use: units per component and date (vehicles,
+ * for components priced per vehicle), and vehicles per option and date.
  */
-export async function checkComponentCapacity(
-  db: Db,
-  wants: { componentId: string; name: string; date: string; units: number; capacity: number | null }[],
-  opts: { lock?: boolean; excludeBookingId?: string } = {},
-) {
-  const limited = wants.filter((w) => w.capacity !== null);
-  if (!limited.length) return;
-  const ids = [...new Set(limited.map((w) => w.componentId))].sort();
-  if (opts.lock) await q(`SELECT 1 FROM tier_components WHERE id = ANY($1::uuid[]) ORDER BY id FOR UPDATE`, [ids], db);
+async function componentUsage(db: Db, ids: string[], excludeBookingId?: string) {
+  const byComponent = new Map<string, number>();
+  const byOption = new Map<string, number>();
+  if (!ids.length) return { byComponent, byOption };
   const used = await q<{ component_id: string; start_date: string; units: number }>(
     `SELECT i.component_id, i.start_date, sum(i.quantity)::int units
        FROM booking_items i JOIN bookings b ON b.id = i.booking_id
       WHERE i.component_id = ANY($1::uuid[]) AND (${LIVE}) AND ($2::uuid IS NULL OR b.id <> $2::uuid)
       GROUP BY i.component_id, i.start_date`,
-    [ids, opts.excludeBookingId ?? null],
+    [ids, excludeBookingId ?? null],
     db,
   );
-  const demand = new Map<string, number>();
-  for (const w of limited) {
+  for (const u of used) byComponent.set(`${u.component_id}|${u.start_date}`, u.units);
+  const vehicles = await q<{ option_id: string; start_date: string; n: number }>(
+    `SELECT v->>'option_id' option_id, i.start_date, sum((v->>'count')::int)::int n
+       FROM booking_items i JOIN bookings b ON b.id = i.booking_id, jsonb_array_elements(i.vehicles) v
+      WHERE i.component_id = ANY($1::uuid[]) AND i.vehicles IS NOT NULL AND (${LIVE}) AND ($2::uuid IS NULL OR b.id <> $2::uuid)
+      GROUP BY 1, 2`,
+    [ids, excludeBookingId ?? null],
+    db,
+  );
+  for (const v of vehicles) byOption.set(`${v.option_id}|${v.start_date}`, v.n);
+  return { byComponent, byOption };
+}
+
+export type PlannedComponent = { c: TierComponentRow; date: string; units: number; fleet?: { option: VehicleOption; count: number }[] };
+
+/**
+ * Size each tier part to the party and check it against what is still free
+ * on its date: per-guest, per-couple and per-room parts by their units;
+ * boats and cars by the vehicles left of each size (and in all, if the
+ * component has a daily capacity). With `lock`, the component rows are
+ * locked first so two checkouts for the last boat queue up.
+ */
+export async function planComponents(
+  db: Db,
+  wants: { c: TierComponentRow; date: string }[],
+  party: { guests: number; rooms: number },
+  opts: { lock?: boolean; excludeBookingId?: string } = {},
+): Promise<PlannedComponent[]> {
+  const ids = [...new Set(wants.map((w) => w.c.component_id))].sort();
+  if (opts.lock && ids.length) await q(`SELECT 1 FROM tier_components WHERE id = ANY($1::uuid[]) ORDER BY id FOR UPDATE`, [ids], db);
+  const { byComponent, byOption } = await componentUsage(db, ids, opts.excludeBookingId);
+  const out: PlannedComponent[] = [];
+  for (const { c, date } of wants) {
+    const cKey = `${c.component_id}|${date}`;
+    const taken = byComponent.get(cKey) ?? 0;
+    if (c.price_unit === "vehicle") {
+      const left: Record<string, number> = {};
+      for (const o of c.options) if (o.perDay !== null) left[o.id] = Math.max(0, o.perDay - (byOption.get(`${o.id}|${date}`) ?? 0));
+      const total = c.capacity_per_day === null ? null : Math.max(0, c.capacity_per_day - taken);
+      const fleet = planFleet(c.options, party.guests, left, total);
+      if (!fleet?.length) {
+        throw new QuoteError(
+          "unavailable",
+          c.options.length
+            ? `${c.name}: no boat or car is left for ${party.guests} guests on ${date}. Choose another tier or other dates.`
+            : `${c.name} has no boat or car set up yet.`,
+        );
+      }
+      for (const f of fleet) byOption.set(`${f.option.id}|${date}`, (byOption.get(`${f.option.id}|${date}`) ?? 0) + f.count);
+      const units = sum(fleet.map((f) => f.count));
+      byComponent.set(cKey, taken + units);
+      out.push({ c, date, units, fleet });
+      continue;
+    }
+    const units = componentUnits(c.price_unit, party.guests, c.quantity, party.rooms);
+    if (c.capacity_per_day !== null && taken + units > c.capacity_per_day) {
+      throw new QuoteError("unavailable", `${c.name} is fully booked on ${date}. Choose another tier or other dates.`);
+    }
+    byComponent.set(cKey, taken + units);
+    out.push({ c, date, units });
+  }
+  return out;
+}
+
+/**
+ * Re-check parts already priced (an upgrade being paid for) against what is
+ * free now. With `lock`, the component rows are locked first.
+ */
+export async function checkComponentCapacity(
+  db: Db,
+  wants: { componentId: string; name: string; date: string; units: number; capacity: number | null; vehicles?: { option_id: string; count: number }[] }[],
+  opts: { lock?: boolean; excludeBookingId?: string } = {},
+) {
+  const ids = [...new Set(wants.map((w) => w.componentId))].sort();
+  if (!ids.length) return;
+  if (opts.lock) await q(`SELECT 1 FROM tier_components WHERE id = ANY($1::uuid[]) ORDER BY id FOR UPDATE`, [ids], db);
+  const { byComponent, byOption } = await componentUsage(db, ids, opts.excludeBookingId);
+  const limits = new Map(
+    (await q<{ id: string; per_day: number | null }>(`SELECT id, per_day FROM price_options WHERE component_id = ANY($1::uuid[])`, [ids], db)).map((o) => [o.id, o.per_day]),
+  );
+  for (const w of wants) {
     const key = `${w.componentId}|${w.date}`;
-    const want = (demand.get(key) ?? 0) + w.units;
-    demand.set(key, want);
-    const taken = used.find((u) => u.component_id === w.componentId && u.start_date === w.date)?.units ?? 0;
-    if (taken + want > w.capacity!) throw new QuoteError("unavailable", `${w.name} is fully booked on ${w.date}. Choose another tier or other dates.`);
+    const want = (byComponent.get(key) ?? 0) + w.units;
+    byComponent.set(key, want);
+    if (w.capacity !== null && want > w.capacity) throw new QuoteError("unavailable", `${w.name} is fully booked on ${w.date}. Choose another tier or other dates.`);
+    for (const v of w.vehicles ?? []) {
+      const oKey = `${v.option_id}|${w.date}`;
+      const n = (byOption.get(oKey) ?? 0) + v.count;
+      byOption.set(oKey, n);
+      const limit = limits.get(v.option_id);
+      if (limit !== undefined && limit !== null && n > limit) throw new QuoteError("unavailable", `${w.name}: that boat or car is no longer free on ${w.date}.`);
+    }
   }
 }
 
-/** Tax-inclusive price of a tier's components for two guests, used for "from" prices. */
-export function componentsForTwo(t: PropertyTier, s: StaysSettings): Paise {
+/** Tax-inclusive price of a tier's components for a party (two guests in one room by default), used for "from" prices. */
+export function componentsForParty(t: PropertyTier, s: StaysSettings, guests = 2, rooms = 1): Paise {
   return t.components.reduce((a, c) => {
-    const taxable = c.price * componentUnits(c.price_unit, 2, c.quantity);
-    return a + taxable + taxOn(taxable, componentGst(c, s));
+    const gst = componentGst(c, s);
+    if (c.price_unit === "vehicle") {
+      return a + sum(fleetLines(planFleet(c.options, guests) ?? [], "", gst).map((l) => l.taxable + l.tax));
+    }
+    const taxable = c.price * componentUnits(c.price_unit, guests, c.quantity, rooms);
+    return a + taxable + taxOn(taxable, gst);
   }, 0);
 }
+
+export const componentsForTwo = (t: PropertyTier, s: StaysSettings): Paise => componentsForParty(t, s, 2, 1);

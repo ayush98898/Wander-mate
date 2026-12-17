@@ -102,6 +102,7 @@ Last reviewed: 17 December 2026, at build time.
 | Requirement | Status |
 | --- | --- |
 | Misleading advertising: no unprovable "best price" claims | Built: no such claims in the code; check marketing copy |
+| Price shown is the price for this party: boats and cars sized to the guests, with the vehicles named on the quote, the invoice and the supplier's job sheet; no per-booking price that is then raised for a bigger group | Built: `planFleet`; tests in `party-pricing.test.ts` |
 | Search results: every stay that can't take the party is still shown, with the reason; ranking is instant, then on request, then unavailable, never by commission | Built: `rankForSearch` in `discovery.ts`; sponsored stays keep their "Sponsored" tag on cards and the compare page |
 | Reviews: verified guests only, negatives published, incentives disclosed | Open: Phase 2 (table exists; review request email is sent after checkout) |
 | Foreign guests: nationality passed to the hotel for Form C; no passport scans | Built |

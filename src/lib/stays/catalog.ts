@@ -6,7 +6,7 @@
 import { staysConfig } from "./config";
 import { type Db, one, pool, q } from "./db";
 import { accommodationGstBps, addDays, nightsBetween, taxOn, todayIST } from "./money";
-import { type PolicySnapshot, standardPolicy } from "./quote";
+import { fleetLines, planFleet, type PolicySnapshot, standardPolicy } from "./quote";
 import { getSettings } from "./settings";
 import { componentsForTwo, propertyTiers, type SignatureMoment, type TierLevel } from "./tiers";
 
@@ -181,7 +181,10 @@ export async function propertyBySlug(citySlug: string, slug: string, db: Db = po
       name: t.name,
       tagline: t.tagline,
       from_price: from_price === null ? null : from_price + componentsForTwo(t, settings),
-      includes: t.components.map((c) => ({ name: c.name, description: c.description })),
+      includes: t.components.map((c) => ({
+        name: c.name,
+        description: c.price_unit === "vehicle" ? `${c.description} Boat or car sized to your party.`.trim() : c.description,
+      })),
       adds: t.adds.map((c) => c.name),
     })),
     rooms: rooms.map((r) => ({ ...r, plans: plans.filter((x) => x.room_type_id === r.id).map((x) => ({ ...x, policy: x.policy ?? std })) })),
@@ -239,13 +242,29 @@ async function packageFromPrice(packageId: string, nights: number, db: Db): Prom
     [room.room_type_id, room.rate_plan_id, today, end],
     db,
   );
-  const exps = await q<{ price: number; gst_bps: number; per_guest: boolean; price_unit: string }>(
-    `SELECT e.price, e.gst_bps, pc.per_guest, e.price_unit FROM package_components pc JOIN experiences e ON e.id = pc.experience_id
+  const exps = await q<{ id: string; price: number; gst_bps: number; per_guest: boolean; price_unit: string }>(
+    `SELECT e.id, e.price, e.gst_bps, pc.per_guest, e.price_unit FROM package_components pc JOIN experiences e ON e.id = pc.experience_id
       WHERE pc.package_id = $1 AND pc.kind = 'experience'`,
     [packageId],
     db,
   );
+  const vehicleIds = exps.filter((e) => e.price_unit === "vehicle").map((e) => e.id);
+  const options = vehicleIds.length
+    ? await q<{ experience_id: string; id: string; name: string; seats: number; price: number; net_cost: number }>(
+        `SELECT experience_id, id, name, seats, price, net_cost FROM price_options WHERE experience_id = ANY($1::uuid[]) AND active`,
+        [vehicleIds],
+        db,
+      )
+    : [];
   const expTotal = exps.reduce((a, e) => {
+    if (e.price_unit === "vehicle") {
+      // The boat or car for two guests.
+      const fleet = planFleet(
+        options.filter((o) => o.experience_id === e.id).map((o) => ({ id: o.id, name: o.name, seats: o.seats, price: o.price, netCost: o.net_cost, perDay: null })),
+        2,
+      );
+      return a + (fleet ? fleetLines(fleet, "", e.gst_bps).reduce((t, l) => t + l.taxable + l.tax, 0) : 0);
+    }
     const qty = e.price_unit === "booking" ? 1 : e.per_guest ? 2 : 1;
     const taxable = e.price * qty;
     return a + taxable + taxOn(taxable, e.gst_bps);
@@ -323,7 +342,7 @@ export async function addOnSlots(cityId: string, from: string, to: string, db: D
     description: string;
     slot_date: string;
     start_time: string;
-    price_unit: "person" | "group";
+    price_unit: "person" | "couple" | "booking" | "hour" | "vehicle";
     price: number;
     gst_bps: number;
     left: number;

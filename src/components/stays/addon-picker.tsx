@@ -11,8 +11,10 @@ const GROUPS = [
   ["premium", "Premium"],
   ["luxury", "Luxury"],
 ] as const;
-const UNIT = { person: "per person", couple: "per couple", booking: "per booking", hour: "per hour" } as const;
-const COUNT = { person: ["guest", "guests"], couple: ["couple", "couples"], booking: ["", ""], hour: ["hour", "hours"] } as const;
+const UNIT = { person: "per person", couple: "per couple", booking: "per booking", hour: "per hour", vehicle: "for your party" } as const;
+const COUNT = { person: ["guest", "guests"], couple: ["couple", "couples"], booking: ["", ""], hour: ["hour", "hours"], vehicle: ["", ""] } as const;
+/** One per booking: a checkbox-like choice with no "how many". */
+const single = (u: AddOnOffer["price_unit"]) => u === "booking" || u === "vehicle";
 
 const field = "mt-1.5 block min-h-12 w-full border border-ink/25 bg-paper px-3 text-ink focus:border-ink";
 
@@ -40,7 +42,7 @@ export function AddOnPicker({
       }).filter((x) => x.items.length),
     [offers],
   );
-  const defaultUnits = (o: AddOnOffer) => Math.min(o.max, o.price_unit === "hour" || o.price_unit === "booking" ? 1 : o.price_unit === "couple" ? Math.ceil(guests / 2) : guests);
+  const defaultUnits = (o: AddOnOffer) => Math.min(o.max, o.price_unit === "hour" || single(o.price_unit) ? 1 : o.price_unit === "couple" ? Math.ceil(guests / 2) : guests);
 
   return (
     <div className="space-y-8">
@@ -63,10 +65,11 @@ export function AddOnPicker({
                   <p className="font-medium">{first.name}</p>
                   <p className="mt-1 text-sm text-ink-2">{first.description}</p>
                   <p className="mt-1 text-sm">
-                    {formatINR(first.priceInclTax)} {UNIT[first.price_unit]}, taxes included
+                    {formatINR(first.priceInclTax)} {first.price_unit === "vehicle" ? `for your party of ${guests}` : UNIT[first.price_unit]}, taxes included
                   </p>
+                  {first.fleet ? <p className="mt-1 text-xs text-ink-2">{first.fleet}</p> : null}
                   <p className="mt-1 text-xs text-smoke">{first.terms}</p>
-                  <div className={cn("mt-3 grid gap-3", chosen && first.price_unit !== "booking" && "sm:grid-cols-[2fr_1fr]")}>
+                  <div className={cn("mt-3 grid gap-3", chosen && !single(first.price_unit) && "sm:grid-cols-[2fr_1fr]")}>
                     <label className="block text-sm">
                       <span className="label">When</span>
                       <select className={field} value={chosen?.slot_id ?? ""} onChange={(e) => set(e.target.value, defaultUnits(slots.find((s) => s.slot_id === e.target.value) ?? first))}>
@@ -79,7 +82,7 @@ export function AddOnPicker({
                         ))}
                       </select>
                     </label>
-                    {chosen && first.price_unit !== "booking" ? (
+                    {chosen && !single(first.price_unit) ? (
                       <label className="block text-sm">
                         <span className="label">How many</span>
                         <select className={field} value={n} onChange={(e) => set(chosen.slot_id, Number(e.target.value))}>

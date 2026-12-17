@@ -4,6 +4,7 @@ import { ADDON_GROUPS, ADDON_UNITS, GROUP_NAMES, UNIT_LABEL } from "@/lib/stays/
 import { addOnsOverview } from "@/lib/stays/addons-admin";
 import { activeCities } from "@/lib/stays/catalog";
 import { addDays, formatDate, formatINRExact } from "@/lib/stays/money";
+import { allVehicleOptions, vehicleOptionsText } from "@/lib/stays/vehicles-admin";
 
 import { addOnAction } from "../../actions";
 
@@ -34,7 +35,8 @@ const cutoffText = (h: number) => (h === 0 ? "While places last" : h % 24 === 0 
 export default async function AddOnsPage({ searchParams }: Props) {
   await requireAdmin(["operations"]);
   const sp = await searchParams;
-  const [data, cities] = await Promise.all([addOnsOverview(), activeCities()]);
+  const [data, cities, vehicleRows] = await Promise.all([addOnsOverview(), activeCities(), allVehicleOptions()]);
+  const vehiclesOf = (id: string) => vehicleRows.filter((o) => o.experience_id === id);
   const cityOpts = cities.map((c) => [c.id, c.name] as [string, string]);
   const groups = ADDON_GROUPS.map((g) => [g, GROUP_NAMES[g]] as [string, string]);
   const units = ADDON_UNITS.map((u) => [u, UNIT_LABEL[u]] as [string, string]);
@@ -79,8 +81,20 @@ export default async function AddOnsPage({ searchParams }: Props) {
                           {a.active ? "" : " · paused"}
                         </span>
                       </td>
-                      <td className="tabular-nums">{formatINRExact(a.price)}</td>
-                      <td className="tabular-nums">{formatINRExact(a.net_cost)}</td>
+                      {a.price_unit === "vehicle" ? (
+                        <td className="text-xs" colSpan={2}>
+                          {vehiclesOf(a.id).map((o) => (
+                            <span key={o.id} className="block whitespace-nowrap tabular-nums">
+                              {o.name}, up to {o.seats}: {formatINRExact(o.price)} (cost {formatINRExact(o.net_cost)})
+                            </span>
+                          ))}
+                        </td>
+                      ) : (
+                        <>
+                          <td className="tabular-nums">{formatINRExact(a.price)}</td>
+                          <td className="tabular-nums">{formatINRExact(a.net_cost)}</td>
+                        </>
+                      )}
                       <td>{a.gst_bps / 100}%</td>
                       <td>{cutoffText(a.cutoff_hours)}</td>
                       <td>{a.non_refundable ? "Non-refundable" : cutoffText(a.free_cancel_hours).replace("While places last", "Until it starts")}</td>
@@ -126,8 +140,8 @@ export default async function AddOnsPage({ searchParams }: Props) {
                 <Field label="Priced">
                   <Select name="price_unit" value={a?.price_unit ?? "person"} options={units} />
                 </Field>
-                <Field label="Selling price, ₹ before GST">
-                  <input name="price" inputMode="decimal" defaultValue={a ? rupees(a.price) : ""} className={inputCls} required />
+                <Field label="Selling price, ₹ before GST" hint="Per vehicle: from the list below">
+                  <input name="price" inputMode="decimal" defaultValue={a ? rupees(a.price) : ""} className={inputCls} />
                 </Field>
                 <Field label="Our cost, ₹">
                   <input name="net_cost" inputMode="decimal" defaultValue={a ? rupees(a.net_cost) : ""} className={inputCls} />
@@ -163,6 +177,20 @@ export default async function AddOnsPage({ searchParams }: Props) {
                   <label className="flex items-center gap-2">
                     <input type="checkbox" name="active" defaultChecked={a?.active ?? true} /> On sale
                   </label>
+                </div>
+                <div className="sm:col-span-4">
+                  <Field
+                    label="Boats or cars (when priced per vehicle), one per line: name | guests | price ₹ | cost ₹"
+                    hint="The party gets the cheapest set that seats everyone. Places in each slot then count boats or cars."
+                  >
+                    <textarea
+                      name="vehicles"
+                      rows={3}
+                      defaultValue={a ? vehicleOptionsText(vehiclesOf(a.id)) : ""}
+                      placeholder={"Private rowing boat | 4 | 2500 | 1500\nPrivate motor boat | 10 | 4800 | 3000"}
+                      className={`${inputCls} font-mono text-xs`}
+                    />
+                  </Field>
                 </div>
                 <div className="sm:col-span-4">
                   <button className={btnCls}>Save add-on</button>

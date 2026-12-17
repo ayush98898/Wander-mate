@@ -59,13 +59,16 @@ describe("Tiers", () => {
     expect(Object.keys(bySlug).sort()).toEqual(
       ["aarti-boat", "arrival-transfer", "departure-transfer", "private-dinner", "sunrise-boat", "vishwanath-darshan", "welcome-amenity"].sort(),
     );
-    // Darshan is priced per person (3 guests); dinner per couple (3 guests make 2 couples).
+    // Darshan and dinner are priced per guest (3); the welcome amenity per room (2).
     expect(bySlug["vishwanath-darshan"].quantity).toBe(3);
     expect(bySlug["vishwanath-darshan"].taxable).toBe(3 * 150000);
-    expect(bySlug["private-dinner"].quantity).toBe(2);
+    expect(bySlug["private-dinner"].quantity).toBe(3);
+    expect(bySlug["welcome-amenity"].quantity).toBe(2);
+    // Boats and cars are sized to the party: 3 guests fit a sedan and a rowing boat.
     // Transfers at the transport rate (5%), the rest at the services rate (18%), from Settings.
-    expect(bySlug["arrival-transfer"].lines[0]).toMatchObject({ taxable: 220000, gst_bps: 500, tax: 11000 });
-    expect(bySlug["aarti-boat"].lines[0]).toMatchObject({ taxable: 350000, gst_bps: 1800, tax: 63000 });
+    expect(bySlug["arrival-transfer"].ref.vehicles).toEqual([expect.objectContaining({ name: "Sedan (Dzire or similar)", count: 1 })]);
+    expect(bySlug["arrival-transfer"].lines[0]).toMatchObject({ taxable: 150000, gst_bps: 500, tax: 7500 });
+    expect(bySlug["aarti-boat"].lines[0]).toMatchObject({ taxable: 300000, gst_bps: 1800, tax: 54000 });
     // The departure transfer falls on the day of departure.
     expect(bySlug["departure-transfer"].startDate).toBe(day(235));
   });
@@ -83,13 +86,13 @@ describe("Tiers", () => {
     await q(`UPDATE tier_components SET capacity_per_day = 1 WHERE slug = 'aarti-boat'`);
     try {
       const first = await checkout(await req(240, 1, 2, "experience"));
-      await expect(buildQuote(pool(), await req(240, 1, 2, "experience"))).rejects.toThrow(/Private boat for the evening aarti is fully booked/);
+      await expect(buildQuote(pool(), await req(240, 1, 2, "experience"))).rejects.toThrow(/Private boat for the evening aarti: no boat or car is left/);
       // The Stay tier has no aarti boat, so it is still on sale.
       await expect(buildQuote(pool(), await req(240, 1, 2, "stay"))).resolves.toBeTruthy();
       await q(`UPDATE bookings SET hold_expires_at = now() - interval '1 minute' WHERE id = $1`, [first.bookingId]);
       await expect(buildQuote(pool(), await req(240, 1, 2, "experience"))).resolves.toBeTruthy();
     } finally {
-      await q(`UPDATE tier_components SET capacity_per_day = 6 WHERE slug = 'aarti-boat'`);
+      await q(`UPDATE tier_components SET capacity_per_day = NULL WHERE slug = 'aarti-boat'`);
     }
   });
 

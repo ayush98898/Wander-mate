@@ -49,7 +49,17 @@ export type Line = { date: string; unit: number; taxable: Paise; gst_bps: number
 
 export type QuoteItem = {
   kind: "room" | "experience" | "component";
-  ref: { ratePlanId?: string; roomTypeId?: string; experienceId?: string; slotId?: string; componentId?: string; supplierId?: string | null; places?: number };
+  ref: {
+    ratePlanId?: string;
+    roomTypeId?: string;
+    experienceId?: string;
+    slotId?: string;
+    componentId?: string;
+    supplierId?: string | null;
+    places?: number;
+    /** Boats or cars, for items priced per vehicle. */
+    vehicles?: FleetPart[];
+  };
   description: string;
   hsnSac: string;
   startDate: string;
@@ -149,16 +159,84 @@ export type ExperienceInfo = {
   gstBps: number;
   hsnSac: string;
   supplierId?: string | null;
+  /** For add-ons priced per vehicle: the boats or cars for this party. */
+  fleet?: { option: VehicleOption; count: number }[];
 };
 
-export type AddOnUnit = "person" | "couple" | "booking" | "hour";
+export type AddOnUnit = "person" | "couple" | "booking" | "hour" | "vehicle";
 
 const UNIT_WORD: Record<AddOnUnit, [string, string]> = {
   person: ["guest", "guests"],
   couple: ["couple", "couples"],
   booking: ["", ""],
   hour: ["hour", "hours"],
+  vehicle: ["", ""],
 };
+
+// ---------------------------------------------------------------- vehicles
+
+/** A size of boat or car: the guests it seats, its price and cost, and how many a day. */
+export type VehicleOption = { id: string; name: string; seats: number; price: Paise; netCost: Paise; perDay: number | null };
+/** Vehicles of one size in a party's fleet. */
+export type FleetPart = { option_id: string; name: string; seats: number; count: number };
+
+/**
+ * The cheapest set of vehicles that seats the whole party. `left` caps how
+ * many of each size are still free that day (and `total` all sizes together);
+ * a size that is full is skipped, so a party may get two smaller boats when
+ * the large one is taken. Ties go to fewer vehicles, then fewer empty seats.
+ * Returns null if the party can't be seated.
+ */
+export function planFleet(
+  options: VehicleOption[],
+  guests: number,
+  left: Record<string, number> = {},
+  total: number | null = null,
+): { option: VehicleOption; count: number }[] | null {
+  if (guests < 1) return [];
+  const opts = options.filter((o) => o.seats > 0).sort((a, b) => b.seats - a.seats || a.price - b.price);
+  type Best = { cost: number; vehicles: number; seats: number; counts: number[] };
+  let best: Best | null = null;
+  const better = (a: Best, b: Best | null) =>
+    !b || a.cost < b.cost || (a.cost === b.cost && (a.vehicles < b.vehicles || (a.vehicles === b.vehicles && a.seats < b.seats)));
+  const counts = new Array(opts.length).fill(0);
+  const walk = (i: number, need: number, cost: number, vehicles: number, seats: number) => {
+    if (best && cost > best.cost) return;
+    if (need <= 0) {
+      const cand = { cost, vehicles, seats, counts: [...counts] };
+      if (better(cand, best)) best = cand;
+      return;
+    }
+    if (i >= opts.length) return;
+    const o = opts[i];
+    const cap = Math.min(left[o.id] ?? o.perDay ?? Infinity, Math.ceil(need / o.seats), total === null ? Infinity : total - vehicles);
+    for (let n = Math.max(0, cap); n >= 0; n--) {
+      counts[i] = n;
+      walk(i + 1, need - n * o.seats, cost + n * o.price, vehicles + n, seats + n * o.seats);
+    }
+    counts[i] = 0;
+  };
+  walk(0, guests, 0, 0, 0);
+  if (!best) return null;
+  const found: Best = best;
+  return opts.map((option, i) => ({ option, count: found.counts[i] })).filter((p) => p.count > 0);
+}
+
+/** "1 motor boat (up to 10 guests)", "2 Innova Crysta (up to 6 guests each)". */
+export function describeFleet(parts: FleetPart[]) {
+  return parts.map((p) => `${p.count} × ${p.name} (up to ${p.seats} guest${p.seats > 1 ? "s" : ""}${p.count > 1 ? " each" : ""})`).join(" + ");
+}
+
+const fleetParts = (fleet: { option: VehicleOption; count: number }[]): FleetPart[] =>
+  fleet.map((f) => ({ option_id: f.option.id, name: f.option.name, seats: f.option.seats, count: f.count }));
+
+/** Lines for a fleet: one per size of vehicle, each taxed at the item's rate. */
+export function fleetLines(fleet: { option: VehicleOption; count: number }[], date: string, gstBps: number): Line[] {
+  return fleet.map((f, unit) => {
+    const taxable = f.option.price * f.count;
+    return { date, unit, taxable, gst_bps: gstBps, tax: taxOn(taxable, gstBps), net_cost: f.option.netCost * f.count };
+  });
+}
 
 /** An add-on's start, India time. */
 export const slotStart = (date: string, time: string) => new Date(`${date}T${time.slice(0, 5)}:00+05:30`);
@@ -182,6 +260,32 @@ export const placesFor = (unit: AddOnUnit, units: number) => (unit === "hour" ? 
 export const placesOf = (i: { quantity: number; ref: { places?: number } }) => i.ref.places ?? i.quantity;
 
 export function priceExperience(e: ExperienceInfo, quantity: number, policy: PolicySnapshot): QuoteItem {
+  if (e.priceUnit === "vehicle") {
+    if (!e.fleet?.length) throw new QuoteError("unavailable", `${e.name} has no boat or car for your party.`);
+    const lines = fleetLines(e.fleet, e.date, e.gstBps);
+    const vehicles = fleetParts(e.fleet);
+    const count = sum(vehicles.map((v) => v.count));
+    const taxable = sum(lines.map((l) => l.taxable));
+    const netCost = sum(lines.map((l) => l.net_cost));
+    const tax = sum(lines.map((l) => l.tax));
+    return {
+      kind: "experience",
+      ref: { experienceId: e.experienceId, slotId: e.slotId, supplierId: e.supplierId ?? null, places: count, vehicles },
+      description: `${e.name} · ${e.startTime.slice(0, 5)} · ${describeFleet(vehicles)}`,
+      hsnSac: e.hsnSac,
+      startDate: e.date,
+      endDate: e.date,
+      quantity: count,
+      lines,
+      taxable,
+      tax,
+      total: taxable + tax,
+      netCost,
+      paymentRule: "full",
+      advanceBps: null,
+      policy,
+    };
+  }
   if (quantity < 1) throw new QuoteError("bad_request", "Choose at least one place.");
   const taxable = e.price * quantity;
   const tax = taxOn(taxable, e.gstBps);
@@ -227,25 +331,72 @@ export type ComponentInfo = {
   supplierId: string | null;
   name: string;
   kind: string;
-  priceUnit: "booking" | "person" | "couple" | "hour";
+  priceUnit: ComponentUnit;
   price: Paise;
   netCost: Paise;
   gstBps: number;
   hsnSac: string;
 };
 
-/** Units of a tier component for a party: per booking, per guest, per couple (rounded up) or per hour. */
-export function componentUnits(unit: ComponentInfo["priceUnit"], guests: number, quantity: number) {
+export type ComponentUnit = "booking" | "person" | "couple" | "hour" | "room" | "vehicle";
+
+/**
+ * Units of a tier component for a party: per booking, per guest, per couple
+ * (rounded up), per room or per hour. Vehicles are counted by `planFleet`.
+ */
+export function componentUnits(unit: ComponentUnit, guests: number, quantity: number, rooms = 1) {
   if (unit === "person") return guests * quantity;
   if (unit === "couple") return Math.ceil(guests / 2) * quantity;
+  if (unit === "room") return Math.max(1, rooms) * quantity;
   return quantity;
 }
 
 /** One part of a tier (a transfer, a boat, a dinner) on its service date, with its own GST rate. */
-export function priceComponent(c: ComponentInfo, units: number, date: string, label: string, policy: PolicySnapshot): QuoteItem {
+export function priceComponent(
+  c: ComponentInfo,
+  units: number,
+  date: string,
+  label: string,
+  policy: PolicySnapshot,
+  fleet?: { option: VehicleOption; count: number }[],
+): QuoteItem {
+  if (c.priceUnit === "vehicle") {
+    if (!fleet?.length) throw new QuoteError("unavailable", `${c.name} has no boat or car for your party on ${date}.`);
+    const lines = fleetLines(fleet, date, c.gstBps);
+    const vehicles = fleetParts(fleet);
+    const taxable = sum(lines.map((l) => l.taxable));
+    const tax = sum(lines.map((l) => l.tax));
+    const netCost = sum(lines.map((l) => l.net_cost));
+    return {
+      kind: "component",
+      ref: { componentId: c.componentId, supplierId: c.supplierId, vehicles },
+      description: `${label}: ${c.name} · ${describeFleet(vehicles)}`,
+      hsnSac: c.hsnSac,
+      startDate: date,
+      endDate: date,
+      quantity: sum(vehicles.map((v) => v.count)),
+      lines,
+      taxable,
+      tax,
+      total: taxable + tax,
+      netCost,
+      paymentRule: "advance",
+      advanceBps: null,
+      policy,
+    };
+  }
   const taxable = c.price * units;
   const tax = taxOn(taxable, c.gstBps);
-  const per = c.priceUnit === "person" ? ` · ${units} guest${units > 1 ? "s" : ""}` : c.priceUnit === "hour" ? ` · ${units} hour${units > 1 ? "s" : ""}` : "";
+  const per =
+    c.priceUnit === "person"
+      ? ` · ${units} guest${units > 1 ? "s" : ""}`
+      : c.priceUnit === "hour"
+        ? ` · ${units} hour${units > 1 ? "s" : ""}`
+        : c.priceUnit === "room"
+          ? ` · ${units} room${units > 1 ? "s" : ""}`
+          : c.priceUnit === "couple"
+            ? ` · ${units} couple${units > 1 ? "s" : ""}`
+            : "";
   return {
     kind: "component",
     ref: { componentId: c.componentId, supplierId: c.supplierId },

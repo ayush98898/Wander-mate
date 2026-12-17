@@ -45,6 +45,7 @@ import { rateLimit } from "@/lib/stays/http";
 import { addFestival, parseGroup, removeFestival, saveGroup, SettingsError, type SettingsGroup } from "@/lib/stays/settings";
 import { removeTierItem, saveComponent, saveSignatureMoment, saveSupplier, saveTier, setTierItem } from "@/lib/stays/tiers-admin";
 import { saveAddOn, setSlots, stopSellSlots } from "@/lib/stays/addons-admin";
+import { parseVehicleOptions } from "@/lib/stays/vehicles-admin";
 
 // ---------------------------------------------------------------- helpers
 
@@ -455,13 +456,14 @@ export async function componentAction(fd: FormData) {
         description: s(fd, "description"),
         kind: s(fd, "kind"),
         priceUnit: s(fd, "price_unit"),
-        price: optPaise(s(fd, "price"), "price") ?? -1,
+        price: optPaise(s(fd, "price"), "price") ?? (s(fd, "price_unit") === "vehicle" ? 0 : -1),
         netCost: optPaise(s(fd, "net_cost"), "cost") ?? 0,
         gstBps: gstPct === undefined ? undefined : Math.round(gstPct * 100),
         hsnSac: s(fd, "hsn_sac") || "998555",
         capacityPerDay: optInt(s(fd, "capacity"), "Capacity"),
         supplierId: optUuid(s(fd, "supplier_id")),
         active: s(fd, "active") === "on",
+        vehicles: parseVehicleOptions(s(fd, "vehicles")),
       },
       actor,
     );
@@ -526,7 +528,7 @@ export async function addOnAction(fd: FormData) {
         description: s(fd, "description"),
         group: s(fd, "group"),
         priceUnit: s(fd, "price_unit"),
-        price: optPaise(s(fd, "price"), "price") ?? -1,
+        price: optPaise(s(fd, "price"), "price") ?? (s(fd, "price_unit") === "vehicle" ? 0 : -1),
         netCost: optPaise(s(fd, "net_cost"), "cost") ?? 0,
         gstBps: Math.round(gst * 100),
         hsnSac: s(fd, "hsn_sac") || "998555",
@@ -538,6 +540,7 @@ export async function addOnAction(fd: FormData) {
         supplierId: optUuid(s(fd, "supplier_id")),
         sameAsComponentId: optUuid(s(fd, "same_as_component_id")),
         active: s(fd, "active") === "on",
+        vehicles: parseVehicleOptions(s(fd, "vehicles")),
       },
       actor,
     );
