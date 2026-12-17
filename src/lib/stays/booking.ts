@@ -19,7 +19,7 @@ import { assertStayDates, decide, loadRatePlans, type Mode, nightRates, roomNigh
 import { consentText, staysConfig } from "./config";
 import { type Db, one, pool, q, type Tx, tx } from "./db";
 import { issueCreditNote, issueInvoices } from "./documents";
-import { addDays, checkInMoment, eachNight, nightsBetween, todayIST } from "./money";
+import { addDays, checkInMoment, eachNight, formatDate, nightsBetween, todayIST } from "./money";
 import { enqueue, enqueueGuest } from "./notify";
 import {
   allocateGuests,
@@ -28,6 +28,8 @@ import {
   festivalPolicy,
   type PaymentOption,
   type PolicySnapshot,
+  componentUnits,
+  priceComponent,
   priceExperience,
   priceRooms,
   QuoteError,
@@ -39,6 +41,7 @@ import {
 } from "./quote";
 import { razorpay } from "./razorpay";
 import { festivalsForStay, getSettings } from "./settings";
+import { checkComponentCapacity, componentInfo, propertyTiers, serviceDate, type TierLevel } from "./tiers";
 
 // ---------------------------------------------------------------- quotes
 
@@ -51,6 +54,8 @@ export type QuoteRequest = {
   citySlug?: string;
   /** How the guest wants to pay; an option not offered for these dates falls back to the default. */
   paymentOption?: PaymentOption;
+  /** The hotel's tier; the Stay tier if not given. Packages have no tier. */
+  tierId?: string | null;
 };
 
 export type Quote = {
@@ -66,6 +71,8 @@ export type Quote = {
   totals: Totals;
   /** Festival periods the stay touches: paid in full, under the festival policy. */
   festivals: string[];
+  /** The tier booked, if the hotel is sold in tiers. */
+  tier: { id: string; level: TierLevel; name: string } | null;
   /** Live rooms left at instant availability, per rate plan: used for honest "x left" notes only. */
   roomsLeft: Record<string, number>;
   checkInTime: string;
@@ -243,6 +250,28 @@ export async function buildQuote(db: Db, req: QuoteRequest, opts: { lock?: boole
     items.push(priceExperience(info, s.price_unit === "group" ? 1 : e.quantity, policy));
   }
 
+  // The tier: its components, each on its service date, priced and capacity-checked.
+  let tier: Quote["tier"] = null;
+  if (!packageId) {
+    const { tiers } = await propertyTiers(db, propertyId);
+    if (tiers.length) {
+      const chosen = req.tierId ? tiers.find((t) => t.id === req.tierId) : tiers.find((t) => t.level === "stay") ?? tiers[0];
+      if (!chosen) throw new QuoteError("unavailable", "That tier is not available at this hotel.");
+      tier = { id: chosen.id, level: chosen.level, name: chosen.name };
+      const guests = roomReqs.reduce((a, r) => a + r.adults + r.children, 0);
+      const wants = chosen.components.map((c) => {
+        if (!c.active) throw new QuoteError("unavailable", `${chosen.name} is not available right now: ${c.name} is paused.`);
+        return { c, date: serviceDate(req.checkIn, req.checkOut, c.day_offset), units: componentUnits(c.price_unit, guests, c.quantity) };
+      });
+      await checkComponentCapacity(
+        db,
+        wants.map((w) => ({ componentId: w.c.component_id, name: w.c.name, date: w.date, units: w.units, capacity: w.c.capacity_per_day })),
+        opts,
+      );
+      for (const w of wants) items.push(priceComponent(componentInfo(w.c, settings), w.units, w.date, chosen.name, policy));
+    }
+  }
+
   return {
     propertyId,
     cityId: property.city_id,
@@ -266,6 +295,7 @@ export async function buildQuote(db: Db, req: QuoteRequest, opts: { lock?: boole
       req.paymentOption,
     ),
     festivals,
+    tier,
     roomsLeft,
     checkInTime: property.check_in_time,
     sample,
@@ -347,8 +377,8 @@ export async function startCheckout(input: CheckoutInput, now = new Date()): Pro
                                  arrival_time, special_requests, customer_gstin, customer_business,
                                  taxable_total, tax_total, grand_total, amount_due_now, balance_due_date,
                                  price_snapshot, policy_snapshot, hold_expires_at, source,
-                                 payment_option, festival, free_date_changes)
-           VALUES ($1,$2,$3,$4,$5,'pending_payment',$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26)
+                                 payment_option, festival, free_date_changes, tier_id, tier_level)
+           VALUES ($1,$2,$3,$4,$5,'pending_payment',$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28)
            RETURNING id, code`,
           [
             bookingCode(), quote.cityId, quote.propertyId, quote.packageId, guest!.id, quote.mode, quote.checkIn, quote.checkOut,
@@ -357,6 +387,7 @@ export async function startCheckout(input: CheckoutInput, now = new Date()): Pro
             JSON.stringify(quote), JSON.stringify(snapshotPolicy), holdExpiresAt.toISOString(), JSON.stringify(input.source ?? {}),
             quote.totals.paymentOption, quote.festivals.length > 0,
             quote.festivals.length ? settings.cancellation.festivalFreeDateChanges : 0,
+            quote.tier?.id ?? null, quote.tier?.level ?? null,
           ],
           t,
         );
@@ -372,12 +403,12 @@ export async function startCheckout(input: CheckoutInput, now = new Date()): Pro
       const itemMode = item.kind === "room" ? quote.mode : "instant";
       await q(
         `INSERT INTO booking_items (booking_id, kind, room_type_id, rate_plan_id, experience_id, slot_id, start_date, end_date, quantity,
-                                    description, hsn_sac, lines, net_cost, taxable, tax, total, mode, cancellation_policy)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)`,
+                                    description, hsn_sac, lines, net_cost, taxable, tax, total, mode, cancellation_policy, component_id, supplier_id)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20)`,
         [
           b.id, item.kind, item.ref.roomTypeId ?? null, item.ref.ratePlanId ?? null, item.ref.experienceId ?? null, item.ref.slotId ?? null,
           item.startDate, item.endDate, item.quantity, item.description, item.hsnSac, JSON.stringify(item.lines), item.netCost,
-          item.taxable, item.tax, item.total, itemMode, JSON.stringify(item.policy),
+          item.taxable, item.tax, item.total, itemMode, JSON.stringify(item.policy), item.ref.componentId ?? null, item.ref.supplierId ?? null,
         ],
         t,
       );
@@ -557,6 +588,40 @@ async function notifyHotel(t: Tx, b: BookingRow, template: "hotel_new_booking" |
   if (whatsapp) await enqueue(t, { bookingId: b.id, audience: "hotel", channel: "whatsapp", template, recipient: whatsapp, data });
 }
 
+/**
+ * Job sheets: each supplier gets its own list of what to deliver, by date, by
+ * email and WhatsApp, when the booking is confirmed; and a cancellation if it
+ * is cancelled. Suppliers see the lead guest's name and party size, not their
+ * contact details: the concierge coordinates.
+ */
+async function notifySuppliers(t: Tx, b: BookingRow, template: "supplier_job_sheet" | "supplier_cancellation", ctx: Awaited<ReturnType<typeof context>>) {
+  const rows = await q<{ supplier_id: string; name: string; email: string | null; whatsapp: string | null; description: string; start_date: string; quantity: number }>(
+    `SELECT s.id supplier_id, s.name, s.email, s.whatsapp, i.description, i.start_date, i.quantity
+       FROM booking_items i JOIN suppliers s ON s.id = i.supplier_id
+      WHERE i.booking_id = $1 AND s.active ORDER BY s.name, i.start_date`,
+    [b.id],
+    t,
+  );
+  const support = (await getSettings(t)).contacts.supportPhone;
+  for (const id of [...new Set(rows.map((r) => r.supplier_id))]) {
+    const mine = rows.filter((r) => r.supplier_id === id);
+    const data = {
+      code: b.code,
+      supplier: mine[0].name,
+      property: ctx.data.property,
+      propertyAddress: ctx.property.address,
+      guestName: ctx.data.guestName,
+      party: b.adults + b.children,
+      arrivalTime: ctx.data.arrivalTime,
+      support,
+      jobs: mine.map((r) => `${formatDate(r.start_date)}: ${r.description.replace(/^[^:]+: /, "")} (× ${r.quantity})`).join("\n"),
+    };
+    const key = `${template}:${b.id}:${id}`;
+    if (mine[0].email) await enqueue(t, { bookingId: b.id, audience: "supplier", channel: "email", template, recipient: mine[0].email, data, dedupeKey: `${key}:email` });
+    if (mine[0].whatsapp) await enqueue(t, { bookingId: b.id, audience: "supplier", channel: "whatsapp", template, recipient: mine[0].whatsapp, data, dedupeKey: `${key}:wa` });
+  }
+}
+
 export type CapturedPayment = { orderId: string; paymentId: string; amount: number; method?: string | null };
 
 /**
@@ -610,6 +675,7 @@ export async function recordCapturedPayment(p: CapturedPayment, actor: Actor = {
       const policy = (await one<{ s: string }>(`SELECT cancellation_policy->>'summary' s FROM booking_items WHERE booking_id = $1 AND kind = 'room' LIMIT 1`, [b.id], t))?.s;
       await enqueueGuest(t, b.id, ctx.guest, "booking_confirmed", { ...ctx.data, policy });
       await notifyHotel(t, b, "hotel_new_booking", ctx.data, ctx.property.hotel_email, ctx.property.hotel_whatsapp);
+      await notifySuppliers(t, b, "supplier_job_sheet", ctx);
       await audit(t, actor, "booking_confirmed", "booking", b.id, { status: b.status }, { status: "confirmed" });
       return { outcome: "confirmed" as const, bookingId: b.id };
     }
@@ -677,6 +743,7 @@ export async function respondOnRequest(bookingId: string, accept: boolean, actor
       const policy = (await one<{ s: string }>(`SELECT cancellation_policy->>'summary' s FROM booking_items WHERE booking_id = $1 AND kind = 'room' LIMIT 1`, [b.id], t))?.s;
       await enqueueGuest(t, b.id, ctx.guest, "booking_confirmed", { ...ctx.data, policy });
       await notifyHotel(t, b, "hotel_new_booking", ctx.data, ctx.property.hotel_email, ctx.property.hotel_whatsapp);
+      await notifySuppliers(t, b, "supplier_job_sheet", ctx);
       await audit(t, actor, "on_request_accepted", "booking", b.id, { status: "on_request" }, { status: "confirmed" });
       return { outcome: "confirmed" as const };
     }
@@ -762,6 +829,7 @@ export async function cancelBooking(bookingId: string, by: CancelBy, reason: str
     const ctx = await context(t, b);
     await enqueueGuest(t, b.id, ctx.guest, "booking_cancelled", { ...ctx.data, refund: outcome.refund });
     if (b.status === "confirmed") await notifyHotel(t, b, "hotel_cancellation", ctx.data, ctx.property.hotel_email, ctx.property.hotel_whatsapp);
+    if (b.status === "confirmed" || b.status === "checked_in") await notifySuppliers(t, b, "supplier_cancellation", ctx);
     await audit(t, actor, "booking_cancelled", "booking", b.id, { status: b.status }, { status, ...outcome, reason });
     return { outcome: "cancelled" as const, ...outcome };
   });

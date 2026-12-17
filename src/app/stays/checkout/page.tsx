@@ -57,6 +57,7 @@ export default async function CheckoutPage({ searchParams }: Props) {
             checkOut: sp.checkOut!,
             citySlug: property.city_slug,
             packageSlug: pkg,
+            tierId: !pkg && sp.tier && /^[0-9a-f-]{36}$/i.test(sp.tier) ? sp.tier : undefined,
             rooms: [{ ratePlanId: plan!, rooms: n(sp.rooms, 1, 4, 1), adults, children }],
           }}
         />

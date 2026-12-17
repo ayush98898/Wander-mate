@@ -52,7 +52,11 @@ describe("GST", () => {
       [1200000, 1800, 216000],
       [1200000, 1800, 216000],
     ]);
-    expect(started.quote.totals.total).toBe(2 * (735000 + 1416000));
+    const roomsTotal = started.quote.items.filter((i) => i.kind === "room").reduce((a, i) => a + i.total, 0);
+    expect(roomsTotal).toBe(2 * (735000 + 1416000));
+    // Sold as the Stay tier: the WanderMate Touch components are added on top, at their own rates.
+    const extras = started.quote.items.filter((i) => i.kind === "component").reduce((a, i) => a + i.total, 0);
+    expect(started.quote.totals.total).toBe(roomsTotal + extras);
 
     await pay(started.bookingId, started.amountDueNow);
     const inv = await one<{ number: string; lines: { gst_bps: number; taxable: number; cgst: number; sgst: number; igst: number }[]; total: number }>(

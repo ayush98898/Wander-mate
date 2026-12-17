@@ -8,6 +8,7 @@ import { type Db, one, pool, q } from "./db";
 import { accommodationGstBps, addDays, nightsBetween, taxOn, todayIST } from "./money";
 import { type PolicySnapshot, standardPolicy } from "./quote";
 import { getSettings } from "./settings";
+import { componentsForTwo, propertyTiers, type SignatureMoment, type TierLevel } from "./tiers";
 
 export type Media = { type: "image" | "video"; src: string; alt: string; poster?: string };
 export type Faq = { q: string; a: string };
@@ -124,6 +125,21 @@ export type PropertyDetail = PropertyCard & {
   city_name: string;
   city_id: string;
   rooms: RoomTypeDetail[];
+  /** The three tiers, Stay first. Costs and suppliers are left out: this goes to the browser. */
+  tiers: PublicTier[];
+  signature: Pick<SignatureMoment, "name" | "description"> | null;
+};
+
+export type PublicTier = {
+  id: string;
+  level: TierLevel;
+  name: string;
+  tagline: string;
+  /** One night for two, room and everything in the tier, taxes included. */
+  from_price: number | null;
+  includes: { name: string; description: string }[];
+  /** Names of what this tier adds to the one below. */
+  adds: string[];
 };
 
 export async function propertyBySlug(citySlug: string, slug: string, db: Db = pool()): Promise<PropertyDetail | null> {
@@ -151,10 +167,23 @@ export async function propertyBySlug(citySlug: string, slug: string, db: Db = po
     db,
   );
   const cards = await propertiesInCity(p.city_id, {}, db);
-  const std = standardPolicy((await getSettings(db)).cancellation.standard);
+  const settings = await getSettings(db);
+  const std = standardPolicy(settings.cancellation.standard);
+  const from_price = cards.find((c) => c.id === p.id)?.from_price ?? null;
+  const { tiers, signature } = await propertyTiers(db, p.id);
   return {
     ...p,
-    from_price: cards.find((c) => c.id === p.id)?.from_price ?? null,
+    from_price,
+    signature: signature ? { name: signature.name, description: signature.description } : null,
+    tiers: tiers.map((t) => ({
+      id: t.id,
+      level: t.level,
+      name: t.name,
+      tagline: t.tagline,
+      from_price: from_price === null ? null : from_price + componentsForTwo(t, settings),
+      includes: t.components.map((c) => ({ name: c.name, description: c.description })),
+      adds: t.adds.map((c) => c.name),
+    })),
     rooms: rooms.map((r) => ({ ...r, plans: plans.filter((x) => x.room_type_id === r.id).map((x) => ({ ...x, policy: x.policy ?? std })) })),
   };
 }

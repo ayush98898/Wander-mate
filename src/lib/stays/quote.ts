@@ -43,8 +43,8 @@ export type NightRate = { date: string; sellingPrice: Paise; netRate: Paise; ext
 export type Line = { date: string; unit: number; taxable: Paise; gst_bps: number; tax: Paise; net_cost: Paise };
 
 export type QuoteItem = {
-  kind: "room" | "experience";
-  ref: { ratePlanId?: string; roomTypeId?: string; experienceId?: string; slotId?: string };
+  kind: "room" | "experience" | "component";
+  ref: { ratePlanId?: string; roomTypeId?: string; experienceId?: string; slotId?: string; componentId?: string; supplierId?: string | null };
   description: string;
   hsnSac: string;
   startDate: string;
@@ -185,6 +185,49 @@ export type PaymentChoice = {
   /** The day the balance is due: before arrival online, or the check-in day when paid on arrival. */
   balanceDueDate: string | null;
 };
+
+export type ComponentInfo = {
+  componentId: string;
+  supplierId: string | null;
+  name: string;
+  kind: string;
+  priceUnit: "booking" | "person" | "couple" | "hour";
+  price: Paise;
+  netCost: Paise;
+  gstBps: number;
+  hsnSac: string;
+};
+
+/** Units of a tier component for a party: per booking, per guest, per couple (rounded up) or per hour. */
+export function componentUnits(unit: ComponentInfo["priceUnit"], guests: number, quantity: number) {
+  if (unit === "person") return guests * quantity;
+  if (unit === "couple") return Math.ceil(guests / 2) * quantity;
+  return quantity;
+}
+
+/** One part of a tier (a transfer, a boat, a dinner) on its service date, with its own GST rate. */
+export function priceComponent(c: ComponentInfo, units: number, date: string, label: string, policy: PolicySnapshot): QuoteItem {
+  const taxable = c.price * units;
+  const tax = taxOn(taxable, c.gstBps);
+  const per = c.priceUnit === "person" ? ` · ${units} guest${units > 1 ? "s" : ""}` : c.priceUnit === "hour" ? ` · ${units} hour${units > 1 ? "s" : ""}` : "";
+  return {
+    kind: "component",
+    ref: { componentId: c.componentId, supplierId: c.supplierId },
+    description: `${label}: ${c.name}${per}`,
+    hsnSac: c.hsnSac,
+    startDate: date,
+    endDate: date,
+    quantity: units,
+    lines: [{ date, unit: 0, taxable, gst_bps: c.gstBps, tax, net_cost: c.netCost * units }],
+    taxable,
+    tax,
+    total: taxable + tax,
+    netCost: c.netCost * units,
+    paymentRule: "advance",
+    advanceBps: null,
+    policy,
+  };
+}
 
 export type Totals = {
   taxable: Paise;

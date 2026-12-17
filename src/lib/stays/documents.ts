@@ -19,7 +19,7 @@ import { type Tx, one, q } from "./db";
 import { financialYear, type Paise, splitTax, taxOn } from "./money";
 
 type ItemRow = {
-  kind: "room" | "experience";
+  kind: "room" | "experience" | "component";
   description: string;
   hsn_sac: string;
   quantity: number;
@@ -139,8 +139,9 @@ export async function issueInvoices(t: Tx, bookingId: string) {
   const intra = wm.state_code === pos;
 
   const rooms = items.filter((i) => i.kind === "room");
-  const experiences = items.filter((i) => i.kind === "experience");
-  const wmItems = b.invoice_flow === "hotel" ? experiences : items;
+  // Experiences and tier components are WanderMate's own services, invoiced by WanderMate whatever the room flow.
+  const services = items.filter((i) => i.kind !== "room");
+  const wmItems = b.invoice_flow === "hotel" ? services : items;
 
   if (wmItems.length) {
     const supplier = b.invoice_flow === "eco_9_5" ? { ...wm, note: "Tax on accommodation paid by the electronic commerce operator under section 9(5) of the CGST Act" } : wm;

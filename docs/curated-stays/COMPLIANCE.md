@@ -85,7 +85,7 @@ Last reviewed: 17 December 2026, at build time.
 | --- | --- |
 | GST-compliant invoices and credit notes | Built: gapless series per financial year (`INV/26-27/00001`), max 16 characters, supplier and recipient GSTIN, HSN/SAC, CGST+SGST or IGST by place of supply. Supplier: WanderMate Journeys LLP. |
 | Room GST per room per night (5% up to ₹7,500, 18% above) | Built; test with ₹7,000 and ₹12,000 rooms in one booking |
-| Configurable GST for other products | Built: per experience and per rate plan (`gst_mode`, `gst_bps`) |
+| Configurable GST for other products | Built: per experience, per rate plan (`gst_mode`, `gst_bps`) and per tier component (its own rate, else the Settings default by kind). Tier components are WanderMate's own services and are on WanderMate's invoice in every invoice flow. **CA to confirm** the rate and SAC for each component (default SAC 998555). |
 | Merchant and commission invoice flows | Built: per property `invoice_flow` = `wandermate`, `hotel` or `eco_9_5`. **CA to confirm per hotel**, especially section 9(5). |
 | GST reports for filing | Built: Admin → Finance → GST documents CSV |
 

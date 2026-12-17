@@ -15,7 +15,7 @@ export function PriceBreakdown({ quote, compact = false, rates }: { quote: Publi
           <li key={n} className="flex items-start justify-between gap-4 py-3">
             <span>
               <span className="block">{i.description}</span>
-              {i.kind === "experience" ? <span className="block text-xs text-smoke">{formatDate(i.startDate)}</span> : null}
+              {i.kind !== "room" ? <span className="block text-xs text-smoke">{formatDate(i.startDate)}</span> : null}
             </span>
             <span className="shrink-0 text-right">{formatINR(i.total)}</span>
           </li>

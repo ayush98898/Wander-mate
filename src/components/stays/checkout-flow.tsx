@@ -16,6 +16,7 @@ type BaseRequest = {
   checkOut: string;
   citySlug: string;
   packageSlug?: string;
+  tierId?: string;
   rooms: { ratePlanId: string; rooms: number; adults: number; children: number }[];
 };
 
@@ -177,7 +178,8 @@ export function CheckoutFlow({
             1. Your stay
           </h2>
           <p className="mt-3 text-ink-2">
-            {propertyName} · {formatDate(base.checkIn)} to {formatDate(base.checkOut)} · {nights} night{nights > 1 ? "s" : ""} · {guests.adults} adult
+            {propertyName}
+            {quote?.tier ? ` · ${quote.tier.name}` : ""} · {formatDate(base.checkIn)} to {formatDate(base.checkOut)} · {nights} night{nights > 1 ? "s" : ""} · {guests.adults} adult
             {guests.adults > 1 ? "s" : ""}
             {guests.children ? `, ${guests.children} child${guests.children > 1 ? "ren" : ""}` : ""}
           </p>

@@ -43,6 +43,7 @@ import { cancelBooking, type CancelBy, respondOnRequest } from "@/lib/stays/book
 import { one, pool, q } from "@/lib/stays/db";
 import { rateLimit } from "@/lib/stays/http";
 import { addFestival, parseGroup, removeFestival, saveGroup, SettingsError, type SettingsGroup } from "@/lib/stays/settings";
+import { removeTierItem, saveComponent, saveSignatureMoment, saveSupplier, saveTier, setTierItem } from "@/lib/stays/tiers-admin";
 
 // ---------------------------------------------------------------- helpers
 
@@ -410,5 +411,85 @@ export async function festivalAction(fd: FormData) {
     }
     await addFestival({ cityId: uuid(s(fd, "city_id")), name: s(fd, "name"), startsOn: s(fd, "starts_on"), endsOn: s(fd, "ends_on") }, actor);
     return "Festival dates added. Stays touching them are paid in full under the festival policy.";
+  });
+}
+
+// ---------------------------------------------------------------- tiers
+
+const optUuid = (v: string) => (v ? uuid(v) : null);
+
+export async function supplierAction(fd: FormData) {
+  await act(fd, ["operations"], async (_a, actor) => {
+    await saveSupplier(
+      {
+        id: optUuid(s(fd, "id")) ?? undefined,
+        cityId: uuid(s(fd, "city_id")),
+        name: s(fd, "name"),
+        kind: s(fd, "kind"),
+        contactName: s(fd, "contact_name"),
+        phone: s(fd, "phone"),
+        whatsapp: s(fd, "whatsapp"),
+        email: s(fd, "email"),
+        gstin: s(fd, "gstin"),
+        notes: s(fd, "notes"),
+        active: s(fd, "active") === "on",
+      },
+      actor,
+    );
+    return "Supplier saved.";
+  });
+}
+
+export async function componentAction(fd: FormData) {
+  await act(fd, ["operations"], async (_a, actor) => {
+    const gst = s(fd, "gst_percent");
+    const gstPct = gst === "" ? undefined : Number(gst);
+    if (gstPct !== undefined && !Number.isFinite(gstPct)) throw new AdminError("Check the GST rate.");
+    await saveComponent(
+      {
+        id: optUuid(s(fd, "id")) ?? undefined,
+        cityId: uuid(s(fd, "city_id")),
+        slug: s(fd, "slug"),
+        name: s(fd, "name"),
+        description: s(fd, "description"),
+        kind: s(fd, "kind"),
+        priceUnit: s(fd, "price_unit"),
+        price: optPaise(s(fd, "price"), "price") ?? -1,
+        netCost: optPaise(s(fd, "net_cost"), "cost") ?? 0,
+        gstBps: gstPct === undefined ? undefined : Math.round(gstPct * 100),
+        hsnSac: s(fd, "hsn_sac") || "998555",
+        capacityPerDay: optInt(s(fd, "capacity"), "Capacity"),
+        supplierId: optUuid(s(fd, "supplier_id")),
+        active: s(fd, "active") === "on",
+      },
+      actor,
+    );
+    return "Component saved. New bookings use it from now on.";
+  });
+}
+
+export async function tierAction(fd: FormData) {
+  await act(fd, ["operations"], async (_a, actor) => {
+    const op = s(fd, "op");
+    if (op === "tier") {
+      await saveTier({ propertyId: uuid(s(fd, "property_id")), level: s(fd, "level"), name: s(fd, "name"), tagline: s(fd, "tagline"), active: s(fd, "active") === "on" }, actor);
+      return "Tier saved.";
+    }
+    if (op === "item") {
+      await setTierItem(
+        { tierId: uuid(s(fd, "tier_id")), componentId: uuid(s(fd, "component_id")), quantity: optInt(s(fd, "quantity"), "Quantity") ?? 1, dayOffset: optInt(s(fd, "day_offset"), "Day") ?? 0 },
+        actor,
+      );
+      return "Tier updated.";
+    }
+    if (op === "remove_item") {
+      await removeTierItem(uuid(s(fd, "tier_id")), uuid(s(fd, "component_id")), actor);
+      return "Removed from the tier.";
+    }
+    if (op === "signature") {
+      await saveSignatureMoment({ propertyId: uuid(s(fd, "property_id")), name: s(fd, "name"), description: s(fd, "description"), componentId: optUuid(s(fd, "component_id")) }, actor);
+      return "Signature moment saved.";
+    }
+    throw new AdminError("Unknown change.");
   });
 }

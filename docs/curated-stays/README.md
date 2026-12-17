@@ -36,7 +36,8 @@ Related documents:
 - **Holds** expire after 15 minutes, with no clean-up job needed.
 - **Payments** are confirmed only by a verified signature: checkout HMAC or webhook HMAC on the raw body. Each webhook event id is stored once, so a repeat delivery does nothing. If the room sold out while the guest paid, the booking is cancelled and refunded automatically.
 - **The total shown is the total charged.** If the price or availability changed between quote and payment, checkout refuses with the new quote (HTTP 409) rather than charging a different amount.
-- **"Was" price** is the lowest selling price for that night in the previous 30 days, from `price_history`, which a database trigger fills on every price change.
+- **No "was" prices.** `price_history` still records every price change, but guests only ever see one tax-inclusive price.
+- **Tiers.** A hotel's quote adds the chosen tier's components (Stay by default), each on its service date (arrival + day offset, never after departure), priced per booking, person, couple or hour, with its own GST. A component with a daily capacity is counted against live bookings, and the component rows are locked at checkout so two guests can't take the last boat.
 - **No card data.** Payment happens in Razorpay's hosted checkout; only order and payment ids, amount and method (e.g. "upi") are stored.
 - **Audit log.** Every booking change, admin action, sign-in and export is written to `audit_log`. The admin can't edit or delete it.
 
@@ -151,11 +152,13 @@ Optional:
 | Role | Can |
 | --- | --- |
 | Owner | Everything, plus staff accounts and erasing a guest's data |
-| Operations | Dashboard, bookings (confirm or decline on-request, cancel, check-in, notes, resend), rooms and rates, listings, guests (download data), complaints |
+| Operations | Dashboard, bookings (confirm or decline on-request, cancel, check-in, notes, resend), rooms and rates, listings, tiers and suppliers, guests (download data), complaints |
 | Finance | Dashboard, bookings, refunds (retry or goodwill, with a credit note), CSV exports, audit log |
 | Content | Publish, pause or draft listings and packages |
 
 **Rooms & rates** shows 28 nights per room type: allotment, sold, held, free, how it sells, rules, and each rate plan's selling price and hotel net. Bulk edit by date range and weekday. Allotment is never set below rooms sold. A net rate alone sets selling = net + the plan's markup. A selling price typed in is kept as a manual price.
+
+**Tiers** sets up suppliers, tier components (cost, price, GST, capacity, supplier, on sale), what each of a hotel's three tiers adds (with quantity and day), and the hotel's signature moment. Every change is audited and applies to bookings made after it.
 
 **Not in the admin yet:** editing descriptions, photos, rooms, rate plans and packages. For now these are loaded with SQL (see `db/seed/001_sample_varanasi.sql` for the shape). Coupons and reviews have tables but no screens yet (Phase 2).
 

@@ -8,6 +8,7 @@ import { SampleNotice, StaysBand, Tag } from "@/components/stays/ui";
 import { propertyBySlug } from "@/lib/stays/catalog";
 import { MEAL_PLANS, STAY_TYPES } from "@/lib/stays/labels";
 import { formatINR, isYmd } from "@/lib/stays/money";
+import { WANDERMATE_TOUCH } from "@/lib/stays/tiers";
 import { abs, breadcrumbs, JsonLd, ORG_ID, pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ city: string; property: string }>; searchParams: Promise<Record<string, string | undefined>> };
@@ -37,6 +38,9 @@ export default async function PropertyPage({ params, searchParams }: Props) {
   const url = abs(`/stays/${p.city_slug}/${p.slug}`);
   const firstPolicy = p.rooms[0]?.plans[0]?.policy;
   const intParam = (v?: string) => (v && /^\d{1,2}$/.test(v) ? Number(v) : undefined);
+  const chosenTier = p.tiers.find((t) => t.id === sp.tier)?.id ?? p.tiers[0]?.id;
+  const keep = new URLSearchParams(Object.entries(sp).filter((e): e is [string, string] => typeof e[1] === "string" && e[0] !== "tier"));
+  const tierHref = (id: string) => `?${new URLSearchParams([...keep, ["tier", id]])}#book`;
 
   const schema = [
     breadcrumbs([
@@ -128,6 +132,64 @@ export default async function PropertyPage({ params, searchParams }: Props) {
               </div>
             ) : null}
           </section>
+
+          {p.tiers.length ? (
+            <section aria-labelledby="tiers">
+              <h2 id="tiers" className="display text-4xl md:text-5xl">
+                Three ways to stay
+              </h2>
+              <p className="mt-4 max-w-prose text-ink-2">
+                Every booking comes with the WanderMate Touch. Choose how much of Kashi you&apos;d like arranged for you. Prices are for one night for two,
+                taxes included; your dates and party size set the final price.
+              </p>
+              <ol className="mt-8 grid gap-4 md:grid-cols-3">
+                {p.tiers.map((t, n) => (
+                  <li key={t.id} className={`flex flex-col border p-5 ${t.id === chosenTier ? "border-ink bg-paper" : "border-ink/15"}`}>
+                    <p className="label text-ochre">{String(n + 1).padStart(2, "0")}</p>
+                    <h3 className="display mt-2 text-3xl">{t.name}</h3>
+                    {t.tagline ? <p className="mt-2 text-sm text-ink-2">{t.tagline}</p> : null}
+                    <p className="mt-4 text-sm">
+                      {n === 0 ? `Your room${p.signature ? `, ${p.signature.name.toLowerCase()}` : ""} and the WanderMate Touch, including:` : `Everything in ${p.tiers[n - 1].name}, plus:`}
+                    </p>
+                    {t.adds.length ? (
+                      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-2">
+                        {t.adds.map((a) => (
+                          <li key={a}>{a}</li>
+                        ))}
+                      </ul>
+                    ) : null}
+                    <div className="mt-auto pt-5">
+                      {t.from_price ? (
+                        <p className="text-sm">
+                          From <strong className="font-medium">{formatINR(t.from_price)}</strong> incl. taxes
+                        </p>
+                      ) : null}
+                      <a href={tierHref(t.id)} className="label ul mt-3 inline-block" aria-current={t.id === chosenTier ? "true" : undefined}>
+                        {t.id === chosenTier ? "Selected" : `Choose ${t.name}`}
+                      </a>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-8 grid gap-6 border-l-2 border-ochre bg-paper p-5 sm:grid-cols-2">
+                <div>
+                  <p className="label text-ochre">The WanderMate Touch, in every booking</p>
+                  <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-ink-2">
+                    {WANDERMATE_TOUCH.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                </div>
+                {p.signature ? (
+                  <div>
+                    <p className="label text-ochre">This hotel&apos;s signature moment</p>
+                    <p className="mt-3 font-medium">{p.signature.name}</p>
+                    <p className="mt-1 text-sm text-ink-2">{p.signature.description}</p>
+                  </div>
+                ) : null}
+              </div>
+            </section>
+          ) : null}
 
           <section aria-labelledby="rooms">
             <h2 id="rooms" className="display text-4xl md:text-5xl">
@@ -244,16 +306,19 @@ export default async function PropertyPage({ params, searchParams }: Props) {
           ) : null}
         </div>
 
-        <aside aria-label="Book this stay" className="lg:sticky lg:top-24 lg:self-start">
+        <aside id="book" aria-label="Book this stay" className="scroll-mt-24 lg:sticky lg:top-24 lg:self-start">
           <BookingPanel
+            key={chosenTier}
             citySlug={p.city_slug}
             rooms={p.rooms}
+            tiers={p.tiers.map((t) => ({ id: t.id, name: t.name }))}
             initial={{
               checkIn: isYmd(sp.checkIn) ? sp.checkIn : undefined,
               checkOut: isYmd(sp.checkOut) ? sp.checkOut : undefined,
               adults: intParam(sp.adults),
               children: intParam(sp.children),
               plan: sp.plan,
+              tier: chosenTier,
             }}
           />
         </aside>

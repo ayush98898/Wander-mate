@@ -33,3 +33,7 @@ The brief left these for WanderMate to decide; the revised brief of 17 Dec 2026 
 | Prices | Tax-inclusive, one price. No struck-through prices or "% off"; the price history is still recorded | `price_history` trigger; no was-price display |
 | Currency | Charged in INR only; USD, GBP and EUR shown for reference | Admin → Settings → Reference currencies |
 | Grievance officer, support contacts | Entered in admin, not in code | Admin → Settings |
+| Tiers | Every hotel sold as Stay, Stay & Experience, Stay Signature. A tier includes the tiers below it. Tier price = room selling price + its components, each with its own cost, price, GST (or the Settings default: 18% services, 5% transfers), daily capacity and supplier | Admin → Tiers; `src/lib/stays/tiers.ts`; `db/migrations/004_tiers.sql` |
+| The WanderMate Touch | In every booking: concierge on WhatsApp, pre-arrival Kashi guide, welcome amenity, private sunrise boat, help with early check-in or upgrade, the hotel's signature moment. Priced parts (amenity, sunrise boat) are components of the Stay tier | `WANDERMATE_TOUCH` in `tiers.ts` |
+| Supplier job sheets | Sent automatically by email and WhatsApp when a booking is confirmed; a cancellation notice if it is cancelled. Suppliers see the lead guest's name, party size, hotel and arrival time, not their contact details | `notifySuppliers` in `booking.ts` |
+| Sample tier prices | Placeholders in `db/seed/003_sample_tiers.sql` (marked sample). **[Decide]** real component costs, prices and capacities per hotel | Admin → Tiers |

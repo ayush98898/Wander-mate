@@ -22,7 +22,9 @@ export type PanelRoom = {
 type Props = {
   citySlug: string;
   rooms: PanelRoom[];
-  initial: { checkIn?: string; checkOut?: string; adults?: number; children?: number; plan?: string };
+  /** The hotel's tiers, Stay first; empty for packages and hotels not sold in tiers. */
+  tiers?: { id: string; name: string }[];
+  initial: { checkIn?: string; checkOut?: string; adults?: number; children?: number; plan?: string; tier?: string };
   pkg?: { slug: string; nights: number };
 };
 
@@ -30,10 +32,11 @@ type Props = {
  * Pick a room and rate, dates and guests; see the live price with every tax
  * before going on. Nothing is held until the guest starts paying.
  */
-export function BookingPanel({ citySlug, rooms, initial, pkg }: Props) {
+export function BookingPanel({ citySlug, rooms, tiers = [], initial, pkg }: Props) {
   const router = useRouter();
   const plans = useMemo(() => rooms.flatMap((r) => r.plans.map((p) => ({ ...p, room: r }))), [rooms]);
   const [planId, setPlanId] = useState(plans.find((p) => p.id === initial.plan)?.id ?? plans[0]?.id);
+  const [tierId, setTierId] = useState(tiers.find((t) => t.id === initial.tier)?.id ?? tiers[0]?.id);
   const [checkIn, setCheckIn] = useState(initial.checkIn ?? "");
   const [checkOut, setCheckOut] = useState(initial.checkOut ?? "");
   const [adults, setAdults] = useState(initial.adults ?? 2);
@@ -61,6 +64,7 @@ export function BookingPanel({ citySlug, rooms, initial, pkg }: Props) {
         citySlug,
         packageSlug: pkg?.slug,
         rooms: [{ ratePlanId: planId, rooms: rooms_, adults, children }],
+        tierId: pkg?.slug ? undefined : tierId,
       }),
     })
       .then(async (r) => {
@@ -71,7 +75,7 @@ export function BookingPanel({ citySlug, rooms, initial, pkg }: Props) {
         if ((e as Error).name !== "AbortError") setState({ error: "Couldn't load prices. Please try again.", loading: false });
       });
     return () => ctl.abort();
-  }, [ready, checkIn, checkOut, planId, rooms_, adults, children, citySlug, pkg?.slug]);
+  }, [ready, checkIn, checkOut, planId, rooms_, adults, children, citySlug, pkg?.slug, tierId]);
 
   const go = () => {
     const qs = new URLSearchParams({
@@ -84,6 +88,7 @@ export function BookingPanel({ citySlug, rooms, initial, pkg }: Props) {
       checkOut,
     });
     if (pkg) qs.set("package", pkg.slug);
+    else if (tierId) qs.set("tier", tierId);
     router.push(`/stays/checkout?${qs}`);
   };
 
@@ -92,6 +97,22 @@ export function BookingPanel({ citySlug, rooms, initial, pkg }: Props) {
 
   return (
     <div className="border border-ink/15 bg-paper p-5 md:p-6">
+      {!pkg && tiers.length ? (
+        <fieldset className="mb-6">
+          <legend className="label">Tier</legend>
+          <div className="mt-3 grid gap-2">
+            {tiers.map((t) => (
+              <label
+                key={t.id}
+                className={cn("flex cursor-pointer items-center gap-3 border p-3 text-sm", t.id === tierId ? "border-ink" : "border-ink/15")}
+              >
+                <input type="radio" name="tier" className="accent-ink" checked={t.id === tierId} onChange={() => setTierId(t.id)} />
+                <span className="font-medium">{t.name}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ) : null}
       {!pkg ? (
         <fieldset>
           <legend className="label">Room and rate</legend>
@@ -106,7 +127,6 @@ export function BookingPanel({ citySlug, rooms, initial, pkg }: Props) {
                   <span className="block font-medium">{p.room.name}</span>
                   <span className="block text-ink-2">
                     {MEAL_PLANS[p.meal_plan] ?? p.name}
-                    {p.payment_rule === "advance" && p.advance_bps ? ` · ${p.advance_bps / 100}% advance` : " · pay in full"}
                   </span>
                   <span className="block text-xs text-smoke">{p.policy.summary}</span>
                 </span>

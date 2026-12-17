@@ -29,11 +29,13 @@ export type Template =
   | "hotel_cancellation"
   | "grievance_received"
   | "manage_code"
-  | "change_request";
+  | "change_request"
+  | "supplier_job_sheet"
+  | "supplier_cancellation";
 
 export type Message = {
   bookingId?: string | null;
-  audience: "guest" | "hotel" | "wandermate";
+  audience: "guest" | "hotel" | "wandermate" | "supplier";
   channel: "email" | "sms" | "whatsapp";
   template: Template;
   recipient: string;
@@ -130,6 +132,16 @@ export function render(template: Template, d: Record<string, unknown>): { subjec
       return {
         subject: `Complaint ${s("ticket")} received`,
         text: `We have recorded your complaint as ticket ${s("ticket")}. A copy of what you sent:\n\n${s("description")}\n\nWe will acknowledge it within 48 hours and resolve it within one month.`,
+      };
+    case "supplier_job_sheet":
+      return {
+        subject: `Job sheet ${s("code")}: ${s("supplier")}`,
+        text: `WanderMate booking ${s("code")} at ${s("property")} (${s("propertyAddress")}).\nLead guest: ${s("guestName")} · party of ${s("party")} · arrival time ${s("arrivalTime")}\n\n${s("jobs")}\n\nReply to confirm, or call the WanderMate concierge on ${s("support")} if anything can't be done.`,
+      };
+    case "supplier_cancellation":
+      return {
+        subject: `Cancelled: job sheet ${s("code")}`,
+        text: `WanderMate booking ${s("code")} at ${s("property")} has been cancelled. Please release these:\n\n${s("jobs")}`,
       };
     case "change_request":
       return { subject: `Change request for ${s("code")}`, text: `The guest on booking ${s("code")} asks:\n\n${s("message")}\n\nRe-check availability and re-price in the admin panel.` };
