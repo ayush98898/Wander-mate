@@ -4,7 +4,7 @@
  * checkout and the booking snapshot, so the total shown is the total charged.
  */
 
-import { accommodationGstBps, addDays, checkInMoment, nightsBetween, type Paise, taxOn } from "./money";
+import { accommodationGstBps, addDays, checkInMoment, formatDate, nightsBetween, type Paise, taxOn } from "./money";
 
 export type PolicyTier = { days_before: number; refund_bps: number };
 export type PolicySnapshot = { name: string; summary: string; non_refundable: boolean; tiers: PolicyTier[] };
@@ -251,7 +251,7 @@ export function describePolicy(policy: PolicySnapshot, checkIn: string): string[
   const tiers = [...policy.tiers].sort((a, b) => b.days_before - a.days_before);
   const out = tiers.map(
     (t) =>
-      `Cancel by ${addDays(checkIn, -t.days_before)} (${t.days_before} day${t.days_before === 1 ? "" : "s"} before check-in): ${t.refund_bps === 10_000 ? "full refund" : `${t.refund_bps / 100}% refund`}.`,
+      `Cancel before check-in time on ${formatDate(addDays(checkIn, -t.days_before))} (${t.days_before} day${t.days_before === 1 ? "" : "s"} before): ${t.refund_bps === 10_000 ? "full refund" : `${t.refund_bps / 100}% refund`}.`,
   );
   out.push("After that: non-refundable.");
   return out;

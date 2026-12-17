@@ -28,7 +28,8 @@ export type Template =
   | "hotel_new_booking"
   | "hotel_cancellation"
   | "grievance_received"
-  | "manage_code";
+  | "manage_code"
+  | "change_request";
 
 export type Message = {
   bookingId?: string | null;
@@ -124,6 +125,8 @@ export function render(template: Template, d: Record<string, unknown>): { subjec
         subject: `Complaint ${s("ticket")} received`,
         text: `We have recorded your complaint as ticket ${s("ticket")}. A copy of what you sent:\n\n${s("description")}\n\nWe will acknowledge it within 48 hours and resolve it within one month.`,
       };
+    case "change_request":
+      return { subject: `Change request for ${s("code")}`, text: `The guest on booking ${s("code")} asks:\n\n${s("message")}\n\nRe-check availability and re-price in the admin panel.` };
     case "manage_code":
       return { subject: `Your code for booking ${s("code")}`, text: `Your one-time code is ${s("otp")}. It expires in 10 minutes.` };
   }

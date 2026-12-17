@@ -30,6 +30,8 @@ export const nav = [
   { href: "/travel-guides", label: "Travel guides", image: "/images/journal/jaipur-hawa-mahal-facade.jpg" },
   { href: "/about", label: "About", image: "/images/group.jpg" },
   { href: "/plan", label: "Plan a journey", image: "/images/river-clouds.jpg" },
+  // Curated Stays joins the menu only once it is switched on (NEXT_PUBLIC_STAYS_ENABLED=1).
+  ...(process.env.NEXT_PUBLIC_STAYS_ENABLED === "1" ? [{ href: "/stays", label: "Curated Stays", image: "/images/ghats-evening.jpg" }] : []),
 ];
 
 /* ---------- Feelings: the way travellers discover journeys ---------- */
