@@ -4,6 +4,10 @@
  *
  *   DATABASE_URL=... node scripts/stays-admin.mjs create-owner you@example.com "Your Name"
  *
+ * Reads the same variables as the app (DATABASE_URL, or the POSTGRES_URL*
+ * set by Vercel's Supabase or Neon integration), so `vercel env pull` and
+ * `node --env-file=.env.local` are enough.
+ *
  * Prints a one-time password. Sign in at /admin/login, set up the
  * authenticator app, then change the password under Your account.
  */
@@ -17,9 +21,26 @@ if (cmd !== "create-owner" || !email || !name) {
   console.error('Usage: node scripts/stays-admin.mjs create-owner <email> "<name>"');
   process.exit(1);
 }
-if (!process.env.DATABASE_URL) {
-  console.error("Set DATABASE_URL first.");
+const url = process.env.DATABASE_URL_UNPOOLED || process.env.POSTGRES_URL_NON_POOLING || process.env.DATABASE_URL || process.env.POSTGRES_URL;
+if (!url) {
+  console.error("Set DATABASE_URL (or POSTGRES_URL) first.");
   process.exit(1);
+}
+
+/** Same rules as connectionConfig() in src/lib/stays/env.ts. */
+function connectionConfig(u) {
+  let parsed;
+  try {
+    parsed = new URL(u);
+  } catch {
+    return { connectionString: u };
+  }
+  const mode = parsed.searchParams.get("sslmode");
+  const hosted = /supabase\.(com|co)$|neon\.tech$/.test(parsed.hostname);
+  if (mode === "disable" || mode === "verify-full" || (!mode && !hosted)) return { connectionString: u };
+  parsed.searchParams.delete("sslmode");
+  const ca = process.env.DATABASE_CA_CERT;
+  return { connectionString: parsed.toString(), ssl: ca ? { rejectUnauthorized: true, ca } : { rejectUnauthorized: false } };
 }
 
 // Same format as hashPassword() in src/lib/stays/admin-auth.ts.
@@ -28,7 +49,7 @@ const salt = randomBytes(16);
 const hash = scryptSync(password, salt, 64, { N: 16384, r: 8, p: 1 });
 const stored = `scrypt$${salt.toString("base64")}$${hash.toString("base64")}`;
 
-const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+const client = new pg.Client(connectionConfig(url));
 await client.connect();
 try {
   const r = await client.query(

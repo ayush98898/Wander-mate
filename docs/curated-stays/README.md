@@ -78,6 +78,15 @@ npm run admin:create-owner -- you@wandermate.in "Your Name"
 
 It prints a one-time password. At first sign in you scan a QR code with an authenticator app; two-step sign in can't be skipped.
 
+For a Vercel preview whose database came from the Supabase or Neon integration, pull the preview's variables and run it against them (the script reads `POSTGRES_URL*` as well as `DATABASE_URL`):
+
+```bash
+vercel env pull .env.preview.local --environment=preview
+node --env-file=.env.preview.local scripts/stays-admin.mjs create-owner you@wandermate.in "Your Name"
+```
+
+Delete `.env.preview.local` afterwards; it holds the database password.
+
 ### Tests
 
 The tests need a throwaway database; they wipe and reload it.
