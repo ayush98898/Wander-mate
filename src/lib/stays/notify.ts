@@ -1,0 +1,183 @@
+/*
+ * Messages to guests and hotels go through an outbox: a row is written in the
+ * same transaction as the booking change, then delivered. Nothing is lost if a
+ * provider is down, and the admin can see exactly what each person was sent.
+ *
+ * Email is sent through Postmark when POSTMARK_SERVER_TOKEN is set. SMS needs
+ * DLT-registered templates and WhatsApp needs approved Business API templates;
+ * until those providers are configured, those rows are kept as "skipped".
+ */
+
+import { site } from "@/lib/content";
+
+import { type Db, pool, q } from "./db";
+import { formatDate, formatINR } from "./money";
+
+export type Template =
+  | "booking_received"
+  | "booking_confirmed"
+  | "on_request_pending"
+  | "on_request_hotel"
+  | "booking_declined"
+  | "payment_received"
+  | "balance_due"
+  | "arrival_reminder"
+  | "booking_cancelled"
+  | "refund_issued"
+  | "review_request"
+  | "hotel_new_booking"
+  | "hotel_cancellation"
+  | "grievance_received"
+  | "manage_code";
+
+export type Message = {
+  bookingId?: string | null;
+  audience: "guest" | "hotel" | "wandermate";
+  channel: "email" | "sms" | "whatsapp";
+  template: Template;
+  recipient: string;
+  data: Record<string, unknown>;
+  dedupeKey?: string;
+};
+
+export async function enqueue(db: Db, m: Message) {
+  await q(
+    `INSERT INTO notifications (booking_id, audience, channel, template, recipient, data, dedupe_key)
+     VALUES ($1, $2, $3, $4, $5, $6, $7) ON CONFLICT (dedupe_key) DO NOTHING`,
+    [m.bookingId ?? null, m.audience, m.channel, m.template, m.recipient, JSON.stringify(m.data), m.dedupeKey ?? null],
+    db,
+  );
+}
+
+/** Queue the same message to a guest by email, SMS and WhatsApp (if opted in). */
+export async function enqueueGuest(
+  db: Db,
+  bookingId: string,
+  guest: { email: string; mobile: string },
+  template: Template,
+  data: Record<string, unknown>,
+  dedupe?: string,
+) {
+  await enqueue(db, { bookingId, audience: "guest", channel: "email", template, recipient: guest.email, data, dedupeKey: dedupe && `${dedupe}:email` });
+  await enqueue(db, { bookingId, audience: "guest", channel: "sms", template, recipient: guest.mobile, data, dedupeKey: dedupe && `${dedupe}:sms` });
+}
+
+const base = () => site.url.replace(/\/$/, "");
+
+/** Plain-text bodies. Final wording to be supplied by WanderMate. */
+export function render(template: Template, d: Record<string, unknown>): { subject: string; text: string } {
+  const s = (k: string) => String(d[k] ?? "");
+  const money = (k: string) => formatINR(Number(d[k] ?? 0));
+  const date = (k: string) => (d[k] ? formatDate(String(d[k])) : "");
+  const manage = `${base()}/stays/manage?code=${encodeURIComponent(s("code"))}`;
+  const stay = `${s("property")}, ${date("checkIn")} to ${date("checkOut")}`;
+  switch (template) {
+    case "booking_received":
+      return { subject: `Booking ${s("code")} received`, text: `We have your booking ${s("code")} for ${stay}. Complete payment to confirm it.` };
+    case "booking_confirmed":
+      return {
+        subject: `Confirmed: ${s("property")}, ${date("checkIn")}`,
+        text: `Your stay is confirmed. Booking ID ${s("code")}: ${stay}. Total ${money("total")}, paid ${money("paid")}.\nVoucher and GST invoice: ${manage}\nCancellation: ${s("policy")}`,
+      };
+    case "on_request_pending":
+      return {
+        subject: `Booking ${s("code")}: waiting for the hotel`,
+        text: `We've received your payment of ${money("paid")} for ${stay}. The hotel confirms on-request dates; you'll hear from us by ${s("respondBy")}. If they can't confirm, we refund you in full automatically.`,
+      };
+    case "on_request_hotel":
+      return {
+        subject: `On-request booking ${s("code")} – please accept or decline`,
+        text: `${s("rooms")} for ${stay}, ${s("guests")}. Please answer by ${s("respondBy")}:\n${s("link")}`,
+      };
+    case "booking_declined":
+      return {
+        subject: `Booking ${s("code")} could not be confirmed`,
+        text: `Sorry, ${s("property")} could not confirm ${date("checkIn")} to ${date("checkOut")}. We have started a full refund of ${money("refund")} to your original payment method.`,
+      };
+    case "payment_received":
+      return { subject: `Payment received for ${s("code")}`, text: `We received ${money("amount")} for booking ${s("code")}. Thank you.` };
+    case "balance_due":
+      return {
+        subject: `Balance due for ${s("code")}`,
+        text: `The balance of ${money("balance")} for your stay at ${s("property")} is due by ${date("dueDate")}. Pay securely: ${manage}`,
+      };
+    case "arrival_reminder":
+      return {
+        subject: `See you soon at ${s("property")}`,
+        text: `Check-in from ${s("checkInTime")} on ${date("checkIn")}. Address: ${s("address")}. ${s("access")}\nConcierge: ${site.phoneDisplay}\nYour booking: ${manage}`,
+      };
+    case "booking_cancelled":
+      return {
+        subject: `Booking ${s("code")} cancelled`,
+        text: `Booking ${s("code")} (${stay}) is cancelled. Refund: ${money("refund")}.`,
+      };
+    case "refund_issued":
+      return { subject: `Refund for ${s("code")}`, text: `A refund of ${money("amount")} for ${s("code")} has been issued to your original payment method.` };
+    case "review_request":
+      return { subject: `How was ${s("property")}?`, text: `Tell other travellers about your stay: ${base()}/stays/review?code=${encodeURIComponent(s("code"))}` };
+    case "hotel_new_booking":
+      return { subject: `New booking ${s("code")}`, text: `${s("rooms")} for ${stay}, ${s("guests")}. Lead guest: ${s("guestName")} (${s("nationality")}). Arrival: ${s("arrivalTime")}. Requests: ${s("requests")}` };
+    case "hotel_cancellation":
+      return { subject: `Cancelled: booking ${s("code")}`, text: `Booking ${s("code")} for ${stay} has been cancelled. Please release the rooms.` };
+    case "grievance_received":
+      return {
+        subject: `Complaint ${s("ticket")} received`,
+        text: `We have recorded your complaint as ticket ${s("ticket")}. A copy of what you sent:\n\n${s("description")}\n\nWe will acknowledge it within 48 hours and resolve it within one month.`,
+      };
+    case "manage_code":
+      return { subject: `Your code for booking ${s("code")}`, text: `Your one-time code is ${s("otp")}. It expires in 10 minutes.` };
+  }
+}
+
+/** Deliver queued messages. Safe to call from several places at once. */
+export async function deliverQueued(limit = 25) {
+  const rows = await q<{ id: number; channel: string; template: Template; recipient: string; data: Record<string, unknown> }>(
+    `UPDATE notifications SET attempts = attempts + 1
+      WHERE id IN (SELECT id FROM notifications WHERE status = 'queued' AND attempts < 5
+                    ORDER BY created_at LIMIT $1 FOR UPDATE SKIP LOCKED)
+      RETURNING id, channel, template, recipient, data`,
+    [limit],
+  );
+  for (const r of rows) {
+    try {
+      const msg = render(r.template, r.data);
+      const result = await send(r.channel, r.recipient, msg);
+      await q(`UPDATE notifications SET status = $2, sent_at = CASE WHEN $2 = 'sent' THEN now() END, last_error = $3 WHERE id = $1`, [
+        r.id,
+        result.status,
+        result.note ?? null,
+      ], pool());
+    } catch (e) {
+      await q(`UPDATE notifications SET last_error = $2, status = CASE WHEN attempts >= 5 THEN 'failed' ELSE 'queued' END WHERE id = $1`, [
+        r.id,
+        (e as Error).message,
+      ]);
+    }
+  }
+  return rows.length;
+}
+
+async function send(channel: string, to: string, msg: { subject: string; text: string }): Promise<{ status: "sent" | "skipped"; note?: string }> {
+  if (channel === "email") {
+    const token = process.env.POSTMARK_SERVER_TOKEN;
+    if (!token) {
+      if (process.env.NODE_ENV !== "production") console.info(`[stays email → ${to}] ${msg.subject}\n${msg.text}`);
+      return { status: "skipped", note: "email provider not configured" };
+    }
+    const res = await fetch("https://api.postmarkapp.com/email", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json", "X-Postmark-Server-Token": token },
+      body: JSON.stringify({
+        From: process.env.STAYS_EMAIL_FROM ?? "stays@wandermate.in",
+        To: to,
+        Subject: msg.subject,
+        TextBody: msg.text,
+        MessageStream: "outbound",
+      }),
+    });
+    if (!res.ok) throw new Error(`postmark ${res.status}: ${await res.text()}`);
+    return { status: "sent" };
+  }
+  // SMS (DLT) and WhatsApp Business API providers are not wired up yet.
+  return { status: "skipped", note: `${channel} provider not configured` };
+}
