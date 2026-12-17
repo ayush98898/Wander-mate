@@ -26,12 +26,12 @@ export const nav = [
   { href: "/journeys", label: "Journeys", image: "/images/hero-ghats.jpg" },
   { href: "/experiences", label: "Experiences", image: "/images/aarti-night.jpg" },
   { href: "/packages/banaras-unfiltered", label: "Solo Series", image: "/images/holi.jpg" },
+  // WanderMate Stays joins the menu only once it is switched on (NEXT_PUBLIC_STAYS_ENABLED=1).
+  ...(process.env.NEXT_PUBLIC_STAYS_ENABLED === "1" ? [{ href: "/stays", label: "Stays", image: "/images/ghats-evening.jpg" }] : []),
   { href: "/journal", label: "Journal", image: "/images/priest-river.jpg" },
   { href: "/travel-guides", label: "Travel guides", image: "/images/journal/jaipur-hawa-mahal-facade.jpg" },
   { href: "/about", label: "About", image: "/images/group.jpg" },
   { href: "/plan", label: "Plan a journey", image: "/images/river-clouds.jpg" },
-  // Curated Stays joins the menu only once it is switched on (NEXT_PUBLIC_STAYS_ENABLED=1).
-  ...(process.env.NEXT_PUBLIC_STAYS_ENABLED === "1" ? [{ href: "/stays", label: "Curated Stays", image: "/images/ghats-evening.jpg" }] : []),
 ];
 
 /* ---------- Feelings: the way travellers discover journeys ---------- */
