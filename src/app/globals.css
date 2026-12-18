@@ -183,3 +183,19 @@
 html[data-head="hidden"] .under-head {
   top: 0;
 }
+
+/* Curated Stays vouchers and invoices print as the document alone. */
+@media print {
+  body > header,
+  body > footer,
+  header.fixed,
+  footer,
+  nav[aria-label="Curated Stays policies"],
+  [data-print-hide],
+  .fixed {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}

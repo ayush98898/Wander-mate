@@ -12,6 +12,7 @@ import { JourneyRail } from "@/components/site/journey-rail";
 import { Reveal } from "@/components/site/reveal";
 import { Reviews } from "@/components/site/reviews";
 import { SplitHeading } from "@/components/site/split-heading";
+import { StaysShowcase } from "@/components/site/stays-showcase";
 import { Btn, Eyebrow } from "@/components/site/ui";
 import { approach, site, team, whatsappLink } from "@/lib/content";
 import { allTrips, destinations, featuredTripSlugs } from "@/lib/destinations";
@@ -337,6 +338,9 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      {/* ---------- WanderMate Stays (shown once Curated Stays is switched on) ---------- */}
+      {process.env.NEXT_PUBLIC_STAYS_ENABLED === "1" ? <StaysShowcase /> : null}
 
       {/* ---------- 08 How we travel ---------- */}
       <section className="py-24 md:py-36">
