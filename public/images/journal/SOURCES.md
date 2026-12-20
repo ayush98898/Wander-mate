@@ -165,3 +165,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | agra-fort-jahangiri-mahal.jpg | https://www.pexels.com/photo/19195952/ |
 | agra-fort-walls.jpg | https://www.pexels.com/photo/1022698/ |
 | agra-itimad-ud-daulah.jpg | https://www.pexels.com/photo/33354385/ |
+| theyyam-pottan-fire.jpg | https://www.pexels.com/photo/27489411/ |
+| theyyam-torches-night.jpg | https://www.pexels.com/photo/30761494/ |
+| theyyam-face-painting.jpg | https://www.pexels.com/photo/30456993/ |
+| theyyam-headdress-shrine.jpg | https://www.pexels.com/photo/20218155/ |
