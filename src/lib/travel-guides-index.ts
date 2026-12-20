@@ -6,9 +6,11 @@
 
 import type { TravelGuide } from "@/lib/travel-guides";
 import t_agra from "@/content/travel-guides/agra";
+import t_goa from "@/content/travel-guides/goa";
 import t_jaipur from "@/content/travel-guides/jaipur";
 
 export const travelGuideFiles: TravelGuide[] = [
   t_agra,
+  t_goa,
   t_jaipur,
 ];

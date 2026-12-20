@@ -169,3 +169,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | theyyam-torches-night.jpg | https://www.pexels.com/photo/30761494/ |
 | theyyam-face-painting.jpg | https://www.pexels.com/photo/30456993/ |
 | theyyam-headdress-shrine.jpg | https://www.pexels.com/photo/20218155/ |
+| goa-south-beach-palms.jpg | https://www.pexels.com/photo/32262464/ |
+| goa-bom-jesus-basilica.jpg | https://www.pexels.com/photo/30875613/ |
+| goa-fontainhas-house.jpg | https://www.pexels.com/photo/39555167/ |
+| goa-rosary-church.jpg | https://www.pexels.com/photo/19437356/ |
+| goa-canacona-cove.jpg | https://www.pexels.com/photo/32262472/ |
