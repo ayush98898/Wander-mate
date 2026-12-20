@@ -11,7 +11,7 @@ Where WanderMate has a destination, use it (`destination`, and `tours` from its 
 | # | Slug | Place | State | WanderMate destination |
 |---|---|---|---|---|
 | 1 | jaipur | Jaipur | Rajasthan | rajputana |
-| 2 | agra | Agra | Uttar Pradesh | agra |
+| 2 | agra | Agra | Uttar Pradesh | agra ✓ 2026-12-20 |
 | 3 | goa | Goa | Goa | goa |
 | 4 | udaipur | Udaipur | Rajasthan | rajputana |
 | 5 | rishikesh | Rishikesh | Uttarakhand | rishikesh |

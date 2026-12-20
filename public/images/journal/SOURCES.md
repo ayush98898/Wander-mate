@@ -160,3 +160,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | jaipur-jal-mahal-sunset.jpg | https://www.pexels.com/photo/14337670/ |
 | jaipur-city-palace-blue-room.jpg | https://www.pexels.com/photo/19195961/ |
 | jaipur-albert-hall.jpg | https://www.pexels.com/photo/19149596/ |
+| agra-taj-dawn.jpg | https://www.pexels.com/photo/30638768/ |
+| agra-taj-gardens.jpg | https://www.pexels.com/photo/28257150/ |
+| agra-fort-jahangiri-mahal.jpg | https://www.pexels.com/photo/19195952/ |
+| agra-fort-walls.jpg | https://www.pexels.com/photo/1022698/ |
+| agra-itimad-ud-daulah.jpg | https://www.pexels.com/photo/33354385/ |
