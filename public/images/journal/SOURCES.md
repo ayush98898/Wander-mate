@@ -178,3 +178,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | meteora-roussanou.jpg | https://www.pexels.com/photo/12175552/ |
 | meteora-varlaam.jpg | https://www.pexels.com/photo/14436575/ |
 | meteora-valley-kastraki.jpg | https://www.pexels.com/photo/18760225/ |
+| udaipur-city-palace-aerial.jpg | https://www.pexels.com/photo/17831363/ |
+| udaipur-jag-mandir.jpg | https://www.pexels.com/photo/39077260/ |
+| udaipur-lake-palace.jpg | https://www.pexels.com/photo/33779657/ |
+| udaipur-pichola-waterfront-dusk.jpg | https://www.pexels.com/photo/33658452/ |
