@@ -174,3 +174,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | goa-fontainhas-house.jpg | https://www.pexels.com/photo/39555167/ |
 | goa-rosary-church.jpg | https://www.pexels.com/photo/19437356/ |
 | goa-canacona-cove.jpg | https://www.pexels.com/photo/32262472/ |
+| meteora-monastery-rock-haze.jpg | https://www.pexels.com/photo/10706624/ |
+| meteora-roussanou.jpg | https://www.pexels.com/photo/12175552/ |
+| meteora-varlaam.jpg | https://www.pexels.com/photo/14436575/ |
+| meteora-valley-kastraki.jpg | https://www.pexels.com/photo/18760225/ |
