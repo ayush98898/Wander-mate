@@ -11,8 +11,8 @@
 --   * real rates and allotment: rates are PLACEHOLDERS near each hotel's online
 --     price, allotment is 2 rooms of each type a night
 --   * room names, sizes and counts where the sources disagree, and map pins
---   * PHOTOS: the galleries use WanderMate's own Varanasi photos and rooms have
---     none, until each hotel sends its own pictures
+--   * PHOTOS: 010_hotel_photos.sql replaces the placeholder photos below with
+--     each hotel's listing photos; permission to use them is still to get
 --   * each signature moment (the ones below are suggestions)
 --
 -- Seed files load only on preview databases, never in production
@@ -220,7 +220,7 @@ SELECT c.id, 'radisson-varanasi', 'Radisson Hotel Varanasi', 'hotel',
 FROM cities c WHERE c.slug = 'varanasi'
 ON CONFLICT DO NOTHING;
 
--- Room types. Rooms have no photos until each hotel sends its own.
+-- Room types. Their photos are set in 010_hotel_photos.sql.
 INSERT INTO room_types (property_id, slug, name, description, base_occupancy, max_adults, max_children, max_occupancy, bed_type, size_sqm, view, amenities, media, sort)
 SELECT p.id, v.slug, v.name, v.description, 2, v.adults, v.children, v.occ, v.bed, v.size, v.view, v.amenities, '[]'::jsonb, v.sort
 FROM (VALUES

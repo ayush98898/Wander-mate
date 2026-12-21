@@ -13,9 +13,8 @@
 --     price, and the allotment is 2 rooms of each type a night
 --   * room count (sources give 120 rooms and 10 suites, 130 and 230), room sizes
 --     other than the Executive Suite, and the exact map pin
---   * PHOTOS: the hotel's own photos could not be downloaded, so the gallery uses
---     WanderMate's own Varanasi photos and the rooms have none until the hotel
---     sends its pictures
+--   * PHOTOS: 010_hotel_photos.sql replaces the placeholder photos below with
+--     the hotel's listing photos; permission to use them is still to get
 --   * its signature moment (the one below is a suggestion)
 --
 -- Seed files load only on preview databases, never in production
