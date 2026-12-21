@@ -22,14 +22,19 @@ const varanasi = async () => (await cityBySlug("varanasi"))!;
 const slugs = (xs: { slug: string }[]) => xs.map((x) => x.slug).sort();
 
 describe("Filters", () => {
-  it("lists the sample hotels, AKS Palace and Taj Ganges, and narrows by stay type and trip purpose", async () => {
+  it("lists the sample hotels and the ten real hotels, and narrows by stay type and trip purpose", async () => {
     const c = await varanasi();
-    expect(slugs(await propertiesInCity(c.id))).toEqual(["aks-palace", "assi-haveli-sample", "kedar-ghat-house-sample", "riverside-palace-sample", "taj-ganges"]);
-    expect(slugs(await propertiesInCity(c.id, { type: "hotel" }))).toEqual(["aks-palace", "taj-ganges"]);
-    expect(slugs(await propertiesInCity(c.id, { type: "ghat_view" }))).toEqual(["kedar-ghat-house-sample"]);
-    expect(slugs(await propertiesInCity(c.id, { purpose: "family_elders" }))).toEqual(["aks-palace", "assi-haveli-sample", "taj-ganges"]);
-    expect(slugs(await propertiesInCity(c.id, { purpose: "festival" }))).toEqual(["kedar-ghat-house-sample", "riverside-palace-sample"]);
-    expect(await propertiesInCity(c.id, { type: "palace", purpose: "family_elders" })).toEqual([]);
+    expect(slugs(await propertiesInCity(c.id))).toEqual(["aks-palace", "assi-haveli-sample", "doubletree-varanasi", "guleria-kothi", "hotel-ganges-view", "hotel-surya-kaiser-palace", "kedar-ghat-house-sample", "palace-on-ganges", "radisson-varanasi", "riverside-palace-sample", "suryauday-haveli", "taj-ganges", "taj-nadesar-palace"]);
+    expect(slugs(await propertiesInCity(c.id, { type: "hotel" }))).toEqual(["aks-palace", "doubletree-varanasi", "radisson-varanasi", "taj-ganges"]);
+    expect(slugs(await propertiesInCity(c.id, { type: "ghat_view" }))).toEqual(["guleria-kothi", "kedar-ghat-house-sample"]);
+    expect(slugs(await propertiesInCity(c.id, { purpose: "family_elders" }))).toEqual(
+      ["aks-palace", "assi-haveli-sample", "doubletree-varanasi", "hotel-surya-kaiser-palace", "radisson-varanasi", "taj-ganges", "taj-nadesar-palace"],
+    );
+    expect(slugs(await propertiesInCity(c.id, { purpose: "festival" }))).toEqual(
+      ["guleria-kothi", "hotel-ganges-view", "kedar-ghat-house-sample", "palace-on-ganges", "riverside-palace-sample"],
+    );
+    expect(slugs(await propertiesInCity(c.id, { type: "palace", purpose: "family_elders" }))).toEqual(["hotel-surya-kaiser-palace", "taj-nadesar-palace"]);
+    expect(await propertiesInCity(c.id, { type: "boutique", purpose: "family_elders" })).toEqual([]);
   });
 
   it("reads dates and guests from the query, defaulting to two adults", () => {
