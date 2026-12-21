@@ -198,3 +198,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | ladakh-namgyal-tsemo-leh.jpg | https://www.pexels.com/photo/5015219/ |
 | ladakh-shanti-stupa.jpg | https://www.pexels.com/photo/6650465/ |
 | ladakh-nubra-valley.jpg | https://www.pexels.com/photo/5015217/ |
+| humayun-tomb-facade-sky.jpg | https://www.pexels.com/photo/4248537/ |
+| humayun-tomb-palms.jpg | https://www.pexels.com/photo/3858790/ |
+| humayun-tomb-night-reflection.jpg | https://www.pexels.com/photo/37180126/ |
+| humayun-tomb-corner-detail.jpg | https://www.pexels.com/photo/11310557/ |
