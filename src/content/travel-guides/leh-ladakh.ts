@@ -1,0 +1,286 @@
+import type { TravelGuide } from "@/lib/travel-guides";
+
+const guide: TravelGuide = {
+  slug: "leh-ladakh",
+  name: "Leh and Ladakh",
+  altNames: ["Ladakh", "Leh"],
+  state: "Ladakh",
+  published: "2026-12-21",
+  updated: "2026-12-21",
+  seo: {
+    title: "Leh Ladakh Travel Guide: Best Time, Days, Permits, Lakes",
+    description:
+      "Leh Ladakh travel guide: best time to visit, how many days, acclimatisation, permits, Pangong Tso, Nubra, the monasteries, roads and winter travel.",
+    keywords: ["Leh Ladakh travel guide", "places to visit in Ladakh", "best time to visit Ladakh", "Ladakh itinerary", "Pangong Tso"],
+  },
+  answer:
+    "Ladakh is India's high-altitude Buddhist land beyond the Himalaya, with Leh, at about 3,500 m, as its capital. Allow seven to eight days: two to acclimatise in Leh, then the monasteries of the Indus, Nubra over Khardung La and the lake of Pangong Tso. June to September is the main season, when the roads are open. Leh is about an hour and a half by air from Delhi.",
+  image: "/images/journal/ladakh-pangong-reflection.jpg",
+  imageAlt: "Pangong Tso in Ladakh on a bright day: a still green-blue inlet of the lake reflecting bare ochre and brown mountains and white clouds, with the deep blue main lake and more peaks beyond under a vivid blue sky",
+  imagePosition: "50% 50%",
+  glance: [
+    { k: "Territory", v: "Union territory of Ladakh (since 2019)" },
+    { k: "Altitude", v: "Leh about 3,500 m" },
+    { k: "Best time", v: "June to September" },
+    { k: "Days needed", v: "Seven to eight, including two to acclimatise" },
+    { k: "Airport", v: "Kushok Bakula Rimpochee Airport, Leh, at the edge of town" },
+    { k: "Railway", v: "None in Ladakh" },
+    { k: "Roads in", v: "From Manali and Srinagar, open only in the warmer months" },
+  ],
+  highlights: [
+    "**Morning prayers at Thiksey**, with horns sounding over the Indus at dawn",
+    "**The first sight of Pangong Tso**, changing colour from turquoise to deep blue",
+    "**Crossing Khardung La** to the dunes and Bactrian camels of Nubra",
+    "**Sunset from Shanti Stupa**, with Leh and the Stok range below",
+    "**The thousand-year-old murals** of Alchi",
+    "**Butter tea and skyu** in a Ladakhi village kitchen",
+  ],
+  topPlaces: [
+    {
+      name: "Leh old town and Leh Palace",
+      kind: "Royal palace · old town",
+      line: "The nine-storey palace built in the **1630s** by King **Sengge Namgyal**, above the lanes and mud-brick houses of the old town.",
+      time: "Half a day",
+      tip: "An easy first day",
+    },
+    {
+      name: "Thiksey Monastery",
+      kind: "Monastery",
+      line: "A **15th-century** Gelug monastery climbing a hill about **19 km** from Leh, with a great Maitreya statue and morning prayers at about 6 AM. See our [Ladakh monasteries guide](/journal/ladakh-monasteries-thiksey-hemis-alchi-guide).",
+      time: "2 hours",
+      tip: "Go for morning prayers",
+    },
+    {
+      name: "Pangong Tso",
+      kind: "High-altitude lake",
+      line: "A long, narrow lake in the high desert east of Leh, about five hours by road over the Chang La, famous for colours that shift through the day.",
+      time: "An overnight trip",
+      tip: "Permit needed; stay a night",
+      image: "/images/journal/ladakh-pangong-reflection.jpg",
+      imageAlt: "Pangong Tso reflecting bare mountains and clouds under a blue sky",
+    },
+    {
+      name: "Nubra Valley",
+      kind: "Valley · dunes",
+      line: "Over **Khardung La** to the north, a broad valley of villages, the monastery of **Diskit** and the sand dunes of **Hunder**, with their Bactrian camels.",
+      time: "Two days",
+      tip: "Permit needed",
+      image: "/images/journal/ladakh-nubra-valley.jpg",
+      imageAlt: "The wide Nubra Valley with green fields and bare mountains",
+    },
+    {
+      name: "Hemis Monastery",
+      kind: "Monastery · festival",
+      line: "Ladakh's largest monastery, about **45 km** from Leh in a side valley, home to the masked dances of the **Hemis Festival** in June or July.",
+      time: "2 hours",
+    },
+    {
+      name: "Shanti Stupa",
+      kind: "Stupa · viewpoint",
+      line: "A white stupa on a hill above Leh, built with Japanese Buddhist support, with the best sunset view over the town and the Stok range.",
+      time: "1 hour",
+      tip: "Sunset",
+      image: "/images/journal/ladakh-shanti-stupa.jpg",
+      imageAlt: "The white Shanti Stupa above Leh, with a golden Buddha and mountains behind",
+    },
+    {
+      name: "Namgyal Tsemo",
+      kind: "Hilltop monastery · viewpoint",
+      line: "A small monastery and fort ruins on the peak above Leh Palace, with prayer flags and a view over the whole valley to the snow peaks.",
+      time: "1 hour",
+      image: "/images/journal/ladakh-namgyal-tsemo-leh.jpg",
+      imageAlt: "Namgyal Tsemo on its ridge above Leh with snow peaks behind",
+    },
+    {
+      name: "Alchi",
+      kind: "Monastery · murals",
+      line: "A small monastery by the Indus west of Leh, with murals and wooden sculpture about a thousand years old, among the finest in the Himalaya.",
+      time: "2 hours",
+      tip: "Combine with Lamayuru",
+    },
+    {
+      name: "Sangam and the Srinagar road",
+      kind: "Confluence · viewpoints",
+      line: "The meeting of the **Indus** and the **Zanskar** rivers west of Leh, on the road that also passes Magnetic Hill and the gurdwara of Pathar Sahib.",
+      time: "Half a day",
+    },
+    {
+      name: "Lamayuru",
+      kind: "Monastery · landscape",
+      line: "One of Ladakh's oldest monasteries, perched above a strange eroded landscape called the moonland, on the road towards Kargil and Srinagar.",
+      time: "Half a day",
+      tip: "Long drive; go early",
+    },
+  ],
+  questions: [
+    {
+      q: "What is the best time to visit Ladakh?",
+      a: "June to September, when the weather is mild, the passes are open and the roads from Manali and Srinagar run. May and October are quieter but colder, and roads may still be closed or closing. From November to April Ladakh is very cold and reached only by air, though winter has its own visitors, for snow leopards and the frozen Zanskar.",
+    },
+    {
+      q: "How many days do you need in Ladakh?",
+      a: "Seven to eight days: two to acclimatise in Leh, one or two for the monasteries of the Indus, two for Nubra over Khardung La, and one or two for Pangong Tso. With more time, add Alchi, Lamayuru, Tso Moriri or Hanle.",
+    },
+    {
+      q: "How do you reach Leh?",
+      a: "Most visitors fly into Leh's Kushok Bakula Rimpochee Airport from Delhi and other cities; flights run all year. In the warmer months you can also drive from Manali or Srinagar, each about two days with an overnight stop, over high passes. There is no railway in Ladakh.",
+    },
+    {
+      q: "What are the top places to visit in Ladakh?",
+      a: "**Leh old town and Leh Palace**, **Thiksey Monastery**, **Pangong Tso**, the **Nubra Valley** over Khardung La, **Hemis Monastery**, **Shanti Stupa**, **Namgyal Tsemo**, **Alchi**, the **Sangam** of the Indus and Zanskar, and **Lamayuru**.",
+    },
+    {
+      q: "How do you acclimatise in Leh?",
+      a: "Rest for at least 48 hours after arriving, as Ladakh's authorities advise: drink plenty of water, avoid alcohol and exertion, and sleep at Leh before going higher. Go up to Khardung La, Chang La or Pangong only after that. If you feel severe headache, breathlessness at rest or confusion, descend and see a doctor.",
+    },
+    {
+      q: "Do you need a permit for Ladakh?",
+      a: "Leh and the monasteries of the Indus need no permit. Nubra, Pangong, Tso Moriri, Hanle and other areas near the borders need a permit, applied for online through the Leh administration's portal, with an environment fee. Rules for Indian citizens have been relaxed in recent years, while foreign visitors need a Protected Area Permit. Check the current rules before you go, and carry several printed copies.",
+    },
+    {
+      q: "Where should you stay in Leh?",
+      a: "In Leh itself, around the old town, Changspa and the roads towards Shanti Stupa, in guesthouses and small hotels, many run by Ladakhi families. In Nubra and at Pangong, stay in camps or homestays, which are simpler and colder. Many places in Leh close or open only partly in winter.",
+    },
+    {
+      q: "What food should you try in Ladakh?",
+      a: "**Thukpa**, noodle soup; **momos**; **skyu**, a hearty pasta and vegetable stew; **tsampa**, roasted barley flour; and **butter tea**, salty and warming. Apricots from the Indus villages are famous, dried or as jam.",
+    },
+    {
+      q: "Is Ladakh safe?",
+      a: "Ladakh is very safe and welcoming. The real risks are altitude, cold and remote roads: acclimatise properly, carry warm clothes even in summer, use experienced local drivers, and allow spare days for landslides or road closures.",
+    },
+  ],
+  body: [
+    {
+      t: "p",
+      text: "The plane comes in low over bare brown mountains, so close that you can see the snow on their ridges, and drops into a valley where suddenly there are poplars, barley fields and white stupas. Stepping out at Leh you feel it at once: the thin, dry air, the brilliant light, the silence. For the first day you do almost nothing, and that is exactly right.",
+    },
+    {
+      t: "p",
+      text: "**Ladakh** lies beyond the Great Himalaya, a high desert of mountains and river valleys where Tibetan Buddhist culture has continued for more than a thousand years. Its capital, **Leh**, sits at about **3,500 metres**. This guide covers its history, how to travel well at altitude, a plan for a week, permits and timings, food and crafts, and when to go.",
+    },
+    { t: "h", text: "A kingdom on the old trade roads" },
+    {
+      t: "p",
+      text: "For centuries Ladakh was an independent Himalayan kingdom on the caravan routes between Tibet, Kashmir and Central Asia, its traders carrying wool, salt and pashmina. Its kings built monasteries along the **Indus**, and in the **1630s** King **Sengge Namgyal** raised the great palace above Leh. In the 19th century Ladakh was taken into the Dogra state of Jammu and Kashmir, and after 1947 it became part of India. In **2019** Ladakh was made a union territory, with Leh and Kargil as its two districts.",
+    },
+    {
+      t: "quote",
+      text: "In Ladakh the mountains decide the pace: you walk slowly, you breathe slowly, and the days are long enough for both.",
+    },
+    { t: "h", text: "Travelling well at altitude" },
+    {
+      t: "p",
+      text: "Everything in Ladakh starts with acclimatisation. Most visitors fly from sea level to 3,500 metres in an hour, and the body needs time. Rest for at least **48 hours** in Leh, walk gently in the old town, drink plenty of water and avoid alcohol. Then build up: the monasteries of the Indus first, then the high passes of **Khardung La** and **Chang La**, both well above 5,000 metres, and nights at Nubra and Pangong. Do not rush to the lakes on the day after you land.",
+    },
+    {
+      t: "p",
+      text: "Ladakh is large and its roads are long and slow, so hire a car with an experienced local driver, and allow spare days for weather and road closures. Distances that look short on the map can take hours over the passes. Carry cash, as cards and ATMs are unreliable outside Leh, and expect mobile signal to be patchy or absent in Nubra and at Pangong.",
+    },
+    { t: "h3", text: "The monasteries of the Indus" },
+    {
+      t: "p",
+      text: "The great monasteries, or **gompas**, line the Indus within an hour or two of Leh, and they are the heart of Ladakh. Go early: at **Thiksey** the monks gather for prayers soon after dawn, with horns, drums and butter tea passed along the rows, and visitors may sit quietly at the back. Walk clockwise around stupas and prayer wheels, ask before photographing monks or the inner halls, and dress modestly. Each monastery charges a small fee, and many have a little museum of thangkas and old ritual objects.",
+    },
+    { t: "h3", text: "The high valleys and lakes" },
+    {
+      t: "p",
+      text: "Beyond Leh the land opens into high, empty country. To the north, the road climbs over **Khardung La** and drops into **Nubra**, a wide valley of sand, willows and villages where the Shyok and Nubra rivers meet. To the east, over **Chang La**, lies **Pangong Tso**, a long lake whose water turns from pale green to deep blue as the light changes. Further south-east are **Tso Moriri** and **Hanle**, with its observatory and dark skies. These are long days on mountain roads, with simple stays and cold nights, and they repay every hour.",
+    },
+    {
+      t: "img",
+      src: "/images/journal/ladakh-namgyal-tsemo-leh.jpg",
+      alt: "Namgyal Tsemo, a small white monastery and fort on a rocky ridge above Leh, with the green Indus valley below and a range of bare brown mountains topped with snow glowing in evening light behind",
+      caption: "Namgyal Tsemo on its ridge above Leh, with the snow peaks catching the evening light.",
+      credit: "Pexels",
+    },
+    {
+      t: "tip",
+      kind: "know",
+      title: "Take the first two days slowly",
+      text: "Altitude sickness can affect anyone, however fit. Plan nothing strenuous for your first 48 hours in Leh, and do not go to Khardung La, Pangong or Nubra until you feel well. Headache, nausea and poor sleep are common at first; severe symptoms mean going lower and seeing a doctor.",
+    },
+    { t: "h", text: "Ladakh in a week" },
+    {
+      t: "table",
+      caption: "A plan for Ladakh",
+      head: ["Day", "Where", "What"],
+      rows: [
+        ["1 to 2", "Leh", "Rest; the old town, Leh Palace and Shanti Stupa at sunset"],
+        ["3", "Indus valley", "Thiksey for morning prayers, Shey and Hemis"],
+        ["4 to 5", "Nubra", "Over Khardung La to Diskit and the Hunder dunes; a night in Nubra"],
+        ["6 to 7", "Pangong Tso", "To the lake, by Shyok or back via Leh and Chang La; a night by the lake"],
+        ["8", "Leh", "Return; Alchi or the Sangam if time allows"],
+      ],
+      note: "Routes between Nubra and Pangong depend on road conditions and permits; confirm with your driver.",
+    },
+    { t: "h", text: "Permits, tickets and timings" },
+    {
+      t: "table",
+      caption: "What you need (check current rules before travelling)",
+      head: ["Place", "Permit or ticket", "Notes"],
+      rows: [
+        ["Leh, Indus valley monasteries", "No permit; small monastery entry fees", "Monasteries open from early morning"],
+        ["Nubra, Pangong, Tso Moriri, Hanle", "Permit online via the Leh administration; environment fee", "Carry printed copies for checkpoints"],
+        ["Foreign visitors to protected areas", "Protected Area Permit", "Usually arranged through a registered agent"],
+        ["Leh Palace", "Entry ticket (ASI)", "Daytime"],
+        ["Hemis Festival", "Free to watch", "June or July, by the Tibetan calendar"],
+      ],
+    },
+    { t: "h", text: "Food, shopping and crafts" },
+    {
+      t: "p",
+      text: "Ladakhi food is built for cold and altitude: **thukpa** and **skyu**, momos, barley **tsampa**, and **butter tea** drunk all day. The apricots of the Indus villages are famous, fresh in late summer and dried the rest of the year. Leh's markets sell pashmina and yak-wool shawls, Tibetan carpets, prayer flags, thangka paintings and silver; buy pashmina only from shops that can show you what you are buying, as fakes are common.",
+    },
+    {
+      t: "img",
+      src: "/images/journal/ladakh-shanti-stupa.jpg",
+      alt: "The white dome of Shanti Stupa above Leh, with a gilded Buddha in a niche, painted panels and a stepped base, against a purple evening sky with bare mountains behind",
+      caption: "Shanti Stupa on its hill above Leh, at the hour before sunset.",
+      credit: "Pexels",
+    },
+    {
+      t: "tip",
+      kind: "avoid",
+      title: "Don't leave litter, or plastic",
+      text: "Ladakh's environment is fragile and waste is hard to manage at altitude. Carry a refillable bottle, refill at filtered-water points in Leh, and bring your rubbish back from the lakes and passes.",
+    },
+    { t: "h", text: "When to go" },
+    {
+      t: "table",
+      caption: "Ladakh through the year",
+      head: ["Months", "Weather", "What's on"],
+      rows: [
+        ["May", "Cool; roads reopening", "Quiet; some passes may still be closed"],
+        ["June to September", "Warm days, cool nights, roads open", "Hemis Festival (June or July); the main season"],
+        ["October", "Cold nights, golden poplars", "Few visitors; roads begin to close"],
+        ["November to April", "Very cold, below freezing; reached by air only", "Ladakhi Losar in winter; snow leopard trips; the frozen Zanskar"],
+      ],
+    },
+    {
+      t: "p",
+      text: "Winter in Ladakh is for the prepared: temperatures fall far below freezing, many hotels close, and the roads over the passes shut, usually from late autumn until late May or June. But flights continue, the monasteries hold their winter festivals, and the valleys are quiet and luminous under snow.",
+    },
+    { t: "h", text: "Ladakh with WanderMate" },
+    {
+      t: "p",
+      text: "We plan private journeys to [Ladakh](/destinations/ladakh) on request, always with time to acclimatise. **Monasteries of the Indus** follows the morning prayers of Thiksey, Hemis and Alchi; **Hemis Festival** is built around the masked dances in early summer; and **Nubra & the High Passes** crosses the mountains to the dunes of Nubra and Pangong Tso. Read our [guide to the monasteries of Ladakh](/journal/ladakh-monasteries-thiksey-hemis-alchi-guide) and, for another Himalayan kingdom, [Tiger's Nest in Bhutan](/journal/tigers-nest-hike-paro-taktsang-guide). For more of India, see our [Rishikesh travel guide](/travel-guides/rishikesh).",
+    },
+  ],
+  faqs: [
+    { q: "Can you visit Ladakh in winter?", a: "Yes, by air. Leh is very cold and many hotels close, but the monasteries, the snow and the quiet draw some visitors, and winter is the season for snow leopard trips and the frozen Zanskar. The road passes are closed." },
+    { q: "Is Pangong Tso worth the trip?", a: "For most visitors, yes. The colours of the lake and the drive over Chang La are unforgettable. Go only after acclimatising, and stay a night rather than going and returning in one day." },
+    { q: "How high is Leh?", a: "About 3,500 metres. The passes on the way to Nubra and Pangong are much higher, well above 5,000 metres." },
+  ],
+  sources: [
+    { name: "Incredible India: Leh", url: "https://www.incredibleindia.gov.in/en/ladakh/leh" },
+    { name: "Wikipedia: Kushok Bakula Rimpochee Airport", url: "https://en.wikipedia.org/wiki/Kushok_Bakula_Rimpochee_Airport" },
+    { name: "Rough Guides: avoiding altitude sickness at Leh", url: "https://www.roughguides.com/india/jammu-kashmir/leh" },
+    { name: "Wikipedia: Khardung La", url: "https://en.wikipedia.org/wiki/Khardung_La" },
+  ],
+  destination: "ladakh",
+  tours: ["monasteries-of-the-indus", "hemis-festival", "nubra-and-the-high-passes"],
+  journal: ["ladakh-monasteries-thiksey-hemis-alchi-guide", "tigers-nest-hike-paro-taktsang-guide"],
+};
+
+export default guide;

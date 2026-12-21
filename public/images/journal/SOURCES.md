@@ -194,3 +194,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | kyoto-fushimi-inari-romon.jpg | https://www.pexels.com/photo/28298102/ |
 | kyoto-yasaka-night-lanterns.jpg | https://www.pexels.com/photo/37604147/ |
 | kyoto-fushimi-torii-umbrellas.jpg | https://www.pexels.com/photo/31376624/ |
+| ladakh-pangong-reflection.jpg | https://www.pexels.com/photo/14477905/ |
+| ladakh-namgyal-tsemo-leh.jpg | https://www.pexels.com/photo/5015219/ |
+| ladakh-shanti-stupa.jpg | https://www.pexels.com/photo/6650465/ |
+| ladakh-nubra-valley.jpg | https://www.pexels.com/photo/5015217/ |
