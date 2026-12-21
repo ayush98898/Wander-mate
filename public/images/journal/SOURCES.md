@@ -202,3 +202,6 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | humayun-tomb-palms.jpg | https://www.pexels.com/photo/3858790/ |
 | humayun-tomb-night-reflection.jpg | https://www.pexels.com/photo/37180126/ |
 | humayun-tomb-corner-detail.jpg | https://www.pexels.com/photo/11310557/ |
+| delhi-india-gate-night.jpg | https://www.pexels.com/photo/19927020/ |
+| delhi-qutub-minar-twilight.jpg | https://www.pexels.com/photo/30473805/ |
+| delhi-lotus-temple.jpg | https://www.pexels.com/photo/22481654/ |

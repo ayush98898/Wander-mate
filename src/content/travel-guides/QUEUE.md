@@ -16,7 +16,7 @@ Where WanderMate has a destination, use it (`destination`, and `tours` from its 
 | 4 | udaipur | Udaipur | Rajasthan | rajputana ✓ 2026-12-20 |
 | 5 | rishikesh | Rishikesh | Uttarakhand | rishikesh ✓ 2026-12-21 |
 | 6 | leh-ladakh | Leh and Ladakh | Ladakh | ladakh ✓ 2026-12-21 |
-| 7 | delhi | Delhi | Delhi | delhi |
+| 7 | delhi | Delhi | Delhi | delhi ✓ 2026-12-21 |
 | 8 | amritsar | Amritsar | Punjab | amritsar |
 | 9 | manali | Manali | Himachal Pradesh | |
 | 10 | munnar | Munnar | Kerala | kerala |
