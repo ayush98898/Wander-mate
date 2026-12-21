@@ -22,12 +22,12 @@ const varanasi = async () => (await cityBySlug("varanasi"))!;
 const slugs = (xs: { slug: string }[]) => xs.map((x) => x.slug).sort();
 
 describe("Filters", () => {
-  it("lists the sample hotels and AKS Palace, and narrows by stay type and trip purpose", async () => {
+  it("lists the sample hotels, AKS Palace and Taj Ganges, and narrows by stay type and trip purpose", async () => {
     const c = await varanasi();
-    expect(slugs(await propertiesInCity(c.id))).toEqual(["aks-palace", "assi-haveli-sample", "kedar-ghat-house-sample", "riverside-palace-sample"]);
-    expect(slugs(await propertiesInCity(c.id, { type: "hotel" }))).toEqual(["aks-palace"]);
+    expect(slugs(await propertiesInCity(c.id))).toEqual(["aks-palace", "assi-haveli-sample", "kedar-ghat-house-sample", "riverside-palace-sample", "taj-ganges"]);
+    expect(slugs(await propertiesInCity(c.id, { type: "hotel" }))).toEqual(["aks-palace", "taj-ganges"]);
     expect(slugs(await propertiesInCity(c.id, { type: "ghat_view" }))).toEqual(["kedar-ghat-house-sample"]);
-    expect(slugs(await propertiesInCity(c.id, { purpose: "family_elders" }))).toEqual(["aks-palace", "assi-haveli-sample"]);
+    expect(slugs(await propertiesInCity(c.id, { purpose: "family_elders" }))).toEqual(["aks-palace", "assi-haveli-sample", "taj-ganges"]);
     expect(slugs(await propertiesInCity(c.id, { purpose: "festival" }))).toEqual(["kedar-ghat-house-sample", "riverside-palace-sample"]);
     expect(await propertiesInCity(c.id, { type: "palace", purpose: "family_elders" })).toEqual([]);
   });
