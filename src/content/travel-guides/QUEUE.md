@@ -14,7 +14,7 @@ Where WanderMate has a destination, use it (`destination`, and `tours` from its 
 | 2 | agra | Agra | Uttar Pradesh | agra ✓ 2026-12-20 |
 | 3 | goa | Goa | Goa | goa ✓ 2026-12-20 |
 | 4 | udaipur | Udaipur | Rajasthan | rajputana ✓ 2026-12-20 |
-| 5 | rishikesh | Rishikesh | Uttarakhand | rishikesh |
+| 5 | rishikesh | Rishikesh | Uttarakhand | rishikesh ✓ 2026-12-21 |
 | 6 | leh-ladakh | Leh and Ladakh | Ladakh | ladakh |
 | 7 | delhi | Delhi | Delhi | delhi |
 | 8 | amritsar | Amritsar | Punjab | amritsar |

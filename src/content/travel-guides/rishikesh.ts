@@ -1,0 +1,288 @@
+import type { TravelGuide } from "@/lib/travel-guides";
+
+const guide: TravelGuide = {
+  slug: "rishikesh",
+  name: "Rishikesh",
+  altNames: ["Yoga Capital of the World"],
+  state: "Uttarakhand",
+  published: "2026-12-21",
+  updated: "2026-12-21",
+  seo: {
+    title: "Rishikesh Travel Guide: Best Time, Days, Yoga, Rafting",
+    description:
+      "Rishikesh travel guide: best time to visit, how many days, the Ganga aarti, yoga, the Beatles Ashram, rafting season, the bridges and getting there.",
+    keywords: ["Rishikesh travel guide", "places to visit in Rishikesh", "best time to visit Rishikesh", "Rishikesh itinerary", "yoga in Rishikesh"],
+  },
+  answer:
+    "Rishikesh, in Uttarakhand, is where the Ganga leaves the Himalayan foothills: a town of ashrams, yoga schools, temples and white-water rafting. Spend two to three days: the evening aarti, the Beatles Ashram, the temples by the river and a morning on the water. October to April is the best time. It is about 21 km from Dehradun's Jolly Grant Airport and about 240 km from Delhi.",
+  image: "/images/journal/rishikesh-suspension-bridge.jpg",
+  imageAlt: "A suspension bridge with tall red and white towers spanning the pale green Ganga at Rishikesh, with buildings along the far bank, a stony beach in the foreground and layered blue mountains behind in soft evening light",
+  imagePosition: "50% 40%",
+  glance: [
+    { k: "State", v: "Uttarakhand" },
+    { k: "Best time", v: "October to April" },
+    { k: "Days needed", v: "Two to three" },
+    { k: "Airport", v: "Jolly Grant, Dehradun, about 21 km" },
+    { k: "Railway", v: "Rishikesh, with more trains at Haridwar, about 25 km" },
+    { k: "From Delhi", v: "About 240 km, 6 to 7 hours by road" },
+    { k: "Rafting season", v: "About September to June; closed in the monsoon" },
+  ],
+  highlights: [
+    "**The evening Ganga aarti** at Parmarth Niketan or Triveni Ghat, with lamps on the river",
+    "**Sunrise yoga** in an ashram above the water",
+    "**The Beatles Ashram**, its domed meditation huts overgrown in the forest",
+    "**Rafting the rapids** of the Ganga above the town",
+    "**The view from the bridges** at Laxman Jhula, high above the water",
+    "**A drive to Neelkanth Mahadev**, the Shiva temple in the hills",
+  ],
+  topPlaces: [
+    {
+      name: "Parmarth Niketan and the Ganga aarti",
+      kind: "Ashram · evening ritual",
+      line: "One of Rishikesh's largest ashrams, on the east bank, where the Ganga aarti is held each evening on the river steps with singing, lamps and fire.",
+      time: "1.5 hours",
+      tip: "Arrive before sunset for a place",
+    },
+    {
+      name: "Triveni Ghat",
+      kind: "Ghat · aarti",
+      line: "The busiest bathing ghat in the town centre, with its own evening aarti and lamps floated on the river. Read our [Rishikesh and Haridwar aarti guide](/journal/rishikesh-haridwar-ganga-aarti-guide).",
+      time: "1 hour",
+      tip: "Evening",
+    },
+    {
+      name: "Laxman Jhula and Bajrang Setu",
+      kind: "Bridges · riverside",
+      line: "The old suspension bridge, closed to walkers for safety, and the new **Bajrang Setu** built beside it, with glass walkways high above the Ganga.",
+      time: "1 hour",
+      tip: "Check which crossings are open",
+      image: "/images/journal/rishikesh-suspension-bridge.jpg",
+      imageAlt: "A suspension bridge over the Ganga at Rishikesh with mountains behind",
+    },
+    {
+      name: "Tera Manzil temple",
+      kind: "Temple",
+      line: "The tall, many-storeyed temple by the river near Laxman Jhula, with shrines to many deities on its floors and views over the Ganga from the top.",
+      time: "45 minutes",
+      image: "/images/journal/rishikesh-tera-manzil-ganga.jpg",
+      imageAlt: "The many-storeyed Tera Manzil temple beside the Ganga at Rishikesh",
+    },
+    {
+      name: "The Beatles Ashram (Chaurasi Kutia)",
+      kind: "Former ashram · forest",
+      line: "Maharishi Mahesh Yogi's ashram, where **the Beatles** stayed in **1968**, now an overgrown ruin of meditation huts and murals inside the Rajaji Tiger Reserve.",
+      time: "2 hours",
+      tip: "Forest Department ticket at the gate",
+    },
+    {
+      name: "White-water rafting",
+      kind: "Adventure",
+      line: "Rafts run the rapids from Shivpuri and points upstream down to the town, in a season that usually runs from about **September to June**.",
+      time: "Half a day",
+      tip: "Use a licensed operator",
+      image: "/images/journal/rishikesh-rafting.jpg",
+      imageAlt: "A red raft with paddlers in helmets and life jackets on the Ganga",
+    },
+    {
+      name: "Neelkanth Mahadev",
+      kind: "Temple · hill drive",
+      line: "A temple to Shiva in the forested hills beyond the river, where, in legend, he drank the poison churned from the ocean.",
+      time: "Half a day",
+      tip: "Avoid the Shravan crowds",
+    },
+    {
+      name: "Ram Jhula and Swarg Ashram",
+      kind: "Bridge · ashrams",
+      line: "The 1986 suspension bridge and the quarter of ashrams and temples on the east bank around it. Ram Jhula has been closed for repairs; check before you go.",
+      time: "1.5 hours",
+    },
+    {
+      name: "Vashishtha Gufa",
+      kind: "Cave · meditation",
+      line: "A quiet cave by the Ganga upstream of Rishikesh, long used for meditation.",
+      time: "Half a day",
+      tip: "Combine with a rafting day",
+    },
+    {
+      name: "Kunjapuri temple",
+      kind: "Hilltop temple · viewpoint",
+      line: "A hilltop shrine above Rishikesh with sunrise views over the valleys and, on clear days, the snow peaks of the Himalaya.",
+      time: "Half a day",
+      tip: "Leave before dawn",
+    },
+  ],
+  questions: [
+    {
+      q: "What is the best time to visit Rishikesh?",
+      a: "October to April, when the weather is pleasant and rafting is running. December and January are cold, especially at night and early morning. May and June are hot but busy with rafting. July to September brings the monsoon, when rafting stops and landslides can block hill roads.",
+    },
+    {
+      q: "How many days do you need in Rishikesh?",
+      a: "Two to three days. Spend one on the ashrams, temples and bridges of the riverside and the evening aarti, and one on the Beatles Ashram and a rafting trip. A third day adds Neelkanth Mahadev or Kunjapuri. Many people stay longer for a yoga course.",
+    },
+    {
+      q: "How do you reach Rishikesh?",
+      a: "Jolly Grant Airport near Dehradun is about 21 km away, around 30 to 45 minutes by road. Rishikesh has its own railway station, but Haridwar, about 25 km away, has many more trains from Delhi. By road Rishikesh is about 240 km from Delhi, six to seven hours.",
+    },
+    {
+      q: "What are the top places to visit in Rishikesh?",
+      a: "The **Ganga aarti at Parmarth Niketan** and **Triveni Ghat**, **Laxman Jhula and Bajrang Setu**, the **Tera Manzil temple**, the **Beatles Ashram**, **white-water rafting**, **Neelkanth Mahadev**, **Ram Jhula and Swarg Ashram**, **Vashishtha Gufa** and **Kunjapuri temple** at sunrise.",
+    },
+    {
+      q: "Are Laxman Jhula and Ram Jhula open?",
+      a: "Not as before. The old Laxman Jhula bridge has been closed to walkers for safety, and the new Bajrang Setu has been built beside it. Ram Jhula has also been closed for repairs. The situation changes, so check locally which crossings are open; boats also cross the river near Ram Jhula.",
+    },
+    {
+      q: "When is the rafting season in Rishikesh?",
+      a: "Usually from about September or October to June. Rafting is suspended in the monsoon, roughly July to mid-September, when the Ganga rises, and the authorities sometimes close it early or reopen it late. Book with a licensed operator and follow their safety briefing.",
+    },
+    {
+      q: "Where should you stay in Rishikesh?",
+      a: "Around Laxman Jhula and Tapovan for cafés, yoga schools and river views; around Ram Jhula and Swarg Ashram for ashrams and a quieter, more traditional feel. Many ashrams take guests who follow their routine. Riverside camps upstream suit rafting trips.",
+    },
+    {
+      q: "What food should you try in Rishikesh?",
+      a: "Rishikesh is a vegetarian town, and alcohol is not sold in its main areas. Eat simple North Indian thalis, Garhwali dishes such as mandua roti and local lentils where you find them, and the many cafés serving everything from Israeli to Italian food for yoga students.",
+    },
+    {
+      q: "Is Rishikesh safe?",
+      a: "Rishikesh is generally safe and relaxed. Take care by the river: the Ganga is cold and fast, and people drown every year swimming from the beaches. Swim only where it is safe and never after dark, and be cautious with self-styled gurus offering private teaching.",
+    },
+  ],
+  body: [
+    {
+      t: "p",
+      text: "Just before sunset the steps of **Parmarth Niketan** fill with people: pilgrims, children from the ashram school in saffron, travellers in yoga clothes. The singing begins, the priests raise great brass lamps of fire, and the light moves on the water of the **Ganga**, cold and green from the mountains. Across the river the hills go dark, and lamps float away downstream in leaf bowls.",
+    },
+    {
+      t: "p",
+      text: "**Rishikesh** is where the Ganga leaves the Himalaya for the plains, and it has been a place of retreat for sages and pilgrims for centuries. Today it is also the world's best-known town for yoga, a gateway to the Char Dham pilgrimage, and India's favourite place for white-water rafting. This guide covers its story, how to see it well, a two- or three-day plan, tickets, food, and when to go.",
+    },
+    { t: "h", text: "The town where the river leaves the mountains" },
+    {
+      t: "p",
+      text: "Rishikesh is named for **Hrishikesha**, a name of Vishnu, and the area has long been tied to the stories of the Ramayana: the bridges are named for **Rama** and his brother **Lakshmana**, who is said to have crossed the river here on a rope. For centuries it was a place of hermits and ashrams in the forest, and the starting point for pilgrims walking into the mountains to the shrines of **Badrinath** and **Kedarnath**. In **1968** **the Beatles** came to study meditation with **Maharishi Mahesh Yogi**, and the world followed. Today Rishikesh has hundreds of yoga schools and ashrams, and hosts the **International Yoga Festival** each March.",
+    },
+    {
+      t: "quote",
+      text: "In Rishikesh the river is never out of earshot, and after a day or two you stop noticing that you have slowed down to its pace.",
+    },
+    { t: "h", text: "Seeing Rishikesh well" },
+    {
+      t: "p",
+      text: "Rishikesh is long and thin, strung out along both banks of the Ganga. The old town and Triveni Ghat are in the south; Ram Jhula and the ashrams of **Swarg Ashram** a little upstream on the east bank; and **Laxman Jhula** and **Tapovan**, with most of the cafés and yoga schools, further north. Walk the riverside paths between them, cross by bridge or boat, and leave the busy roads to the shared jeeps and autos. Mornings are for yoga and the river; evenings for the aarti.",
+    },
+    { t: "h3", text: "The evening aarti" },
+    {
+      t: "p",
+      text: "The Ganga aarti is the heart of a day in Rishikesh. At **Parmarth Niketan**, on the east bank, the ceremony is led from the ashram's river steps, with hymns, a fire offering and lamps raised to the river; at **Triveni Ghat**, in the town, it is louder, busier and more local. Arrive half an hour before sunset to find a place on the steps, take off your shoes, and join the singing if you like. Afterwards, buy a leaf boat of flowers and a small lamp and set it on the water.",
+    },
+    { t: "h3", text: "The forest and the hills" },
+    {
+      t: "p",
+      text: "Rishikesh is ringed by forest, and much of the east bank lies within the **Rajaji Tiger Reserve**. The **Beatles Ashram**, about 2 km from Ram Jhula, is the easiest way in: an abandoned complex of domed meditation cells and old ashram buildings, now covered in murals and slowly being reclaimed by the trees. Further out, the roads climb into the hills to the temples of **Neelkanth Mahadev** and **Kunjapuri**, and upstream to the quiet river beaches and rafting camps. Hire a car for the hill temples: the roads are narrow and winding, and slow in the pilgrimage season.",
+    },
+    {
+      t: "img",
+      src: "/images/journal/rishikesh-valley-sunset.jpg",
+      alt: "Rishikesh from a hillside at sunset: the green-blue Ganga winding between steep wooded hills, with ashrams, temples and houses along both banks, and a hazy golden light over the mountains beyond",
+      caption: "Rishikesh at dusk from the hills, with the Ganga winding between the ashrams and the wooded slopes.",
+      credit: "Pexels",
+    },
+    {
+      t: "img",
+      src: "/images/journal/rishikesh-tera-manzil-ganga.jpg",
+      alt: "Aerial view of the Ganga at Rishikesh: the many-storeyed, pink and white Tera Manzil temple rising in tiers beside the river, with rocky banks, ghats below and steep green hills along the valley under a pale sky",
+      caption: "The tiers of the Tera Manzil temple beside the Ganga, with a raft on the river below.",
+      credit: "Pexels",
+    },
+    {
+      t: "tip",
+      kind: "local",
+      title: "Learn yoga properly",
+      text: "Drop-in classes are everywhere, but the best way to learn is a few days at an established ashram or school, with a fixed timetable of classes, meditation and simple meals. Ask about the teacher's training and lineage before you book a longer course.",
+    },
+    { t: "h", text: "Rishikesh in two or three days" },
+    {
+      t: "table",
+      caption: "A plan for Rishikesh",
+      head: ["Day", "Morning", "Afternoon", "Evening"],
+      rows: [
+        ["1", "Yoga class; walk the Laxman Jhula riverside and Tera Manzil", "Swarg Ashram and the ashrams of the east bank", "Ganga aarti at Parmarth Niketan"],
+        ["2", "Rafting from Shivpuri", "The Beatles Ashram", "Triveni Ghat aarti in the town"],
+        ["3", "Sunrise at Kunjapuri", "Neelkanth Mahadev", "A quiet evening by the river"],
+      ],
+    },
+    { t: "h", text: "Tickets and timings" },
+    {
+      t: "table",
+      caption: "Rishikesh's main sights (fees and hours change; check locally)",
+      head: ["Sight", "Ticket", "Usual hours"],
+      rows: [
+        ["Ganga aarti, Parmarth Niketan and Triveni Ghat", "Free", "Around sunset"],
+        ["Beatles Ashram", "Forest Department ticket; higher rate for foreign visitors", "About 10 AM to 4 PM, later in summer"],
+        ["Rafting", "Price set by operator and distance", "Morning to afternoon; about September to June"],
+        ["Bajrang Setu and Laxman Jhula", "Free", "Check which crossings are open"],
+        ["Temples", "Free", "Early morning to evening"],
+      ],
+    },
+    {
+      t: "tip",
+      kind: "know",
+      title: "Carry ID for the Beatles Ashram",
+      text: "The Beatles Ashram is inside the Rajaji Tiger Reserve, and tickets are sold by the Forest Department at the gate. Carry ID, and passports for foreign visitors.",
+    },
+    { t: "h", text: "Food, shopping and crafts" },
+    {
+      t: "p",
+      text: "Rishikesh is vegetarian, and alcohol is not sold in its main areas, so meals are simple thalis, North Indian dishes and Garhwali food where you can find it. The cafés of Laxman Jhula and Tapovan cater to yoga students with everything from Israeli to Italian food. For shopping, look for rudraksha beads, books on yoga and philosophy, Ayurvedic oils, singing bowls and woollen shawls from the hills.",
+    },
+    {
+      t: "tip",
+      kind: "avoid",
+      title: "Swimming in the Ganga",
+      text: "The beaches look inviting, but the river is cold, deep and fast, with strong currents even where the surface is calm. People drown every year. Swim only where locals say it is safe, never alone and never after dark.",
+    },
+    {
+      t: "img",
+      src: "/images/journal/rishikesh-rafting.jpg",
+      alt: "A red inflatable raft on the brown-green water of the Ganga at Rishikesh, with a guide at the back and a line of paddlers in blue helmets and red life jackets",
+      caption: "A raft on the Ganga, with the paddlers in helmets and life jackets.",
+      credit: "Pexels",
+    },
+    { t: "h", text: "When to go" },
+    {
+      t: "table",
+      caption: "Rishikesh through the year",
+      head: ["Months", "Weather", "What's on"],
+      rows: [
+        ["October to November", "Clear, pleasant days", "Rafting reopens; Diwali"],
+        ["December to February", "Cold mornings and nights, sunny days", "Quiet, good for yoga courses"],
+        ["March to April", "Warm and bright", "International Yoga Festival (9 to 15 March 2027, per the organisers); Holi"],
+        ["May to June", "Hot", "Rafting and summer crowds; Char Dham pilgrims pass through"],
+        ["July to September", "Monsoon rain", "Rafting closed; Kanwar pilgrims in Shravan; hill roads may close"],
+      ],
+    },
+    { t: "h", text: "Rishikesh with WanderMate" },
+    {
+      t: "p",
+      text: "Our [Rishikesh](/destinations/rishikesh) journeys open in 2027. **Ganga Stillness** is built around yoga, meditation and the evening aarti on a quieter stretch of the river; **Haridwar & Rishikesh Darshan** takes in Har Ki Pauri and the temples above the river; and **The Ganga, Source to Kashi** follows the river from Devprayag to the ghats of Varanasi. Read our [Rishikesh and Haridwar aarti guide](/journal/rishikesh-haridwar-ganga-aarti-guide) and our [Varanasi travel guide](/varanasi-travel-guide), and for more of India, our [Agra travel guide](/travel-guides/agra).",
+    },
+  ],
+  faqs: [
+    { q: "Why is Rishikesh called the Yoga Capital of the World?", a: "Because of its many ashrams and yoga schools, its long history as a place of retreat, and the International Yoga Festival held there each March." },
+    { q: "Is alcohol allowed in Rishikesh?", a: "Rishikesh is a holy town, and alcohol and meat are not sold in its main areas. Respect this, especially near ashrams and temples." },
+    { q: "What is the difference between Rishikesh and Haridwar?", a: "Haridwar, about 25 km downstream, is a busy pilgrimage city with the great aarti at Har Ki Pauri. Rishikesh is smaller and greener, set where the river leaves the hills, and is known for yoga, ashrams and rafting." },
+  ],
+  sources: [
+    { name: "Uttarakhand Tourism: Rishikesh", url: "https://uttarakhandtourism.gov.in/destination/rishikesh" },
+    { name: "International Yoga Festival 2027", url: "https://internationalyogafestival.org/event/international-yoga-festival-2027/" },
+    { name: "Wikipedia: Lakshman Jhula", url: "https://en.wikipedia.org/wiki/Lakshman_Jhula" },
+    { name: "The News Minute: Beatles ashram reopened to tourists", url: "https://www.thenewsminute.com/news/long-abandoned-beatles-ashram-rishikesh-reopened-tourists-36671" },
+  ],
+  destination: "rishikesh",
+  tours: ["ganga-stillness", "haridwar-rishikesh-darshan", "ganga-source-to-kashi"],
+  journal: ["rishikesh-haridwar-ganga-aarti-guide"],
+};
+
+export default guide;

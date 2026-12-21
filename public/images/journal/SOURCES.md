@@ -186,3 +186,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | braj-holi-barsana-courtyard.jpg | https://www.pexels.com/photo/3373054/ |
 | braj-holi-singers.jpg | https://www.pexels.com/photo/36184388/ |
 | braj-holi-vrindavan-temple.jpg | https://www.pexels.com/photo/16228306/ |
+| rishikesh-valley-sunset.jpg | https://www.pexels.com/photo/38044214/ |
+| rishikesh-tera-manzil-ganga.jpg | https://www.pexels.com/photo/37613726/ |
+| rishikesh-suspension-bridge.jpg | https://www.pexels.com/photo/36123978/ |
+| rishikesh-rafting.jpg | https://www.pexels.com/photo/25037184/ |
