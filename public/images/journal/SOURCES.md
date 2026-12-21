@@ -182,3 +182,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | udaipur-jag-mandir.jpg | https://www.pexels.com/photo/39077260/ |
 | udaipur-lake-palace.jpg | https://www.pexels.com/photo/33779657/ |
 | udaipur-pichola-waterfront-dusk.jpg | https://www.pexels.com/photo/33658452/ |
+| braj-holi-barsana-colour.jpg | https://www.pexels.com/photo/2635390/ |
+| braj-holi-barsana-courtyard.jpg | https://www.pexels.com/photo/3373054/ |
+| braj-holi-singers.jpg | https://www.pexels.com/photo/36184388/ |
+| braj-holi-vrindavan-temple.jpg | https://www.pexels.com/photo/16228306/ |

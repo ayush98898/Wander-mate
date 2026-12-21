@@ -17,6 +17,7 @@ import g_best_time_to_visit_varanasi from "@/content/guides/best-time-to-visit-v
 import g_bhutan_black_necked_crane_festival_2026 from "@/content/guides/bhutan-black-necked-crane-festival-2026";
 import g_bodh_gaya_mahabodhi_temple_guide from "@/content/guides/bodh-gaya-mahabodhi-temple-guide";
 import g_borobudur_temple_climb_tickets_guide from "@/content/guides/borobudur-temple-climb-tickets-guide";
+import g_braj_holi_2027_barsana_vrindavan_guide from "@/content/guides/braj-holi-2027-barsana-vrindavan-guide";
 import g_bukhara_travel_guide from "@/content/guides/bukhara-travel-guide";
 import g_buying_banarasi_silk_saree_varanasi from "@/content/guides/buying-banarasi-silk-saree-varanasi";
 import g_chhath_puja_varanasi_2026 from "@/content/guides/chhath-puja-varanasi-2026";
@@ -83,6 +84,7 @@ export const dailyPosts: Post[] = [
   g_bhutan_black_necked_crane_festival_2026,
   g_bodh_gaya_mahabodhi_temple_guide,
   g_borobudur_temple_climb_tickets_guide,
+  g_braj_holi_2027_barsana_vrindavan_guide,
   g_bukhara_travel_guide,
   g_buying_banarasi_silk_saree_varanasi,
   g_chhath_puja_varanasi_2026,
