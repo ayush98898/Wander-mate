@@ -1,0 +1,11 @@
+-- Hide the three made-up sample hotels now that the real Varanasi hotels are listed.
+--
+-- Assi Haveli, Kedar Ghat House and Riverside Palace (seeds 001 and 005) were
+-- placeholders for building the booking flow. Pausing them takes them, and the
+-- sample package that uses Riverside Palace, off every guest page; the rows stay,
+-- so past test bookings and the admin history still resolve. An admin can set a
+-- hotel back to active from Listings.
+--
+-- Preview databases only, like every file in db/seed. The test suite turns them
+-- back on in its own database, where they are the fixtures (tests/stays/global-setup.ts).
+UPDATE properties SET status = 'paused', updated_at = now() WHERE sample_data = true AND status = 'active';
