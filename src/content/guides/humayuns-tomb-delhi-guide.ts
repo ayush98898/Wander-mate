@@ -12,10 +12,10 @@ const guide: Post = {
     keywords: ["Humayun's Tomb", "Humayun's Tomb tickets", "Humayun's Tomb timings", "Humayun's Tomb history", "Sunder Nursery"],
   },
   answer:
-    "Humayun's Tomb in Delhi, completed around 1570 for the second Mughal emperor, was the first great garden tomb in India and a forerunner of the Taj Mahal. A UNESCO site since 1993, it is open sunrise to sunset with an ASI ticket. Allow two hours, add Isa Khan's tomb and Sunder Nursery next door, and come in the late afternoon light.",
+    "Humayun's Tomb in Delhi, completed around 1570 for the second Mughal emperor, was the first great garden tomb in India and a forerunner of the Taj Mahal. A UNESCO site since 1993, it is open sunrise to sunset; until 21 March 2027, entry is by an India Biennale pass. Allow two hours, add Isa Khan's tomb and Sunder Nursery next door, and come in the late afternoon light.",
   takeaways: [
     "Completed around 1570; UNESCO since 1993",
-    "Open sunrise to sunset; ASI ticket",
+    "Until 21 March 2027: India Biennale pass, not a single ticket",
     "Nearest metro: JLN Stadium",
     "Late afternoon light is best",
   ],
@@ -110,7 +110,7 @@ const guide: Post = {
     { t: "h", text: "Tickets, timings and getting there" },
     {
       t: "table",
-      caption: "Visiting Humayun's Tomb (check the ASI booking site for current fees)",
+      caption: "Visiting Humayun's Tomb (usual fees; until 21 March 2027 entry is by India Biennale pass)",
       head: ["", "Details"],
       rows: [
         ["Hours", "Sunrise to sunset, daily"],
@@ -124,8 +124,8 @@ const guide: Post = {
     {
       t: "tip",
       kind: "know",
-      title: "Buy online, carry ID",
-      text: "Tickets are sold on the ASI's online booking site and at the counter, and paying online is usually a little cheaper. Carry ID, as rates differ for Indian, SAARC and BIMSTEC, and other foreign visitors.",
+      title: "Until 21 March 2027: the Biennale pass",
+      text: "From **4 December 2026** to **21 March 2027**, the ASI has paused single-monument tickets at Humayun's Tomb and ten other Delhi monuments, including the Red Fort and Qutub Minar, for the India Biennale. Entry is by a Biennale pass instead, reported at about **₹100** for one day, with longer passes available. Normal tickets are due to resume on 22 March 2027; check the ASI site before you go.",
     },
     { t: "h", text: "Sunder Nursery and Nizamuddin" },
     {
@@ -159,7 +159,7 @@ const guide: Post = {
   faqs: [
     { q: "Who built Humayun's Tomb?", a: "It was commissioned by Humayun's senior widow, Bega Begum, and designed by the Persian architect Mirak Mirza Ghiyas and his son Sayyid Muhammad. It was completed around 1570, in the reign of Akbar." },
     { q: "What are Humayun's Tomb's timings?", a: "It is open daily from sunrise to sunset." },
-    { q: "How much is the ticket for Humayun's Tomb?", a: "About ₹35 to ₹40 for Indian visitors and about ₹550 to ₹600 for foreign visitors, with lower rates online and free entry for children under 15. Check the ASI booking site for current fees." },
+    { q: "How much is the ticket for Humayun's Tomb?", a: "Normally about ₹35 to ₹40 for Indian visitors and about ₹550 to ₹600 for foreign visitors, with free entry for children under 15. From 4 December 2026 to 21 March 2027, single tickets are paused and entry is by an India Biennale pass, reported at about ₹100 for a day. Check the ASI site for current rules." },
     { q: "Is Humayun's Tomb the inspiration for the Taj Mahal?", a: "It is widely seen as its most important forerunner: a great tomb in a charbagh garden, with a double dome and arched facades, built more than sixty years before the Taj." },
     { q: "Which metro station is nearest to Humayun's Tomb?", a: "JLN Stadium on the Violet Line, a short auto-rickshaw ride away. Hazrat Nizamuddin railway station is also close." },
   ],
