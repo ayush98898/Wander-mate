@@ -43,6 +43,7 @@ import g_kerala_backwaters_houseboat_guide from "@/content/guides/kerala-backwat
 import g_khajuraho_temples_guide from "@/content/guides/khajuraho-temples-guide";
 import g_konark_sun_temple_guide from "@/content/guides/konark-sun-temple-guide";
 import g_kyoto_autumn_leaves_guide from "@/content/guides/kyoto-autumn-leaves-guide";
+import g_kyoto_new_year_temple_bells_hatsumode_guide from "@/content/guides/kyoto-new-year-temple-bells-hatsumode-guide";
 import g_ladakh_monasteries_thiksey_hemis_alchi_guide from "@/content/guides/ladakh-monasteries-thiksey-hemis-alchi-guide";
 import g_loy_krathong_yi_peng_2026_guide from "@/content/guides/loy-krathong-yi-peng-2026-guide";
 import g_luxor_valley_of_the_kings_karnak_guide from "@/content/guides/luxor-valley-of-the-kings-karnak-guide";
@@ -110,6 +111,7 @@ export const dailyPosts: Post[] = [
   g_khajuraho_temples_guide,
   g_konark_sun_temple_guide,
   g_kyoto_autumn_leaves_guide,
+  g_kyoto_new_year_temple_bells_hatsumode_guide,
   g_ladakh_monasteries_thiksey_hemis_alchi_guide,
   g_loy_krathong_yi_peng_2026_guide,
   g_luxor_valley_of_the_kings_karnak_guide,

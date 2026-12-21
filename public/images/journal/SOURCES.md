@@ -190,3 +190,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | rishikesh-tera-manzil-ganga.jpg | https://www.pexels.com/photo/37613726/ |
 | rishikesh-suspension-bridge.jpg | https://www.pexels.com/photo/36123978/ |
 | rishikesh-rafting.jpg | https://www.pexels.com/photo/25037184/ |
+| kyoto-yasaka-snow-lanterns.jpg | https://www.pexels.com/photo/38931866/ |
+| kyoto-fushimi-inari-romon.jpg | https://www.pexels.com/photo/28298102/ |
+| kyoto-yasaka-night-lanterns.jpg | https://www.pexels.com/photo/37604147/ |
+| kyoto-fushimi-torii-umbrellas.jpg | https://www.pexels.com/photo/31376624/ |
