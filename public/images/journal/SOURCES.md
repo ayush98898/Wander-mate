@@ -216,3 +216,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | gujarat-modhera-surya-kund.jpg | https://www.pexels.com/photo/18534120/ |
 | gujarat-modhera-sun-temple-sunset.jpg | https://www.pexels.com/photo/32618706/ |
 | gujarat-adalaj-balcony.jpg | https://www.pexels.com/photo/11835215/ |
+| manali-valley-beas.jpg | https://www.pexels.com/photo/29494184/ |
+| manali-village-snow-peaks.jpg | https://www.pexels.com/photo/31776512/ |
+| manali-snow-peaks-valley.jpg | https://www.pexels.com/photo/11538476/ |
+| manali-snow-ridge.jpg | https://www.pexels.com/photo/38385122/ |
