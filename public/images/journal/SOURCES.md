@@ -224,3 +224,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | bali-tirta-empul-melukat.jpg | https://www.pexels.com/photo/18889680/ |
 | bali-ulun-danu-beratan.jpg | https://www.pexels.com/photo/4239546/ |
 | bali-jatiluwih-terraces.jpg | https://www.pexels.com/photo/34136177/ |
+| munnar-tea-estate-lake.jpg | https://www.pexels.com/photo/14730457/ |
+| munnar-tea-hill-village.jpg | https://www.pexels.com/photo/3714923/ |
+| munnar-tea-hills.jpg | https://www.pexels.com/photo/26760886/ |
+| munnar-nilgiri-tahr.jpg | https://www.pexels.com/photo/12249487/ |
+| munnar-misty-tea-slopes.jpg | https://www.pexels.com/photo/39503242/ |
