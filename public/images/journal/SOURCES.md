@@ -209,3 +209,6 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | vatican-st-peters-dome-sunset.jpg | https://www.pexels.com/photo/14094443/ |
 | vatican-via-conciliazione.jpg | https://www.pexels.com/photo/3906604/ |
 | vatican-st-peters-square-aerial.jpg | https://www.pexels.com/photo/35674659/ |
+| amritsar-golden-temple-dusk.jpg | https://www.pexels.com/photo/28905554/ |
+| amritsar-golden-temple-night-crowd.jpg | https://www.pexels.com/photo/11578849/ |
+| amritsar-golden-temple-aerial-dusk.jpg | https://www.pexels.com/photo/16100415/ |

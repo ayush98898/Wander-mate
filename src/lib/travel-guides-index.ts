@@ -6,6 +6,7 @@
 
 import type { TravelGuide } from "@/lib/travel-guides";
 import t_agra from "@/content/travel-guides/agra";
+import t_amritsar from "@/content/travel-guides/amritsar";
 import t_delhi from "@/content/travel-guides/delhi";
 import t_goa from "@/content/travel-guides/goa";
 import t_jaipur from "@/content/travel-guides/jaipur";
@@ -15,6 +16,7 @@ import t_udaipur from "@/content/travel-guides/udaipur";
 
 export const travelGuideFiles: TravelGuide[] = [
   t_agra,
+  t_amritsar,
   t_delhi,
   t_goa,
   t_jaipur,
