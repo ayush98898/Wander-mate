@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { InstagramIcon, WhatsAppIcon } from "@/components/site/icons";
 import { Btn } from "@/components/site/ui";
-import { site, whatsappLink } from "@/lib/content";
+import { legalEntity, site, whatsappLink } from "@/lib/content";
 import { journeyHref, journeys } from "@/lib/journeys";
 
 export function Footer() {
@@ -79,13 +79,23 @@ export function Footer() {
                 </a>
               </li>
               <li className="text-bone/55">Varanasi, Uttar Pradesh, India</li>
+              <li>
+                <Link href="/contact" className="hover:text-ochre-lit">
+                  Contact us
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
       </div>
 
       <div className="wrap flex flex-col gap-2 border-t border-bone/12 py-6 text-bone/45 sm:flex-row sm:justify-between">
-        <p className="label">© {new Date().getFullYear()} WanderMate</p>
+        <div className="space-y-1">
+          <p className="label">© {new Date().getFullYear()} {legalEntity.name}</p>
+          <p className="text-xs leading-relaxed">
+            GSTIN {legalEntity.gstin} · Principal place of business: {legalEntity.address}
+          </p>
+        </div>
         <p className="label flex gap-6">
           <Link href="/privacy" className="hover:text-bone">
             Privacy

@@ -17,6 +17,15 @@ export const site = {
   coordinates: "25.3176° N · 82.9739° E",
 };
 
+/** The business behind WanderMate, as registered for GST. Shown in the footer, on the contact page and on every invoice. */
+export const legalEntity = {
+  name: "WanderMate Journeys LLP",
+  gstin: "09AAFFW6659L1ZB",
+  registration: "Uttar Pradesh, regular registration from 6 October 2026",
+  stateCode: "09",
+  address: "1st Floor, 23, Meera Nagar Colony, Chitaipur, Kanchanpur, Varanasi, Uttar Pradesh 221106, India",
+};
+
 export function whatsappLink(message: string) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
@@ -26,6 +35,8 @@ export const nav = [
   { href: "/journeys", label: "Journeys", image: "/images/hero-ghats.jpg" },
   { href: "/experiences", label: "Experiences", image: "/images/aarti-night.jpg" },
   { href: "/packages/banaras-unfiltered", label: "Solo Series", image: "/images/holi.jpg" },
+  // WanderMate Stays joins the menu only once it is switched on (NEXT_PUBLIC_STAYS_ENABLED=1).
+  ...(process.env.NEXT_PUBLIC_STAYS_ENABLED === "1" ? [{ href: "/stays", label: "Stays", image: "/images/ghats-evening.jpg" }] : []),
   { href: "/journal", label: "Journal", image: "/images/priest-river.jpg" },
   { href: "/travel-guides", label: "Travel guides", image: "/images/journal/jaipur-hawa-mahal-facade.jpg" },
   { href: "/about", label: "About", image: "/images/group.jpg" },
