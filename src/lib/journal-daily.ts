@@ -68,6 +68,7 @@ import g_thanjavur_brihadeeswarar_temple_guide from "@/content/guides/thanjavur-
 import g_theyyam_season_north_kerala_guide from "@/content/guides/theyyam-season-north-kerala-guide";
 import g_tigers_nest_hike_paro_taktsang_guide from "@/content/guides/tigers-nest-hike-paro-taktsang-guide";
 import g_tihar_nepal_2026_guide from "@/content/guides/tihar-nepal-2026-guide";
+import g_tirta_empul_bali_water_temples_guide from "@/content/guides/tirta-empul-bali-water-temples-guide";
 import g_varanasi_dos_and_donts_first_time from "@/content/guides/varanasi-dos-and-donts-first-time";
 import g_varanasi_ghats_guide from "@/content/guides/varanasi-ghats-guide";
 import g_varanasi_in_winter from "@/content/guides/varanasi-in-winter";
@@ -139,6 +140,7 @@ export const dailyPosts: Post[] = [
   g_theyyam_season_north_kerala_guide,
   g_tigers_nest_hike_paro_taktsang_guide,
   g_tihar_nepal_2026_guide,
+  g_tirta_empul_bali_water_temples_guide,
   g_varanasi_dos_and_donts_first_time,
   g_varanasi_ghats_guide,
   g_varanasi_in_winter,

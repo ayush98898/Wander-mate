@@ -220,3 +220,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | manali-village-snow-peaks.jpg | https://www.pexels.com/photo/31776512/ |
 | manali-snow-peaks-valley.jpg | https://www.pexels.com/photo/11538476/ |
 | manali-snow-ridge.jpg | https://www.pexels.com/photo/38385122/ |
+| bali-tirta-empul-spouts.jpg | https://www.pexels.com/photo/2166608/ |
+| bali-tirta-empul-melukat.jpg | https://www.pexels.com/photo/18889680/ |
+| bali-ulun-danu-beratan.jpg | https://www.pexels.com/photo/4239546/ |
+| bali-jatiluwih-terraces.jpg | https://www.pexels.com/photo/34136177/ |
