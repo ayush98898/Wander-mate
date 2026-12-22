@@ -205,3 +205,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | delhi-india-gate-night.jpg | https://www.pexels.com/photo/19927020/ |
 | delhi-qutub-minar-twilight.jpg | https://www.pexels.com/photo/30473805/ |
 | delhi-lotus-temple.jpg | https://www.pexels.com/photo/22481654/ |
+| vatican-spiral-staircase.jpg | https://www.pexels.com/photo/14002848/ |
+| vatican-st-peters-dome-sunset.jpg | https://www.pexels.com/photo/14094443/ |
+| vatican-via-conciliazione.jpg | https://www.pexels.com/photo/3906604/ |
+| vatican-st-peters-square-aerial.jpg | https://www.pexels.com/photo/35674659/ |
