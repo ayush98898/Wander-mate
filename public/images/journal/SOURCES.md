@@ -212,3 +212,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | amritsar-golden-temple-dusk.jpg | https://www.pexels.com/photo/28905554/ |
 | amritsar-golden-temple-night-crowd.jpg | https://www.pexels.com/photo/11578849/ |
 | amritsar-golden-temple-aerial-dusk.jpg | https://www.pexels.com/photo/16100415/ |
+| gujarat-adalaj-stepwell-interior.jpg | https://www.pexels.com/photo/32874843/ |
+| gujarat-modhera-surya-kund.jpg | https://www.pexels.com/photo/18534120/ |
+| gujarat-modhera-sun-temple-sunset.jpg | https://www.pexels.com/photo/32618706/ |
+| gujarat-adalaj-balcony.jpg | https://www.pexels.com/photo/11835215/ |

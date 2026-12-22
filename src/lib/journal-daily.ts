@@ -9,6 +9,7 @@
 
 import type { Post } from "@/lib/journal";
 import g_acropolis_tickets_athens_guide from "@/content/guides/acropolis-tickets-athens-guide";
+import g_adalaj_stepwell_modhera_sun_temple_guide from "@/content/guides/adalaj-stepwell-modhera-sun-temple-guide";
 import g_ajanta_ellora_caves_guide from "@/content/guides/ajanta-ellora-caves-guide";
 import g_amber_fort_jaipur_guide from "@/content/guides/amber-fort-jaipur-guide";
 import g_angkor_wat_sunrise_tickets_guide from "@/content/guides/angkor-wat-sunrise-tickets-guide";
@@ -79,6 +80,7 @@ import g_where_to_stay_in_varanasi from "@/content/guides/where-to-stay-in-varan
 
 export const dailyPosts: Post[] = [
   g_acropolis_tickets_athens_guide,
+  g_adalaj_stepwell_modhera_sun_temple_guide,
   g_ajanta_ellora_caves_guide,
   g_amber_fort_jaipur_guide,
   g_angkor_wat_sunrise_tickets_guide,
