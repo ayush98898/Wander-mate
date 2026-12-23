@@ -249,3 +249,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | mahabalipuram-shore-temple-nandi.jpg | https://www.pexels.com/photo/24246717/ |
 | mahabalipuram-olakkannesvara.jpg | https://www.pexels.com/photo/29089028/ |
 | mahabalipuram-lighthouse.jpg | https://www.pexels.com/photo/12087952/ |
+| jaisalmer-patwon-haveli.jpg | https://www.pexels.com/photo/19195921/ |
+| jaisalmer-gadisar-lake.jpg | https://www.pexels.com/photo/16105585/ |
+| jaisalmer-dunes-camel-cart.jpg | https://www.pexels.com/photo/12041147/ |
+| jaisalmer-dunes-camel-rider.jpg | https://www.pexels.com/photo/37415419/ |
+| jaisalmer-fort-city.jpg | https://www.pexels.com/photo/17374445/ |
