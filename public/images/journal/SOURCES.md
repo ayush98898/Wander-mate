@@ -240,3 +240,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | cappadocia-balloons-snow.jpg | https://www.pexels.com/photo/15081056/ |
 | cappadocia-fairy-chimneys-snow.jpg | https://www.pexels.com/photo/15167460/ |
 | cappadocia-rock-cut-church.jpg | https://www.pexels.com/photo/39481738/ |
+| jodhpur-blue-city-aerial.jpg | https://www.pexels.com/photo/4578632/ |
+| jodhpur-mehrangarh-arches.jpg | https://www.pexels.com/photo/5949483/ |
+| jodhpur-jaswant-thada.jpg | https://www.pexels.com/photo/19195938/ |
+| jodhpur-clock-tower.jpg | https://www.pexels.com/photo/17842409/ |
+| jodhpur-umaid-bhawan.jpg | https://www.pexels.com/photo/16014503/ |
