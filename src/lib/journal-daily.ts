@@ -53,6 +53,7 @@ import g_machu_picchu_tickets_circuits_guide from "@/content/guides/machu-picchu
 import g_manikarnika_ghat_what_to_know from "@/content/guides/manikarnika-ghat-what-to-know";
 import g_marrakech_to_merzouga_sahara_guide from "@/content/guides/marrakech-to-merzouga-sahara-guide";
 import g_meteora_monasteries_visiting_guide from "@/content/guides/meteora-monasteries-visiting-guide";
+import g_mukteswar_temple_old_bhubaneswar_guide from "@/content/guides/mukteswar-temple-old-bhubaneswar-guide";
 import g_old_delhi_red_fort_jama_masjid_guide from "@/content/guides/old-delhi-red-fort-jama-masjid-guide";
 import g_pashupatinath_boudhanath_kathmandu_guide from "@/content/guides/pashupatinath-boudhanath-kathmandu-guide";
 import g_petra_tickets_jordan_pass_guide from "@/content/guides/petra-tickets-jordan-pass-guide";
@@ -125,6 +126,7 @@ export const dailyPosts: Post[] = [
   g_manikarnika_ghat_what_to_know,
   g_marrakech_to_merzouga_sahara_guide,
   g_meteora_monasteries_visiting_guide,
+  g_mukteswar_temple_old_bhubaneswar_guide,
   g_old_delhi_red_fort_jama_masjid_guide,
   g_pashupatinath_boudhanath_kathmandu_guide,
   g_petra_tickets_jordan_pass_guide,

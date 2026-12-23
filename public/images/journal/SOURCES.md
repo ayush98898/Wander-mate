@@ -229,3 +229,6 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | munnar-tea-hills.jpg | https://www.pexels.com/photo/26760886/ |
 | munnar-nilgiri-tahr.jpg | https://www.pexels.com/photo/12249487/ |
 | munnar-misty-tea-slopes.jpg | https://www.pexels.com/photo/39503242/ |
+| bhubaneswar-mukteswar-tank.jpg | https://www.pexels.com/photo/19843355/ |
+| bhubaneswar-mukteswar-carving.jpg | https://www.pexels.com/photo/19843364/ |
+| bhubaneswar-mukteswar-group.jpg | https://www.pexels.com/photo/19843349/ |
