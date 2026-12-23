@@ -51,6 +51,7 @@ import g_ladakh_monasteries_thiksey_hemis_alchi_guide from "@/content/guides/lad
 import g_loy_krathong_yi_peng_2026_guide from "@/content/guides/loy-krathong-yi-peng-2026-guide";
 import g_luxor_valley_of_the_kings_karnak_guide from "@/content/guides/luxor-valley-of-the-kings-karnak-guide";
 import g_machu_picchu_tickets_circuits_guide from "@/content/guides/machu-picchu-tickets-circuits-guide";
+import g_mahabalipuram_shore_temple_arjunas_penance_guide from "@/content/guides/mahabalipuram-shore-temple-arjunas-penance-guide";
 import g_manikarnika_ghat_what_to_know from "@/content/guides/manikarnika-ghat-what-to-know";
 import g_marrakech_to_merzouga_sahara_guide from "@/content/guides/marrakech-to-merzouga-sahara-guide";
 import g_meteora_monasteries_visiting_guide from "@/content/guides/meteora-monasteries-visiting-guide";
@@ -125,6 +126,7 @@ export const dailyPosts: Post[] = [
   g_loy_krathong_yi_peng_2026_guide,
   g_luxor_valley_of_the_kings_karnak_guide,
   g_machu_picchu_tickets_circuits_guide,
+  g_mahabalipuram_shore_temple_arjunas_penance_guide,
   g_manikarnika_ghat_what_to_know,
   g_marrakech_to_merzouga_sahara_guide,
   g_meteora_monasteries_visiting_guide,

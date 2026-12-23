@@ -245,3 +245,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | jodhpur-jaswant-thada.jpg | https://www.pexels.com/photo/19195938/ |
 | jodhpur-clock-tower.jpg | https://www.pexels.com/photo/17842409/ |
 | jodhpur-umaid-bhawan.jpg | https://www.pexels.com/photo/16014503/ |
+| mahabalipuram-shore-temple.jpg | https://www.pexels.com/photo/7365978/ |
+| mahabalipuram-shore-temple-nandi.jpg | https://www.pexels.com/photo/24246717/ |
+| mahabalipuram-olakkannesvara.jpg | https://www.pexels.com/photo/29089028/ |
+| mahabalipuram-lighthouse.jpg | https://www.pexels.com/photo/12087952/ |
