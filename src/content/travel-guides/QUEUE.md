@@ -20,7 +20,7 @@ Where WanderMate has a destination, use it (`destination`, and `tours` from its 
 | 8 | amritsar | Amritsar | Punjab | amritsar ✓ 2026-12-22 |
 | 9 | manali | Manali | Himachal Pradesh | ✓ 2026-12-22 |
 | 10 | munnar | Munnar | Kerala | kerala ✓ 2026-12-22 |
-| 11 | alleppey | Alleppey (Alappuzha) | Kerala | kerala |
+| 11 | alleppey | Alleppey (Alappuzha) | Kerala | kerala ✓ 2026-12-23 |
 | 12 | jodhpur | Jodhpur | Rajasthan | rajputana |
 | 13 | jaisalmer | Jaisalmer | Rajasthan | rajputana |
 | 14 | hampi | Hampi | Karnataka | hampi |

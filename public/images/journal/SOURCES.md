@@ -232,3 +232,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | bhubaneswar-mukteswar-tank.jpg | https://www.pexels.com/photo/19843355/ |
 | bhubaneswar-mukteswar-carving.jpg | https://www.pexels.com/photo/19843364/ |
 | bhubaneswar-mukteswar-group.jpg | https://www.pexels.com/photo/19843349/ |
+| alleppey-houseboat-vembanad.jpg | https://www.pexels.com/photo/7023173/ |
+| alleppey-houseboat-palms.jpg | https://www.pexels.com/photo/37646931/ |
+| alleppey-houseboat-sunset.jpg | https://www.pexels.com/photo/14568458/ |
+| alleppey-houseboats-lake.jpg | https://www.pexels.com/photo/38555085/ |
