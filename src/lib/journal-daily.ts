@@ -21,6 +21,7 @@ import g_borobudur_temple_climb_tickets_guide from "@/content/guides/borobudur-t
 import g_braj_holi_2027_barsana_vrindavan_guide from "@/content/guides/braj-holi-2027-barsana-vrindavan-guide";
 import g_bukhara_travel_guide from "@/content/guides/bukhara-travel-guide";
 import g_buying_banarasi_silk_saree_varanasi from "@/content/guides/buying-banarasi-silk-saree-varanasi";
+import g_cappadocia_balloons_goreme_rock_churches_guide from "@/content/guides/cappadocia-balloons-goreme-rock-churches-guide";
 import g_chhath_puja_varanasi_2026 from "@/content/guides/chhath-puja-varanasi-2026";
 import g_colosseum_tickets_rome_guide from "@/content/guides/colosseum-tickets-rome-guide";
 import g_cusco_travel_guide from "@/content/guides/cusco-travel-guide";
@@ -94,6 +95,7 @@ export const dailyPosts: Post[] = [
   g_braj_holi_2027_barsana_vrindavan_guide,
   g_bukhara_travel_guide,
   g_buying_banarasi_silk_saree_varanasi,
+  g_cappadocia_balloons_goreme_rock_churches_guide,
   g_chhath_puja_varanasi_2026,
   g_colosseum_tickets_rome_guide,
   g_cusco_travel_guide,

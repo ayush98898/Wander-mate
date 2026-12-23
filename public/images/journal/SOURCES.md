@@ -236,3 +236,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | alleppey-houseboat-palms.jpg | https://www.pexels.com/photo/37646931/ |
 | alleppey-houseboat-sunset.jpg | https://www.pexels.com/photo/14568458/ |
 | alleppey-houseboats-lake.jpg | https://www.pexels.com/photo/38555085/ |
+| cappadocia-balloons-valley.jpg | https://www.pexels.com/photo/14527222/ |
+| cappadocia-balloons-snow.jpg | https://www.pexels.com/photo/15081056/ |
+| cappadocia-fairy-chimneys-snow.jpg | https://www.pexels.com/photo/15167460/ |
+| cappadocia-rock-cut-church.jpg | https://www.pexels.com/photo/39481738/ |
