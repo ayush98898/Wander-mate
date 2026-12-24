@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -10,21 +10,36 @@ export type LuxSlide = { src: string; alt: string; place: string; position?: str
 
 const SLIDE_MS = 7000;
 
+export type LuxFilm = { src: string; poster: string; place: string; alt: string };
+
+// Film only on wide screens: phones keep the lighter photo slideshow.
+const wide = {
+  subscribe: (cb: () => void) => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    mq.addEventListener("change", cb);
+    return () => mq.removeEventListener("change", cb);
+  },
+  get: () => window.matchMedia("(min-width: 768px)").matches,
+  server: () => false,
+};
+
 /**
  * Full-screen hero: photographs crossfade with a slow push-in, numbered progress
  * bars show where you are, and on scroll the photo drifts down while the words fade.
  * Reduced motion: one still photograph, no drift, no fade.
  */
-export function LuxHero({ slides, children }: { slides: LuxSlide[]; children: ReactNode }) {
+export function LuxHero({ slides, film, children }: { slides: LuxSlide[]; film?: LuxFilm; children: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  const isWide = useSyncExternalStore(wide.subscribe, wide.get, wide.server);
+  const showFilm = Boolean(film) && isWide;
   const [i, setI] = useState(0);
 
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || showFilm) return;
     const t = setInterval(() => setI((n) => (n + 1) % slides.length), SLIDE_MS);
     return () => clearInterval(t);
-  }, [reduce, slides.length]);
+  }, [reduce, showFilm, slides.length]);
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const photoY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "16%"]);
@@ -53,13 +68,30 @@ export function LuxHero({ slides, children }: { slides: LuxSlide[]; children: Re
             />
           </div>
         ))}
+        {showFilm && film ? (
+          <video
+            className="absolute inset-0 h-full w-full object-cover"
+            src={film.src}
+            poster={film.poster}
+            autoPlay={!reduce}
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label={film.alt}
+          />
+        ) : null}
       </motion.div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/15 to-black/70" />
 
       <motion.div style={{ y: wordsY, opacity: fade }}>{children}</motion.div>
 
-      {/* Slide index and progress: desktop only */}
-      <div className="wrap absolute inset-x-0 bottom-8 z-10 hidden items-end justify-between md:flex">
+      {showFilm && film ? (
+        <p className="label absolute right-10 bottom-8 z-10 hidden text-bone/75 md:block">{film.place}</p>
+      ) : null}
+
+      {/* Slide index and progress: desktop only, when there is no film */}
+      <div className={cn("wrap absolute inset-x-0 bottom-8 z-10 hidden items-end justify-between", !showFilm && "md:flex")}>
         <ol className="flex gap-3" aria-label="Photographs">
           {slides.map((s, n) => (
             <li key={s.src}>

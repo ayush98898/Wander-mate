@@ -194,7 +194,7 @@ export default function Home() {
   return (
     <>
       {/* ---------- 1 · Hero ---------- */}
-      <LuxHero slides={slides}>
+      <LuxHero slides={slides} film={{ src: "/videos/taj-sunrise.mp4", poster: "/videos/taj-sunrise-poster.jpg", place: "Sunrise near the Taj Mahal, Agra", alt: "The sun rising over the domes and minarets of Agra" }}>
         <div className="wrap flex min-h-[88svh] flex-col items-center justify-end pt-28 pb-14 text-center md:min-h-svh md:justify-center md:pb-28">
           <Rise>
             <p className="label text-bone/80">India · The world</p>
