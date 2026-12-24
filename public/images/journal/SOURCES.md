@@ -254,3 +254,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | jaisalmer-dunes-camel-cart.jpg | https://www.pexels.com/photo/12041147/ |
 | jaisalmer-dunes-camel-rider.jpg | https://www.pexels.com/photo/37415419/ |
 | jaisalmer-fort-city.jpg | https://www.pexels.com/photo/17374445/ |
+| abu-simbel-ramesses-colossi.jpg | https://www.pexels.com/photo/4102994/ |
+| abu-simbel-great-temple-palm.jpg | https://www.pexels.com/photo/32719426/ |
+| abu-simbel-statues-sky.jpg | https://www.pexels.com/photo/30468560/ |
+| abu-simbel-reliefs.jpg | https://www.pexels.com/photo/32719422/ |
