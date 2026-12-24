@@ -2,17 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { CinematicList, type CinematicItem } from "@/components/site/cinematic-list";
-import { DestinationExplorer } from "@/components/site/destination-explorer";
 import { HeroSlides, type Slide } from "@/components/site/hero-slides";
-import { HeroSearch } from "@/components/site/hero-search";
 import { Reveal } from "@/components/site/reveal";
-import { Reviews } from "@/components/site/reviews";
 import { SplitHeading } from "@/components/site/split-heading";
-import { Btn, Eyebrow } from "@/components/site/ui";
-import { site, team, whatsappLink } from "@/lib/content";
+import { Btn } from "@/components/site/ui";
+import { site, team, testimonials } from "@/lib/content";
 import { getDestination } from "@/lib/destinations";
-import { livePosts, readTime } from "@/lib/journal";
+import { livePosts } from "@/lib/journal";
 import { pageMeta } from "@/lib/seo";
 import { liveTravelGuides } from "@/lib/travel-guides";
 
@@ -29,296 +25,207 @@ const slides: Slide[] = [
   { src: "/images/journal/darbhanga-ghat.jpg", alt: "The sandstone palace above Darbhanga Ghat, Varanasi, with boats below", place: "Darbhanga Ghat, Kashi", position: "50% 40%" },
   { src: "/images/golden-boats.jpg", alt: "Wooden boats on the Ganga in golden morning light", place: "Morning on the Ganga, Kashi" },
   { src: "/images/hero-ghats.jpg", alt: "The ghats of Varanasi from above, boats gathered on the Ganga", place: "The ghats of Kashi" },
-  { src: "/images/destinations/agra.jpg", alt: "The Taj Mahal seen through an arch", place: "The Taj Mahal, Agra · on request", position: "50% 55%" },
-  { src: "/images/destinations/jordan.jpg", alt: "The Treasury at Petra, carved into rose-red rock", place: "Petra, Jordan · on request", position: "50% 40%" },
 ];
 
-/** Kashi journeys that run now, in the order we recommend them (past festival dates left out). */
-const kashiTrips = ["banaras-unfiltered", "kashi-premium", "kashi-in-four-days", "kashi-luxury", "spiritual-triangle"]
-  .map((slug) => getDestination("kashi")?.trips.find((t) => t.slug === slug))
-  .filter((t) => t !== undefined);
-
-/** Living traditions: five, led by Kashi. */
-const traditions: CinematicItem[] = [
-  { slug: "aarti", title: "The Ganga Aarti", kicker: "Varanasi", time: "India", duration: "Ritual", image: "/images/premium/stock/band-aarti-fan.jpg", href: "/journal/the-ganga-aarti-explained" },
-  { slug: "langar", title: "Seva in the langar", kicker: "Amritsar", time: "India", duration: "Tradition", image: "/images/destinations/amritsar.jpg", href: "/journal/langar-the-kitchen-that-feeds-everyone" },
-  { slug: "tshechu", title: "Masked dances of the Tshechu", kicker: "Paro", time: "Bhutan", duration: "Festival", image: "/images/destinations/bhutan.jpg", href: "/destinations/bhutan" },
-  { slug: "tea", title: "The tea ceremony", kicker: "Kyoto", time: "Japan", duration: "Ritual", image: "/images/destinations/kyoto.jpg", href: "/destinations/kyoto" },
-  { slug: "inti-raymi", title: "Inti Raymi, the festival of the sun", kicker: "Cusco", time: "Peru", duration: "Festival", image: "/images/destinations/peru.jpg", href: "/destinations/peru" },
+/** Three Kashi journeys, shown as photographs: the ones most people book. */
+const kashiPicks: { slug: string; image: string; alt: string; position?: string }[] = [
+  { slug: "banaras-unfiltered", image: "/images/sunrise-boats.jpg", alt: "Boats on the Ganga at sunrise" },
+  { slug: "kashi-premium", image: "/images/golden-boats.jpg", alt: "Wooden boats on the Ganga in golden light" },
+  { slug: "kashi-in-four-days", image: "/images/premium/stock/day1-aarti-priest.jpg", alt: "A priest at the Ganga Aarti", position: "50% 30%" },
 ];
+const kashi = getDestination("kashi");
+const kashiCards = kashiPicks
+  .map((p) => ({ ...p, trip: kashi?.trips.find((t) => t.slug === p.slug) }))
+  .filter((c) => c.trip !== undefined);
+
+/** Beyond Kashi: four places, photograph and name only. */
+const beyond = ["braj", "rajputana", "kyoto", "jordan"]
+  .map((slug) => getDestination(slug))
+  .filter((d) => d !== undefined);
+
+const quote = testimonials[0];
 
 export default function Home() {
   const stories = livePosts()
     .filter((p) => p.index !== false)
     .slice(0, 3);
-  const guides = liveTravelGuides().slice(0, 5);
+  const guides = liveTravelGuides().slice(0, 3);
+  const reads = [
+    { href: "/varanasi-travel-guide", image: "/images/hero-ghats.jpg", alt: "The ghats of Varanasi from above", title: "Varanasi travel guide", position: undefined as string | undefined },
+    ...stories.map((p) => ({ href: `/journal/${p.slug}`, image: p.image, alt: p.imageAlt, title: p.title, position: p.imagePosition })),
+    ...guides.map((g) => ({ href: `/travel-guides/${g.slug}`, image: g.image, alt: g.imageAlt, title: `${g.name} travel guide`, position: g.imagePosition })),
+  ].slice(0, 4);
+
   return (
     <>
-      {/* ---------- Hero ---------- */}
+      {/* ---------- 1 · Hero: the photograph does the talking ---------- */}
       <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-ink text-bone">
         <HeroSlides slides={slides} />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/35 to-black/45" />
-
-        <div className="wrap pt-36 pb-8 md:pb-12">
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/20 to-black/40" />
+        <div className="wrap pt-36 pb-16 md:pb-20">
           <SplitHeading as="h1" onLoad delay={0.2} className="display text-[clamp(4rem,13.5vw,15rem)] leading-[0.82]">
             Feel the <em>centuries.</em>
           </SplitHeading>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-bone/85 md:text-xl">
-            WanderMate is a heritage travel company from Varanasi: private and small-group tours of Kashi&apos;s ghats, temples
-            and the Ganga Aarti, and cultural journeys across India and the world, with the people who keep them alive.
-          </p>
-          <div className="mt-10">
-            <HeroSearch />
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- Begin in Kashi ---------- */}
-      <section id="kashi" className="scroll-mt-20 py-24 md:py-32">
-        <div className="wrap grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <Reveal className="lg:col-span-7">
-            <Link href="/journeys/kashi-premium" className="group relative block aspect-[4/3] overflow-hidden bg-ink">
-              <Image
-                src="/images/golden-boats.jpg"
-                alt="Wooden boats on the Ganga in golden morning light"
-                fill
-                sizes="(min-width:1024px) 55vw, 100vw"
-                className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-expo)] group-hover:scale-[1.04]"
-              />
-              <span className="label absolute bottom-5 left-5 bg-bone px-3 py-2 text-ink">Travelling now · Kashi</span>
-            </Link>
-          </Reveal>
-          <Reveal delay={0.1} className="lg:col-span-5">
-            <Eyebrow className="text-ochre">Where we began · Travelling now</Eyebrow>
-            <h2 className="display mt-6 text-5xl md:text-7xl">
-              Begin in <em>Kashi</em>
-            </h2>
-            <p className="mt-6 text-lg leading-relaxed text-ink-2">
-              WanderMate was born on the ghats of Varanasi, and it is where we travel every day. Our most popular
-              journey, <strong className="font-normal text-ink">WanderMate Premium</strong>, is two nights in the
-              world&rsquo;s oldest living city: a heritage stay, a private boat, a seat beside the Ganga Aarti and three
-              food walks.
-            </p>
-            <ul className="mt-8 grid grid-cols-3 border-t border-ink/15 pt-6">
-              {[
-                ["3", "days, hour by hour"],
-                ["3", "food walks"],
-                ["24/7", "WhatsApp support"],
-              ].map(([n, l]) => (
-                <li key={l}>
-                  <p className="display text-4xl text-ochre">{n}</p>
-                  <p className="mt-1 text-sm text-smoke">{l}</p>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Btn href="/journeys/kashi-premium">See the full journey</Btn>
-              <Btn
-                href={whatsappLink("Namaste WanderMate! I'd like to book WanderMate Premium (2N3D) in Varanasi.")}
-                variant="line"
-              >
-                Request it
-              </Btn>
-            </div>
-          </Reveal>
-        </div>
-
-        <div className="wrap mt-20">
-          <div className="flex flex-col justify-between gap-4 border-b border-ink/15 pb-4 sm:flex-row sm:items-end">
-            <h3 className="display text-3xl md:text-4xl">
-              Every way to see <em>Kashi</em>
-            </h3>
-            <Link href="/varanasi-travel-guide" className="label ul text-smoke">
-              Read our Varanasi travel guide
-            </Link>
-          </div>
-          <ol>
-            {kashiTrips.map((t) => (
-              <li key={t.slug} className="border-b border-ink/15">
-                <Link
-                  href={t.href ?? "/destinations/kashi"}
-                  className="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-2 py-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)_11rem_10rem]"
-                >
-                  <span className="display text-3xl leading-tight">
-                    <span className="ul">{t.name}</span>
-                  </span>
-                  <span className="label text-smoke md:order-3">
-                    {t.format} · {t.duration}
-                  </span>
-                  <span className="col-span-2 text-sm leading-relaxed text-smoke md:order-2 md:col-span-1">{t.summary}</span>
-                  <span className="label text-ochre md:order-4 md:text-right">{t.price ? `From ${t.price}` : "Priced on request"}</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ---------- Reviews ---------- */}
-      <section className="border-t border-ink/12 py-24 md:py-32">
-        <div className="wrap mb-14 grid gap-8 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-7">
-            <h2 className="display max-w-[22ch] text-3xl leading-[1.1] md:text-5xl">
-              We are from Kashi. We travel <em>with</em> its people, not past them.
-            </h2>
-          </div>
-          <div className="md:col-span-5 md:text-right">
-            <p className="display text-6xl md:text-7xl">
-              {site.rating.score} <span className="text-ochre">★</span>
-            </p>
-            <p className="label mt-3 text-smoke">From {site.rating.count} traveller reviews</p>
-          </div>
-        </div>
-        <Reviews />
-      </section>
-
-      {/* ---------- Traditions of the world ---------- */}
-      <section className="bg-ink pt-24 text-bone md:pt-32">
-        <div className="wrap flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <Eyebrow className="text-bone/55">Living traditions</Eyebrow>
-            <SplitHeading className="display mt-6 text-5xl md:text-7xl">
-              Rituals the world <em>still keeps.</em>
-            </SplitHeading>
-          </div>
-          <Btn href="/journal" variant="line-light">
-            Read the Journal
-          </Btn>
-        </div>
-        <CinematicList items={traditions} />
-      </section>
-
-      {/* ---------- Destinations ---------- */}
-      <section id="destinations" className="scroll-mt-20 border-t border-ink/12 py-24 md:py-32">
-        <div className="wrap">
-          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <Eyebrow className="text-smoke">
-                Destinations
-              </Eyebrow>
-              <SplitHeading className="display mt-6 text-5xl md:text-7xl">
-                Where the stories <em>live.</em>
-              </SplitHeading>
-            </div>
-            <Btn href="/destinations" variant="line">
-              All destinations
+          <p className="mt-6 text-lg text-bone/85 md:text-xl">Varanasi, with the people who keep it alive.</p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Btn href="#kashi" variant="light">
+              Explore Kashi
+            </Btn>
+            <Btn href="/plan" variant="line-light">
+              Plan a journey
             </Btn>
           </div>
-          <DestinationExplorer limit={8} />
         </div>
       </section>
 
-      {/* ---------- Read before you go ---------- */}
-      <section className="py-24 md:py-32">
+      {/* ---------- 2 · Begin in Kashi: three journeys as photographs ---------- */}
+      <section id="kashi" className="scroll-mt-20 py-24 md:py-32">
         <div className="wrap">
-          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <SplitHeading className="display text-5xl md:text-7xl">
-                Read before <em>you go.</em>
-              </SplitHeading>
-            </div>
-            <Link href="/journal" className="label ul text-smoke">
-              All Journal stories
+          <div className="mb-12 flex items-end justify-between gap-6">
+            <SplitHeading className="display text-5xl md:text-7xl">
+              Begin in <em>Kashi</em>
+            </SplitHeading>
+            <Link href="/destinations/kashi" className="label ul shrink-0 text-smoke">
+              All Kashi journeys
             </Link>
           </div>
-          <ul className="grid gap-x-8 gap-y-14 md:grid-cols-3">
-            {stories.map((p, i) => (
-              <Reveal key={p.slug} delay={i * 0.08}>
+          <ul className="grid gap-6 md:grid-cols-3">
+            {kashiCards.map((c, i) => (
+              <Reveal key={c.slug} delay={i * 0.08}>
                 <li>
-                  <Link href={`/journal/${p.slug}`} className="group block">
+                  <Link href={c.trip!.href ?? "/destinations/kashi"} className="group block">
                     <div className="relative aspect-[4/5] overflow-hidden bg-ink">
                       <Image
-                        src={p.image}
-                        alt={p.imageAlt}
+                        src={c.image}
+                        alt={c.alt}
                         fill
                         sizes="(min-width:768px) 31vw, 100vw"
-                        style={{ objectPosition: p.imagePosition }}
+                        style={{ objectPosition: c.position }}
                         className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-expo)] group-hover:scale-[1.04]"
                       />
                     </div>
-                    <p className="label mt-5 text-smoke">
-                      <span className="text-ochre">{p.category}</span> · {p.place} · {readTime(p)}
-                    </p>
-                    <h3 className="display mt-3 text-[2rem] leading-[1.06]">
-                      <span className="ul">{p.title}</span>
+                    <div className="mt-5 flex items-baseline justify-between gap-4">
+                      <h3 className="display text-3xl">
+                        <span className="ul">{c.trip!.name}</span>
+                      </h3>
+                      <span className="label shrink-0 text-ochre">{c.trip!.price ? `From ${c.trip!.price}` : "On request"}</span>
+                    </div>
+                    <p className="label mt-2 text-smoke">{c.trip!.duration}</p>
+                  </Link>
+                </li>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------- 3 · One voice, over the river ---------- */}
+      <section className="relative isolate overflow-hidden bg-ink py-32 text-bone md:py-48">
+        <Image
+          src="/images/fog-boats.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-black/45" />
+        <figure className="wrap max-w-4xl text-center">
+          <p className="display text-5xl md:text-6xl">
+            {site.rating.score} <span className="text-ochre-lit">★</span>
+          </p>
+          <p className="label mt-3 text-bone/60">{site.rating.count} traveller reviews</p>
+          <blockquote className="display mt-12 text-3xl leading-[1.15] text-balance md:text-5xl">
+            &ldquo;{quote.quote.split(". ")[0].replace(/\.$/, "")}.&rdquo;
+          </blockquote>
+          <figcaption className="label mt-8 text-bone/60">
+            {quote.name} · {quote.place}
+          </figcaption>
+        </figure>
+      </section>
+
+      {/* ---------- 4 · Beyond Kashi: four photographs ---------- */}
+      <section className="py-24 md:py-32">
+        <div className="wrap">
+          <div className="mb-12 flex items-end justify-between gap-6">
+            <SplitHeading className="display text-5xl md:text-7xl">
+              Beyond <em>Kashi</em>
+            </SplitHeading>
+            <Link href="/destinations" className="label ul shrink-0 text-smoke">
+              All destinations
+            </Link>
+          </div>
+          <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+            {beyond.map((d, i) => (
+              <Reveal key={d!.slug} delay={i * 0.06}>
+                <li>
+                  <Link href={`/destinations/${d!.slug}`} className="group relative block aspect-[3/4] overflow-hidden bg-ink">
+                    <Image
+                      src={d!.image ?? "/images/hero-ghats.jpg"}
+                      alt={d!.name}
+                      fill
+                      sizes="(min-width:1024px) 24vw, 48vw"
+                      className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-expo)] group-hover:scale-[1.05]"
+                    />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5 pt-16">
+                      <span className="display block text-3xl leading-tight text-bone">{d!.name}</span>
+                    </span>
+                  </Link>
+                </li>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------- 5 · Read before you go ---------- */}
+      <section className="border-t border-ink/12 py-24 md:py-32">
+        <div className="wrap">
+          <div className="mb-12 flex items-end justify-between gap-6">
+            <SplitHeading className="display text-5xl md:text-7xl">
+              Read before <em>you go</em>
+            </SplitHeading>
+            <Link href="/journal" className="label ul shrink-0 text-smoke">
+              Journal
+            </Link>
+          </div>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+            {reads.map((r, i) => (
+              <Reveal key={r.href} delay={i * 0.06}>
+                <li>
+                  <Link href={r.href} className="group block">
+                    <div className="relative aspect-[4/5] overflow-hidden bg-ink">
+                      <Image
+                        src={r.image}
+                        alt={r.alt}
+                        fill
+                        sizes="(min-width:1024px) 24vw, 48vw"
+                        style={{ objectPosition: r.position }}
+                        className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-expo)] group-hover:scale-[1.04]"
+                      />
+                    </div>
+                    <h3 className="display mt-4 text-2xl leading-tight md:text-[1.7rem]">
+                      <span className="ul">{r.title}</span>
                     </h3>
                   </Link>
                 </li>
               </Reveal>
             ))}
           </ul>
-
-          {guides.length ? (
-            <div className="mt-24">
-              <div className="flex flex-col justify-between gap-4 border-b border-ink/15 pb-4 sm:flex-row sm:items-end">
-                <h3 className="display text-3xl md:text-4xl">
-                  India travel <em>guides</em>
-                </h3>
-                <Link href="/travel-guides" className="label ul text-smoke">
-                  All travel guides
-                </Link>
-              </div>
-              <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-6">
-                <li>
-                  <Link href="/varanasi-travel-guide" className="group block">
-                    <div className="relative aspect-square overflow-hidden bg-ink">
-                      <Image
-                        src="/images/hero-ghats.jpg"
-                        alt="The ghats of Varanasi from above"
-                        fill
-                        sizes="(min-width:1024px) 15vw, 45vw"
-                        className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-expo)] group-hover:scale-[1.05]"
-                      />
-                    </div>
-                    <p className="display mt-3 text-2xl leading-tight">
-                      <span className="ul">Varanasi</span>
-                    </p>
-                    <p className="label mt-1 text-ochre">Our home city</p>
-                  </Link>
-                </li>
-                {guides.map((g) => (
-                  <li key={g.slug}>
-                    <Link href={`/travel-guides/${g.slug}`} className="group block">
-                      <div className="relative aspect-square overflow-hidden bg-ink">
-                        <Image
-                          src={g.image}
-                          alt={g.imageAlt}
-                          fill
-                          sizes="(min-width:1024px) 15vw, 45vw"
-                          style={{ objectPosition: g.imagePosition }}
-                          className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-expo)] group-hover:scale-[1.05]"
-                        />
-                      </div>
-                      <p className="display mt-3 text-2xl leading-tight">
-                        <span className="ul">{g.name}</span>
-                      </p>
-                      <p className="label mt-1 text-smoke">{g.state}</p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
         </div>
       </section>
 
-      {/* ---------- People ---------- */}
+      {/* ---------- 6 · The people ---------- */}
       <section className="bg-paper py-24 md:py-32">
         <div className="wrap">
-          <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <Eyebrow className="text-smoke">
-                The people
-              </Eyebrow>
-              <SplitHeading className="display mt-6 text-5xl md:text-7xl">
-                The people behind <em>WanderMate.</em>
-              </SplitHeading>
-            </div>
-            <Btn href="/about" variant="line">
+          <div className="mb-12 flex items-end justify-between gap-6">
+            <SplitHeading className="display text-5xl md:text-7xl">
+              The people behind <em>WanderMate</em>
+            </SplitHeading>
+            <Link href="/about" className="label ul shrink-0 text-smoke">
               About us
-            </Btn>
+            </Link>
           </div>
-          <div className="grid gap-10 md:grid-cols-3">
+          <div className="grid grid-cols-3 gap-4 sm:gap-8">
             {team.map((m, i) => (
               <Reveal key={m.name} delay={i * 0.08}>
                 <div className="relative aspect-[4/5] overflow-hidden bg-stone">
@@ -326,13 +233,13 @@ export default function Home() {
                     src={m.image}
                     alt={`${m.name}, ${m.role}`}
                     fill
-                    sizes="(min-width:768px) 30vw, 100vw"
+                    sizes="(min-width:768px) 30vw, 33vw"
                     className="object-cover grayscale transition-[filter] duration-700 hover:grayscale-0"
                     style={{ objectPosition: m.position }}
                   />
                 </div>
-                <h3 className="display mt-5 text-3xl">{m.name}</h3>
-                <p className="label mt-2 text-smoke">{m.role}</p>
+                <h3 className="display mt-4 text-xl sm:text-3xl">{m.name}</h3>
+                <p className="label mt-1 text-smoke max-sm:hidden">{m.role}</p>
               </Reveal>
             ))}
           </div>
