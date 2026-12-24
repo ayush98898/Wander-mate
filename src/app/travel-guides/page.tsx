@@ -7,7 +7,7 @@ import { liveTravelGuides } from "@/lib/travel-guides";
 export const metadata = pageMeta({
   title: "India Travel Guides: Cities, Temples and Heritage",
   description:
-    "Complete travel guides to India's great places, from Varanasi and Jaipur onwards: best time, how many days, how to reach, where to stay, top sights and food.",
+    "Complete travel guides to India's great places, from Jaipur and Agra to Kerala and Ladakh: best time, how many days, how to reach, where to stay, top sights and food.",
   path: "/travel-guides",
 });
 

@@ -60,7 +60,7 @@ export default function DestinationsPage() {
         label={`Destinations · ${india.length} in India · ${beyond.length} beyond`}
         title={
           <>
-            From Kashi, <em>outward.</em>
+            India and <em>the world.</em>
           </>
         }
         intro="We open a place only when we have local people there we trust. Kashi is home; the rest open in waves, and journeys beyond India are planned privately on request."

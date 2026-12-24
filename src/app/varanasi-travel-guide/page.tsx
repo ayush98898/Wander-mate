@@ -115,8 +115,7 @@ export default function VaranasiGuidePage() {
           <h1 className="display mt-6 max-w-5xl text-[clamp(3rem,8vw,7rem)] leading-[0.95]">Varanasi travel guide</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-bone/85">
             Varanasi, also called Kashi and Banaras, is one of the oldest living cities in the world, on the west bank of the
-            Ganga in Uttar Pradesh. Here is what to know before you go, answered by {site.name}, a heritage travel company
-            based in the city.
+            Ganga in Uttar Pradesh. Here is what to know before you go, answered by {site.name}, a heritage travel company.
           </p>
         </div>
       </section>

@@ -12,13 +12,12 @@ import { packages } from "@/lib/packages";
 const tours = packages.map((p) => `${p.name} (${p.length})`);
 const abroad = destinations.filter((d) => d.slug !== "kashi").length;
 
-export const brandSummary = `${site.name} is a heritage and cultural travel company based in Varanasi (Kashi), Uttar Pradesh, India, founded by Ayush Singh, Ritesh Singh and Vineet. Its own team runs private and small-group tours in Varanasi, and it plans heritage journeys across India and abroad on request.`;
+export const brandSummary = `${site.name} is a luxury heritage and cultural travel company in India, founded by Ayush Singh, Ritesh Singh and Vineet. Its travel designers create private and small-group journeys across India and the world.`;
 
 export const brandFacts: [string, string][] = [
   ["What", "Heritage and cultural travel company"],
-  ["Based in", "Bhelupur, Varanasi, Uttar Pradesh, India"],
   ["Founded by", "Ayush Singh, Ritesh Singh and Vineet"],
-  ["Runs", "Private and small-group tours in Varanasi"],
+  ["Designs", "Private and small-group journeys across India and the world"],
   ["Languages", "English and Hindi"],
   ["Contact", `WhatsApp ${site.phoneDisplay} · ${site.email}`],
 ];
@@ -26,11 +25,7 @@ export const brandFacts: [string, string][] = [
 export const brandFaqs: { q: string; a: string }[] = [
   { q: "What is WanderMate?", a: brandSummary },
   {
-    q: "Where is WanderMate based?",
-    a: `In Varanasi. The office is at ${site.address}. The founders and team are from Varanasi and run its tours in the city themselves.`,
-  },
-  {
-    q: "What Varanasi tours does WanderMate offer?",
+    q: "What tours does WanderMate offer?",
     a: `Tours: ${tours.join("; ")}. Experiences that can be added to any journey: ${experiences.map((e) => e.title).join(", ")}. It also designs tailor-made private itineraries.`,
   },
   {
@@ -39,10 +34,10 @@ export const brandFaqs: { q: string; a: string }[] = [
   },
   {
     q: "How do I book a tour with WanderMate?",
-    a: `Message WanderMate on WhatsApp at ${site.phoneDisplay}, email ${site.email}, or send the form at ${site.url}/plan. A planner usually replies within two hours.`,
+    a: `Message WanderMate on WhatsApp at ${site.phoneDisplay}, email ${site.email}, or send the form at ${site.url}/plan. A travel designer usually replies within two hours.`,
   },
   {
-    q: "Does WanderMate organise trips outside Varanasi?",
-    a: `Yes. Outside Varanasi it plans private heritage journeys on request with trusted local partners, across ${abroad} destinations in India and abroad, from Amritsar and Agra to Kyoto, Petra, Angkor and Machu Picchu.`,
+    q: "Where does WanderMate travel?",
+    a: `Across ${abroad + 1} destinations in India and abroad, from Varanasi, Agra and Amritsar to Kyoto, Petra, Angkor and Machu Picchu. Each private journey is designed with trusted local partners.`,
   },
 ];

@@ -1,14 +1,15 @@
 import Link from "next/link";
 
+import { HideOnHome } from "@/components/site/hide-on-home";
 import { InstagramIcon, WhatsAppIcon } from "@/components/site/icons";
 import { Btn } from "@/components/site/ui";
 import { site, whatsappLink } from "@/lib/content";
-import { journeyHref, journeys } from "@/lib/journeys";
 
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-ink text-bone">
-      <div className="wrap pt-20 md:pt-28">
+      <div className="wrap pt-14 md:pt-20">
+        <HideOnHome>
         <div className="grid gap-10 border-b border-bone/12 pb-16 md:grid-cols-[1.4fr_1fr] md:items-end">
           <p className="display max-w-3xl text-5xl md:text-7xl">
             Every journey begins with <em>a conversation.</em>
@@ -22,15 +23,27 @@ export function Footer() {
             </Btn>
           </div>
         </div>
+        </HideOnHome>
 
         <div className="grid gap-10 py-14 text-sm sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <p className="label text-bone/45">Journeys</p>
-            <ul className="mt-5 space-y-2.5">
-              {journeys.slice(0, 5).map((j) => (
-                <li key={j.slug}>
-                  <Link href={journeyHref(j)} className="ul">
-                    {j.name}
+            <p className="label text-bone/45">Destinations</p>
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5">
+              {[
+                ["rajputana", "Rajasthan"],
+                ["kerala", "Kerala"],
+                ["ladakh", "Ladakh"],
+                ["kashi", "Varanasi"],
+                ["agra", "Agra"],
+                ["kyoto", "Kyoto"],
+                ["jordan", "Petra"],
+                ["java-bali", "Bali"],
+                ["cambodia", "Angkor"],
+                ["egypt", "Egypt"],
+              ].map(([slug, label]) => (
+                <li key={slug}>
+                  <Link href={`/destinations/${slug}`} className="ul">
+                    {label}
                   </Link>
                 </li>
               ))}
@@ -40,8 +53,8 @@ export function Footer() {
             <p className="label text-bone/45">Discover</p>
             <ul className="mt-5 space-y-2.5">
               {[
-                ["/varanasi-travel-guide", "Varanasi travel guide"],
-                ["/travel-guides", "India travel guides"],
+                ["/journeys", "All journeys"],
+                ["/travel-guides", "Travel guides"],
                 ["/experiences", "Experiences"],
                 ["/journal", "Journal"],
                 ["/about", "About WanderMate"],
@@ -78,7 +91,6 @@ export function Footer() {
                   <InstagramIcon className="size-4" /> {site.instagramHandle}
                 </a>
               </li>
-              <li className="text-bone/55">Varanasi, Uttar Pradesh, India</li>
             </ul>
           </div>
         </div>

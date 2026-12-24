@@ -21,7 +21,7 @@ export function WhatsAppFab() {
       href={whatsappLink("Namaste WanderMate! I'd like to plan a journey.")}
       target="_blank"
       rel="noreferrer"
-      aria-label="Chat with a Kashi companion on WhatsApp"
+      aria-label="Chat with a travel designer on WhatsApp"
       tabIndex={show ? 0 : -1}
       aria-hidden={!show}
       className={cn(

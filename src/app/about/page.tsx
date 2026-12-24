@@ -6,13 +6,13 @@ import { Reveal } from "@/components/site/reveal";
 import { SplitHeading } from "@/components/site/split-heading";
 import { Btn, Eyebrow } from "@/components/site/ui";
 import { brandFacts, brandFaqs } from "@/lib/brand";
-import { approach, site, team, whyKashi } from "@/lib/content";
+import { approach, site, team } from "@/lib/content";
 import { abs, breadcrumbs, JsonLd, ORG_ID, pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "About WanderMate — Heritage Travel from Varanasi",
+  title: "About WanderMate — Luxury Heritage Journeys",
   description:
-    "WanderMate was founded in Varanasi by Ayush Singh, Ritesh Singh and Vineet — heritage journeys led by local people, with modern comfort.",
+    "WanderMate was founded by Ayush Singh, Ritesh Singh and Vineet: tailor-made heritage journeys across India and the world, designed by our travel designers.",
   path: "/about",
 });
 
@@ -33,7 +33,6 @@ export default function AboutPage() {
               description: m.bio,
               image: abs(m.image),
               worksFor: { "@id": ORG_ID },
-              homeLocation: { "@type": "Place", name: "Varanasi, India" },
             })),
           },
           {
@@ -63,36 +62,21 @@ export default function AboutPage() {
             </Eyebrow>
             <SplitHeading className="display mt-8 text-4xl leading-[1.02] md:text-6xl">
               Travelling is more than visiting a destination. It&apos;s immersing yourself in the
-              stories, the culture and the energy of <em>a city.</em>
+              stories, the culture and the energy of <em>a place.</em>
             </SplitHeading>
           </div>
           <Reveal className="space-y-5 text-lg leading-relaxed text-ink-2 md:col-span-4 md:col-start-9 md:self-end">
             <p>
               WanderMate was built on a shared passion for exploration and a deep appreciation for
-              the heritage of Varanasi. Founded by Ayush Singh, an IIT Delhi alumnus, alongside
+              the heritage of India and the world. Founded by Ayush Singh, an IIT Delhi alumnus, alongside
               co-founders Ritesh Singh and Vineet, the team bridges traditional local knowledge and
               modern convenience.
             </p>
             <p>
-              Our mission is singular: remarkable, tailor-made journeys through the heart of
-              Varanasi for families, couples and private groups from across the globe.
+              Our mission is singular: remarkable, tailor-made journeys across India and the world
+              for families, couples and private groups.
             </p>
           </Reveal>
-        </div>
-      </section>
-
-      <section className="bg-ink py-24 text-bone md:py-32">
-        <div className="wrap">
-          <Eyebrow index="02" className="text-bone/55">
-            Why Kashi
-          </Eyebrow>
-          <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-20">
-            {whyKashi.map((p, i) => (
-              <Reveal key={i} delay={i * 0.08}>
-                <p className="display text-3xl leading-[1.15] md:text-4xl">{p}</p>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 

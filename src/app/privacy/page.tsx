@@ -21,7 +21,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          WanderMate is a heritage and cultural travel company based in Varanasi, India. We plan and run journeys in Varanasi and plan private
+          WanderMate is a heritage and cultural travel company in India. We design private and small-group
           journeys across India and abroad. In this policy, &ldquo;we&rdquo; and &ldquo;us&rdquo; mean WanderMate, and &ldquo;you&rdquo;
           means anyone who visits {site.url.replace("https://", "")}, contacts us or travels with us.
         </p>

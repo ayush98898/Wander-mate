@@ -268,7 +268,7 @@ export default async function TravelGuidePage({ params }: { params: Promise<{ sl
             <section aria-label="About this guide" className="mt-16 max-w-[68ch] border-y border-ink/15 py-8">
               <p className="label text-ochre">About this guide</p>
               <p className="mt-3 leading-relaxed text-ink-2">
-                Written by the {site.name} team in Varanasi, a heritage travel company. We check facts against official and published
+                Written by the {site.name} team, a heritage travel company. We check facts against official and published
                 sources, listed below, and revise guides when timings, prices or dates change. Last updated {formatDate(g.updated ?? g.published)}.
               </p>
               <p className="mt-3 text-sm text-smoke">

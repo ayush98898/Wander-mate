@@ -110,11 +110,11 @@ export function Header() {
             <Link
               href="/plan"
               className={cn(
-                "hidden min-h-11 items-center rounded-full px-5 text-[0.9rem] font-medium transition-colors md:inline-flex",
-                solid ? "bg-ink text-bone hover:bg-ochre" : "bg-bone text-ink hover:bg-ochre-lit",
+                "label hidden min-h-11 items-center px-5 transition-colors md:inline-flex",
+                solid ? "bg-ink text-bone hover:bg-gold" : "bg-bone text-ink hover:bg-gold hover:text-bone",
               )}
             >
-              Plan a trip
+              Plan your journey
             </Link>
             <button
               ref={menuBtn}
@@ -197,7 +197,7 @@ export function Header() {
                 </div>
                 <div className="grid gap-6 text-sm sm:grid-cols-2">
                   <div>
-                    <p className="label text-bone/50">Talk to a Kashi companion</p>
+                    <p className="label text-bone/50">Talk to a travel designer</p>
                     <a
                       href={whatsappLink("Namaste WanderMate! I'd like to plan a journey.")}
                       target="_blank"

@@ -175,7 +175,7 @@ export const experiences: Experience[] = [
 export const approach = [
   {
     title: "A conversation first",
-    body: "Message us on WhatsApp. A Kashi companion listens to what you want to see, feel and focus on — usually replying within two hours.",
+    body: "Message us on WhatsApp. A travel designer listens to what you want to see, feel and focus on — usually replying within two hours.",
   },
   {
     title: "Designed around you",

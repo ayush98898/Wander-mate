@@ -28,7 +28,7 @@ export function GET() {
     <title>The WanderMate Journal</title>
     <link>${abs("/journal")}</link>
     <atom:link href="${abs("/journal/feed.xml")}" rel="self" type="application/rss+xml" />
-    <description>Heritage, rituals and festivals from Varanasi and the world, by WanderMate.</description>
+    <description>Heritage, rituals and festivals from India and the world, by WanderMate.</description>
     <language>en-IN</language>
 ${items}
   </channel>
