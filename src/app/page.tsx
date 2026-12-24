@@ -1,4 +1,4 @@
-import { BedDouble, Car, Compass, Headset, Search } from "lucide-react";
+import { BedDouble, Car, Compass, Headset } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Fragment } from "react";
@@ -10,10 +10,11 @@ import { JourneyDesigner } from "@/components/site/lux/journey-designer";
 import { SeasonalEdit, type Season } from "@/components/site/lux/seasonal-edit";
 import { LuxHero, MaskLines, type LuxSlide } from "@/components/site/lux/lux-hero";
 import { PinnedJourneys, type JourneyItem } from "@/components/site/lux/pinned-journeys";
+import { SearchButton } from "@/components/site/search";
 import { ScrollRevealImage } from "@/components/site/lux/scroll-reveal-image";
 import { MoreLink, SectionHead } from "@/components/site/lux/section-head";
 import { site, testimonials, whatsappLink } from "@/lib/content";
-import { allTrips, beyond, festivals, getDestination, india, type TripWithPlace, tripHref } from "@/lib/destinations";
+import { allTrips, festivals, getDestination, type TripWithPlace, tripHref } from "@/lib/destinations";
 import { livePosts, readTime } from "@/lib/journal";
 import { pageMeta } from "@/lib/seo";
 import { liveTravelGuides } from "@/lib/travel-guides";
@@ -185,39 +186,15 @@ export default function Home() {
 
           {/* Desktop: a discreet search */}
           <Rise delay={0.8} className="mt-12 hidden w-full max-w-2xl md:block">
-            <form action="/journeys" method="get" className="flex items-stretch border border-bone/40 bg-black/25 backdrop-blur-md">
-              <label className="flex flex-1 items-center gap-3 px-5">
-                <Search className="size-4 shrink-0 text-bone/70" aria-hidden />
-                <span className="sr-only">Where would you like to go?</span>
-                <select name="dest" defaultValue="" className="h-14 w-full cursor-pointer bg-transparent text-[0.95rem] text-bone outline-none [&>*]:text-ink">
-                  <option value="">Where would you like to go?</option>
-                  <optgroup label="India">
-                    {india.map((d) => (
-                      <option key={d.slug} value={d.slug}>
-                        {nameOf(d.slug, d.name)}
-                      </option>
-                    ))}
-                  </optgroup>
-                  <optgroup label="The world">
-                    {beyond.map((d) => (
-                      <option key={d.slug} value={d.slug}>
-                        {d.name}
-                      </option>
-                    ))}
-                  </optgroup>
-                </select>
-              </label>
-              <button type="submit" className="label cursor-pointer bg-bone px-8 text-ink transition-colors duration-300 hover:bg-gold hover:text-bone">
-                Explore
-              </button>
-            </form>
+            <SearchButton variant="bar" className="mx-auto max-w-2xl" />
             <Link href="/plan" className="label mt-6 inline-flex min-h-11 items-center border-b border-bone/50 pb-1 text-bone/90 hover:border-gold hover:text-bone">
               Speak to a travel designer
             </Link>
           </Rise>
 
-          {/* Phone: two clear actions */}
+          {/* Phone: search, then two clear actions */}
           <Rise delay={0.7} className="mt-9 grid w-full gap-3 md:hidden">
+            <SearchButton variant="bar" className="h-12 max-w-none md:h-12" />
             <Link href="/journeys" className="label flex h-12 items-center justify-center bg-bone text-ink">
               Explore journeys
             </Link>

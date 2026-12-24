@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { InstagramIcon, WhatsAppIcon } from "@/components/site/icons";
+import { SearchButton } from "@/components/site/search";
 import { nav, site, whatsappLink } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -100,7 +101,8 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1 md:gap-3">
+            <SearchButton />
             <a
               href={whatsappLink("Namaste WanderMate! I'd like to plan a journey.")}
               target="_blank"

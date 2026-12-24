@@ -20,7 +20,7 @@ export default function TravelGuidesPage() {
       href: "/varanasi-travel-guide",
       name: "Varanasi",
       state: "Uttar Pradesh",
-      line: "Kashi, the city of the Ganga: the ghats, the Aarti, the temples and the lanes, from our home city.",
+      line: "Kashi, the city of the Ganga: the ghats, the Aarti, the temples and the lanes.",
       image: "/images/hero-ghats.jpg",
       alt: "The ghats of Varanasi along the Ganga with boats on the river",
       position: undefined as string | undefined,
