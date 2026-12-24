@@ -1,7 +1,13 @@
 # Video sources
 
-Free to use under the [Pexels licence](https://www.pexels.com/license/). Trimmed and re-encoded for the web.
+Free to use under the [Pexels licence](https://www.pexels.com/license/). Cut together, colour graded and re-encoded for the web.
 
-| File | Source |
+journeys-film.mp4 and journeys-film-poster.jpg are a montage of:
+
+| Shot | Source |
 | --- | --- |
-| taj-sunrise.mp4, taj-sunrise-poster.jpg | https://www.pexels.com/video/majestic-sunrise-over-historic-taj-mahal-33588459/ |
+| Sunrise over Agra | https://www.pexels.com/video/33588459/ |
+| Pangong Lake, Ladakh | https://www.pexels.com/video/17982168/ |
+| Kinkaku-ji, Kyoto | https://www.pexels.com/video/5854336/ |
+| Ganga Aarti, Varanasi | https://www.pexels.com/video/19164360/ |
+| The ghats of Varanasi at night | https://www.pexels.com/video/34190524/ |
