@@ -125,7 +125,7 @@ export default function VaranasiGuidePage() {
         <div className="wrap">
           <Reveal>
             <h2 className="display text-4xl md:text-6xl">
-              Varanasi <em>at a glance</em>
+              Varanasi at a glance
             </h2>
             <dl className="mt-10 grid gap-px bg-ink/15 sm:grid-cols-2 lg:grid-cols-3">
               {AT_A_GLANCE.map(([k, v]) => (
@@ -143,7 +143,7 @@ export default function VaranasiGuidePage() {
       <section className="py-20 md:py-28">
         <div className="wrap">
           <h2 className="display text-4xl md:text-6xl">
-            Your questions, <em>answered</em>
+            Your questions, answered
           </h2>
           <div className="mt-12 divide-y divide-ink/15 border-y border-ink/15">
             {answers.map(({ q, a, post }) => (
@@ -166,7 +166,7 @@ export default function VaranasiGuidePage() {
       <section className="bg-ink py-20 text-bone md:py-28">
         <div className="wrap">
           <h2 className="display text-4xl md:text-6xl">
-            Varanasi tours with <em>{site.name}</em>
+            Varanasi tours with {site.name}
           </h2>
           <p className="mt-6 max-w-2xl text-bone/75">
             Our own team runs these journeys in Varanasi, with local guides, boatmen and priests we have known for years.
@@ -193,7 +193,7 @@ export default function VaranasiGuidePage() {
         <section className="py-20 md:py-28">
           <div className="wrap">
             <h2 className="display text-4xl md:text-6xl">
-              More from <em>Kashi</em>
+              More from Kashi
             </h2>
             <ul className="mt-10 grid gap-x-12 gap-y-6 md:grid-cols-2">
               {more.map((p: Post) => (

@@ -60,7 +60,7 @@ export default function DestinationsPage() {
         label={`Destinations · ${india.length} in India · ${beyond.length} beyond`}
         title={
           <>
-            India and <em>the world.</em>
+            India and the world.
           </>
         }
         intro="We open a place only when we have local people there we trust. Kashi is home; the rest open in waves, and journeys beyond India are planned privately on request."
@@ -83,7 +83,7 @@ export default function DestinationsPage() {
             </Eyebrow>
             <p className="display mt-6 max-w-3xl text-4xl leading-[1.05] md:text-5xl">
               Where India&apos;s stories travelled: the Ramayana in Sri Lanka and Java, the Buddha in
-              Nepal and Bhutan, Shiva and Vishnu at <em>Angkor.</em>
+              Nepal and Bhutan, Shiva and Vishnu at Angkor.
             </p>
             <div className="mt-12 border-t border-ink/15">
               {beyond.map((d, i) => (
@@ -96,7 +96,7 @@ export default function DestinationsPage() {
             <div>
               <Eyebrow className="text-bone/55">Somewhere not listed?</Eyebrow>
               <p className="display mt-5 max-w-2xl text-4xl md:text-6xl">
-                Tell us where, and how you want to <em>feel.</em>
+                Tell us where, and how you want to feel.
               </p>
             </div>
             <Btn href="/plan" variant="light">

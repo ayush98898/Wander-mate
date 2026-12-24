@@ -19,7 +19,7 @@ export function HeritageStore({ shelf, tone = "dark" }: { shelf: Shelf; tone?: "
           <div>
             <p className={cn("label", dark ? "text-ochre-lit" : "text-ochre")}>The Heritage Store</p>
             <h2 className="display mt-6 text-5xl leading-[1] md:text-7xl">
-              Take <em>{shelf.place}</em> home
+              Take {shelf.place} home
             </h2>
           </div>
           <p className={cn("max-w-sm", dark ? "text-bone/70" : "text-smoke")}>
@@ -67,7 +67,7 @@ export function HeritageStore({ shelf, tone = "dark" }: { shelf: Shelf; tone?: "
 
         <Reveal className={cn("mt-14 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center", dark ? "text-bone" : "")}>
           <p className={cn("display text-3xl md:text-4xl", dark ? "text-bone/90" : "")}>
-            Every piece has a maker, and a <em>story.</em>
+            Every piece has a maker, and a story.
           </p>
           <a
             href={store.url}

@@ -129,7 +129,7 @@ function EditorialList({ places }: { places: Place[] }) {
                   >
                     {p.name}
                   </span>
-                  <span aria-hidden className="display absolute top-full left-0 block text-6xl leading-[1] text-gold italic lg:text-7xl">
+                  <span aria-hidden className="display absolute top-full left-0 block text-6xl leading-[1] text-gold lg:text-7xl">
                     {p.name}
                   </span>
                 </motion.span>

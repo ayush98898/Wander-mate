@@ -151,11 +151,11 @@ export default async function JourneyPage({ params }: { params: Promise<{ slug: 
             <h2 className="display mt-6 text-5xl md:text-7xl">
               {isSolo ? (
                 <>
-                  Three days. <em>Thousands of years.</em>
+                  Three days. Thousands of years.
                 </>
               ) : (
                 <>
-                  How it <em>might unfold.</em>
+                  How it might unfold.
                 </>
               )}
             </h2>
@@ -168,7 +168,7 @@ export default async function JourneyPage({ params }: { params: Promise<{ slug: 
                   <Reveal className="md:col-span-5">
                     <div className="relative aspect-[4/5] overflow-hidden md:sticky md:top-24">
                       <Image src={d.image} alt="" fill sizes="(min-width:768px) 40vw, 100vw" className="object-cover" />
-                      <span className="display absolute bottom-4 left-5 text-8xl text-bone/90 italic">{i + 1}</span>
+                      <span className="display absolute bottom-4 left-5 text-8xl text-bone/90">{i + 1}</span>
                     </div>
                   </Reveal>
                   <div className="md:col-span-6 md:col-start-7">
@@ -208,7 +208,7 @@ export default async function JourneyPage({ params }: { params: Promise<{ slug: 
                 Where you&apos;ll stay
               </Eyebrow>
               <h2 className="display mt-6 text-5xl md:text-7xl">
-                Dev Residency <em>or similar.</em>
+                Dev Residency or similar.
               </h2>
               <div className="mt-14 grid gap-10 md:grid-cols-3">
                 {hotels.map((h, i) => (
@@ -231,7 +231,7 @@ export default async function JourneyPage({ params }: { params: Promise<{ slug: 
                   Included
                 </Eyebrow>
                 <h2 className="display mt-6 text-5xl md:text-7xl">
-                  Everything included. <em>Nothing hidden.</em>
+                  Everything included. Nothing hidden.
                 </h2>
                 <ul className="mt-12 grid gap-x-10 sm:grid-cols-2">
                   {inclusions.map((inc) => (
@@ -289,7 +289,7 @@ export default async function JourneyPage({ params }: { params: Promise<{ slug: 
         <section className="bg-paper py-24 md:py-32">
           <div className="wrap flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
             <p className="display max-w-3xl text-5xl md:text-7xl">
-              Make it <em>yours.</em>
+              Make it yours.
             </p>
             <Btn href={planHref}>Plan this journey</Btn>
           </div>

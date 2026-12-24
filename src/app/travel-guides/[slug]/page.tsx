@@ -171,7 +171,7 @@ export default async function TravelGuidePage({ params }: { params: Promise<{ sl
             {/* ---------- Highlights ---------- */}
             <section aria-labelledby="highlights" className="mt-14 max-w-[68ch]">
               <h2 id="highlights" className="display scroll-mt-28 text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.1]">
-                {g.name} <em>highlights</em>
+                {g.name} highlights
               </h2>
               <p className="mt-3 text-ink-2">The moments not to miss.</p>
               <ul className="mt-6 grid gap-x-8 border-t border-ink/15 sm:grid-cols-2">
@@ -189,7 +189,7 @@ export default async function TravelGuidePage({ params }: { params: Promise<{ sl
             {/* ---------- Top 10 places ---------- */}
             <section aria-labelledby="top-places" className="mt-16">
               <h2 id="top-places" className="display max-w-[68ch] scroll-mt-28 text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.1]">
-                Top {g.topPlaces.length} places to visit in <em>{g.name}</em>
+                Top {g.topPlaces.length} places to visit in {g.name}
               </h2>
               <ol className="mt-8 border-t border-ink/15">
                 {g.topPlaces.map((t, i) => (
@@ -228,7 +228,7 @@ export default async function TravelGuidePage({ params }: { params: Promise<{ sl
             {/* ---------- Quick answers ---------- */}
             <section aria-labelledby="quick-answers" className="mt-14 max-w-[68ch]">
               <h2 id="quick-answers" className="display scroll-mt-28 text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.1]">
-                Quick <em>answers</em>
+                Quick answers
               </h2>
               <dl className="mt-6 border-t border-ink/15">
                 {g.questions.map((f) => (
@@ -252,7 +252,7 @@ export default async function TravelGuidePage({ params }: { params: Promise<{ sl
             {g.faqs?.length ? (
               <section aria-labelledby="faqs" className="mt-16 max-w-[68ch] border-t border-ink/15 pt-12">
                 <h2 id="faqs" className="display scroll-mt-28 text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.1]">
-                  More questions people <em>ask</em>
+                  More questions people ask
                 </h2>
                 <dl className="mt-8">
                   {g.faqs.map((f) => (
@@ -303,7 +303,7 @@ export default async function TravelGuidePage({ params }: { params: Promise<{ sl
               <div>
                 <p className="label text-bone/55">Travel with {site.name}</p>
                 <h2 className="display mt-4 text-4xl md:text-5xl">
-                  Journeys to <em>{dest?.name ?? g.name}</em>
+                  Journeys to {dest?.name ?? g.name}
                 </h2>
                 <ul className="mt-8 divide-y divide-bone/15 border-y border-bone/15">
                   {tours.map((t) => (

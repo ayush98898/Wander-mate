@@ -49,7 +49,7 @@ export default function AboutPage() {
         label="About WanderMate"
         title={
           <>
-            Local roots, <em>modern ease.</em>
+            Local roots, modern ease.
           </>
         }
       />
@@ -62,7 +62,7 @@ export default function AboutPage() {
             </Eyebrow>
             <SplitHeading className="display mt-8 text-4xl leading-[1.02] md:text-6xl">
               Travelling is more than visiting a destination. It&apos;s immersing yourself in the
-              stories, the culture and the energy of <em>a place.</em>
+              stories, the culture and the energy of a place.
             </SplitHeading>
           </div>
           <Reveal className="space-y-5 text-lg leading-relaxed text-ink-2 md:col-span-4 md:col-start-9 md:self-end">
@@ -86,7 +86,7 @@ export default function AboutPage() {
             The people
           </Eyebrow>
           <h2 className="display mt-6 text-5xl md:text-7xl">
-            Meet the <em>team.</em>
+            Meet the team.
           </h2>
           <div className="mt-16 space-y-20">
             {team.map((m, i) => (
@@ -144,7 +144,7 @@ export default function AboutPage() {
             In brief
           </Eyebrow>
           <h2 className="display mt-6 text-5xl md:text-7xl">
-            WanderMate <em>in brief</em>
+            WanderMate in brief
           </h2>
           <dl className="mt-12 grid gap-px bg-ink/15 sm:grid-cols-2 lg:grid-cols-3">
             {brandFacts.map(([k, v]) => (

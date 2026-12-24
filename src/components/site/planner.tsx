@@ -190,7 +190,7 @@ export function Planner({ initial = {} }: { initial?: PlannerInitial }) {
                         const on = feels.includes(f.id);
                         return (
                           <button key={f.id} type="button" aria-pressed={on} onClick={() => setFeels(toggle(feels, f.id))} className={choice(on)}>
-                            <span className="font-display text-2xl italic">{f.label}</span>
+                            <span className="font-display text-2xl">{f.label}</span>
                           </button>
                         );
                       })}

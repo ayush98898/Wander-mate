@@ -39,15 +39,14 @@ export async function ogImage({
   /** Small caps line above the title, e.g. "Varanasi · 3 nights · 4 days". */
   kicker: string;
   title: string;
-  /** Optional last words of the title, set in italic. */
+  /** Optional last words of the title (kept as a separate span so it can wrap on its own). */
   italic?: string;
   /** One line under the title. */
   line?: string;
   position?: string;
 }) {
-  const [cormorant, cormorantItalic, jost, jostMedium, bg] = await Promise.all([
+  const [cormorant, jost, jostMedium, bg] = await Promise.all([
     font("cormorant-regular.ttf"),
-    font("cormorant-italic.ttf"),
     font("jost-regular.ttf"),
     font("jost-medium.ttf"),
     photo(image),
@@ -73,7 +72,7 @@ export async function ogImage({
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", marginTop: 18, fontFamily: "Cormorant", fontSize: long ? 76 : 96, lineHeight: 1, letterSpacing: -1 }}>
               <span>{title}</span>
-              {italic ? <span style={{ fontFamily: "Cormorant Italic", marginLeft: 22 }}>{italic}</span> : null}
+              {italic ? <span style={{ fontFamily: "Cormorant", marginLeft: 22 }}>{italic}</span> : null}
             </div>
             {line ? (
               <div style={{ marginTop: 22, maxWidth: 900, fontFamily: "Jost", fontSize: 24, lineHeight: 1.4, opacity: 0.85 }}>{line}</div>
@@ -86,7 +85,6 @@ export async function ogImage({
       ...ogSize,
       fonts: [
         { name: "Cormorant", data: cormorant, weight: 400, style: "normal" },
-        { name: "Cormorant Italic", data: cormorantItalic, weight: 400, style: "normal" },
         { name: "Jost", data: jost, weight: 400, style: "normal" },
         { name: "Jost", data: jostMedium, weight: 500, style: "normal" },
       ],

@@ -12,7 +12,7 @@ export function Footer() {
         <HideOnHome>
         <div className="grid gap-10 border-b border-bone/12 pb-16 md:grid-cols-[1.4fr_1fr] md:items-end">
           <p className="display max-w-3xl text-5xl md:text-7xl">
-            Every journey begins with <em>a conversation.</em>
+            Every journey begins with a conversation.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row md:justify-end">
             <Btn href="/plan" variant="light">

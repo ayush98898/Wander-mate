@@ -106,7 +106,7 @@ export function TourFinder({ initial }: { initial: TourFilters }) {
                   on ? "border-ink text-ink" : "border-transparent text-ink/35 hover:text-ink/70",
                 )}
               >
-                <span className={cn("display text-[1.9rem] whitespace-nowrap sm:text-4xl md:text-5xl", on && "italic")}>{r.label}</span>
+                <span className={cn("display text-[1.9rem] whitespace-nowrap sm:text-4xl md:text-5xl", on && "text-gold")}>{r.label}</span>
                 <span className="label tabular-nums">{count}</span>
               </button>
             );
@@ -195,7 +195,7 @@ export function TourFinder({ initial }: { initial: TourFilters }) {
       ) : (
         <div className="border-y border-ink/15 py-16 text-center">
           <p className="display text-4xl md:text-5xl">
-            Nothing quite <em>matches.</em>
+            Nothing quite matches.
           </p>
           <p className="mx-auto mt-4 max-w-md text-smoke">
             Try removing a filter — or tell us what you have in mind, and we&apos;ll shape a journey around it.

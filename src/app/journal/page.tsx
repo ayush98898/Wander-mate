@@ -89,7 +89,7 @@ export default function JournalPage() {
             <div>
               <p className="label text-ochre">WanderMate · Est. Kashi</p>
               <h2 className="display mt-6 text-[clamp(4.5rem,13vw,11rem)] leading-[0.85]">
-                The <em>Journal</em>
+                The Journal
               </h2>
             </div>
             <div>
@@ -128,7 +128,7 @@ export default function JournalPage() {
             <div>
               <p className="label text-bone/60">Words to know</p>
               <h2 className="display mt-6 max-w-2xl text-5xl md:text-7xl">
-                A small glossary of <em>the sacred</em>
+                A small glossary of the sacred
               </h2>
             </div>
             <p className="max-w-sm text-bone/70">
@@ -153,7 +153,7 @@ export default function JournalPage() {
       <section className="py-24 md:py-32">
         <Reveal className="wrap flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <p className="display max-w-3xl text-5xl leading-[1.05] md:text-6xl">
-            Read it here. Then come and <em>stand in it.</em>
+            Read it here. Then come and stand in it.
           </p>
           <Btn href="/destinations">Explore destinations</Btn>
         </Reveal>

@@ -34,7 +34,7 @@ export default async function JourneysPage({ searchParams }: { searchParams: Pro
         label={`All tours · ${allTrips.length} across ${destinations.length} destinations`}
         title={
           <>
-            Ways <em>in.</em>
+            Ways in.
           </>
         }
         intro="Every journey is private and tailored — these are starting points. Choose one, or tell us how you want to feel and we'll begin there."
@@ -48,7 +48,7 @@ export default async function JourneysPage({ searchParams }: { searchParams: Pro
             <div>
               <Eyebrow className="text-bone/55">Something else in mind?</Eyebrow>
               <p className="display mt-5 max-w-2xl text-4xl md:text-6xl">
-                Tell us how you want to <em>feel.</em>
+                Tell us how you want to feel.
               </p>
             </div>
             <Btn href="/plan" variant="light">

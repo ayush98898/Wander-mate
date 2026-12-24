@@ -114,7 +114,7 @@ export default function PremiumPage() {
             {premium.name} · {premium.duration}
           </Kicker>
           <h1 className="display mt-6 max-w-5xl text-[clamp(3.5rem,10vw,10rem)] leading-[0.92]">
-            Varanasi, the <em>eternal</em> experience
+            Varanasi, the eternal experience
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-bone/85">
             {premium.tagline}. Three days with a companion who knows every lane, a boat of your own, and a seat beside the Aarti.
@@ -165,7 +165,7 @@ export default function PremiumPage() {
             <Reveal>
               <Kicker>Why Varanasi</Kicker>
               <h2 className="display mt-6 text-5xl md:text-6xl">
-                The city that <em>transcends</em> time
+                The city that transcends time
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
@@ -190,7 +190,7 @@ export default function PremiumPage() {
           <Reveal>
             <Kicker>From the founders</Kicker>
             <h2 className="display mt-6 max-w-3xl text-5xl md:text-6xl">
-              Hosted the way we&rsquo;d host <em>our closest friends</em>
+              Hosted the way we&rsquo;d host our closest friends
             </h2>
           </Reveal>
           <div className="mt-14 grid gap-16 md:grid-cols-2 md:gap-12">
@@ -227,7 +227,7 @@ export default function PremiumPage() {
             <div>
               <Kicker>Itinerary</Kicker>
               <h2 className="display mt-6 text-6xl md:text-7xl">
-                Three days, <em>hour by hour</em>
+                Three days, hour by hour
               </h2>
             </div>
             <p className="max-w-sm text-smoke">
@@ -306,7 +306,7 @@ export default function PremiumPage() {
           <Reveal>
             <Kicker>What&rsquo;s included</Kicker>
             <h2 className="display mt-6 max-w-3xl text-6xl md:text-7xl">
-              Everything, <em>taken care of</em>
+              Everything, taken care of
             </h2>
           </Reveal>
           <div className="mt-16 grid gap-px bg-ink/12 sm:grid-cols-2 lg:grid-cols-4">
@@ -362,7 +362,7 @@ export default function PremiumPage() {
             <div>
               <Kicker light>Add-on experiences</Kicker>
               <h2 className="display mt-6 text-6xl md:text-7xl">
-                Make it <em>yours</em>
+                Make it yours
               </h2>
             </div>
             <p className="max-w-sm text-bone/70">
@@ -392,7 +392,7 @@ export default function PremiumPage() {
           <Reveal>
             <Kicker>Places we cover</Kicker>
             <h2 className="display mt-6 max-w-4xl text-6xl md:text-7xl">
-              Across the <em>sacred circuit</em>
+              Across the sacred circuit
             </h2>
           </Reveal>
           <div className="mt-16 grid gap-12 md:grid-cols-3">
@@ -445,7 +445,7 @@ export default function PremiumPage() {
           <Reveal>
             <Kicker>How to book</Kicker>
             <h2 className="display mt-6 text-6xl md:text-7xl">
-              Five easy <em>steps</em>
+              Five easy steps
             </h2>
             <p className="mt-6 max-w-sm leading-relaxed text-smoke">
               A tailored itinerary and quote within 24 hours. A 50% advance confirms; the balance is due 7 days before you travel.
@@ -476,7 +476,7 @@ export default function PremiumPage() {
           <Reveal>
             <Kicker light>Guest reviews</Kicker>
             <h2 className="display mt-6 max-w-3xl text-6xl md:text-7xl">
-              Words from travellers who <em>felt</em> Kashi with us
+              Words from travellers who felt Kashi with us
             </h2>
           </Reveal>
           <div className="mt-16">
@@ -490,7 +490,7 @@ export default function PremiumPage() {
         <div className="wrap">
           <Reveal className="mx-auto max-w-4xl text-center">
             <p className="display text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.08]">
-              &ldquo;Kashi is not just a city. It is an experience that lives within you <em>long after you leave.</em>&rdquo;
+              &ldquo;Kashi is not just a city. It is an experience that lives within you long after you leave.&rdquo;
             </p>
             <div className="mt-12 flex justify-center">
               <EnquireButton />

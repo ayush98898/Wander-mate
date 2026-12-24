@@ -21,7 +21,7 @@ export function FeatureBand({ feature: f, index }: { feature: Feature; index: nu
         <Reveal delay={0.1} className="min-w-0">
           <p className={cn("label", night ? "text-ochre-lit" : "text-ochre")}>{f.kicker}</p>
           <h2 className="display mt-6 text-5xl leading-[1] md:text-7xl">
-            {f.title} <em>{f.italic}</em>
+            {f.title} {f.italic}
           </h2>
           <p className={cn("mt-6 max-w-md text-lg leading-relaxed", night ? "text-bone/70" : "text-ink-2")}>{f.line}</p>
           <ul className={cn("mt-10 grid border-t sm:grid-cols-2 sm:gap-x-10", night ? "border-bone/15" : "border-ink/12")}>

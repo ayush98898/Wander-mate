@@ -49,7 +49,7 @@ export default function TravelGuidesPage() {
         <div className="wrap">
           <p className="label text-ochre">WanderMate · India travel guides</p>
           <h1 className="display mt-6 max-w-5xl text-[clamp(3rem,8vw,7rem)] leading-[0.95]">
-            Travel guides to <em>India</em>
+            Travel guides to India
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-2">
             One complete guide to each of India&apos;s great places: when to go, how long to stay, how to get there, where to stay,

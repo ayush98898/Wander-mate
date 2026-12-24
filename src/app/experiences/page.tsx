@@ -51,7 +51,7 @@ export default function ExperiencesPage() {
         label="Experiences · from 04:30 to midnight"
         title={
           <>
-            Hours you&apos;ll <em>keep.</em>
+            Hours you&apos;ll keep.
           </>
         }
         intro="Add any of these to a journey. Each is led by someone who knows its story — the priest, the weaver, the boatman, the cook."
@@ -87,7 +87,7 @@ export default function ExperiencesPage() {
       <section className="bg-ink py-24 text-bone md:py-32">
         <div className="wrap flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <p className="display max-w-3xl text-5xl md:text-7xl">
-            Weave them into <em>one unhurried journey.</em>
+            Weave them into one unhurried journey.
           </p>
           <Btn href="/plan" variant="light">
             Plan a journey

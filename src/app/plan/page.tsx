@@ -22,7 +22,7 @@ export default function PlanPage() {
           <div>
             <Eyebrow className="text-smoke">Plan a journey · 5 short steps</Eyebrow>
             <h1 className="display mt-6 text-6xl md:text-8xl">
-              Begin with <em>a conversation.</em>
+              Begin with a conversation.
             </h1>
           </div>
           <p className="max-w-md text-smoke md:justify-self-end">

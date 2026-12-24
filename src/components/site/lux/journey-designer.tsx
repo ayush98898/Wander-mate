@@ -125,7 +125,7 @@ export function JourneyDesigner() {
               className="text-center"
             >
               <p className="display text-[2rem] leading-tight text-ink md:text-5xl">
-                Lovely. Let&rsquo;s design it <em>together.</em>
+                Lovely. Let&rsquo;s design it together.
               </p>
               <p className="mx-auto mt-4 max-w-md text-[0.95rem] text-smoke">
                 A few more details and a travel designer will reply, usually within two hours.

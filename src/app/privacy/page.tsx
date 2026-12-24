@@ -230,7 +230,7 @@ export default function PrivacyPage() {
         <div className="wrap">
           <p className="label text-ochre">The fine print, in plain words</p>
           <h1 className="display mt-6 max-w-4xl text-[clamp(3rem,8vw,6.5rem)] leading-[0.95]">
-            Privacy <em>policy</em>
+            Privacy policy
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink-2">
             We collect as little as we can: no cookies, no tracking, no accounts. What you share with us to plan a journey is used for that

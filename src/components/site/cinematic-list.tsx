@@ -50,7 +50,7 @@ export function CinematicList({ items }: { items: CinematicItem[] }) {
                 <span
                   className={cn(
                     "display text-[2.2rem] leading-none transition-[color,transform] duration-500 md:text-6xl",
-                    on ? "translate-x-2 text-bone italic" : "text-bone/45",
+                    on ? "translate-x-2 text-bone" : "text-bone/45",
                   )}
                 >
                   {e.title}

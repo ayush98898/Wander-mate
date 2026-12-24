@@ -94,7 +94,7 @@ export function PackageHero({
           <span aria-hidden className="h-px w-8 bg-bone/70" />
         </motion.p>
         <motion.h1 {...rise(0.4)} className="display mt-6 text-[clamp(3.2rem,8vw,7.5rem)] leading-[0.92] text-balance">
-          {lead} <em>{last}</em>
+          {lead} {last}
         </motion.h1>
       </div>
     </section>

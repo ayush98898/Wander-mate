@@ -122,7 +122,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
                 Journeys in {d.name}
               </Eyebrow>
               <h2 className="display mt-6 text-5xl md:text-7xl">
-                {trips.length} ways <em>in.</em>
+                {trips.length} ways in.
               </h2>
             </div>
             <p className="max-w-sm text-smoke">{statusNote[d.status]}</p>
@@ -168,7 +168,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
             Experiences in {d.name}
           </Eyebrow>
           <h2 className="display mt-6 text-5xl md:text-7xl">
-            Add to <em>any journey.</em>
+            Add to any journey.
           </h2>
           <ol className="mt-14 grid border-t border-bone/15 md:grid-cols-3">
             {d.experiences.map((e, i) => (
@@ -192,7 +192,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
               <div>
                 <Eyebrow className="text-smoke">From the Journal</Eyebrow>
                 <h2 className="display mt-6 text-5xl leading-[1] md:text-7xl">
-                  Before you go to <em>{d.name}</em>
+                  Before you go to {d.name}
                 </h2>
               </div>
               <Btn href={d.slug === "kashi" ? "/varanasi-travel-guide" : "/journal"} variant="line">

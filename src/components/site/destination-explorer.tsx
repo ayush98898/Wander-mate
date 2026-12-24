@@ -67,7 +67,7 @@ export function DestinationExplorer({ limit }: { limit?: number }) {
                   on ? "border-ink text-ink" : "border-transparent text-ink/35 hover:text-ink/70",
                 )}
               >
-                <span className={cn("display text-4xl md:text-5xl", on && "italic")}>{g.label}</span>
+                <span className={cn("display text-4xl md:text-5xl", on && "text-gold")}>{g.label}</span>
                 <span className="label">{g.count}</span>
               </button>
             );

@@ -217,7 +217,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             {post.faqs?.length ? (
               <section aria-labelledby="faqs" className="mt-16 max-w-[68ch] border-t border-ink/15 pt-12">
                 <h2 id="faqs" className="display scroll-mt-28 text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.1]">
-                  Questions people <em>ask</em>
+                  Questions people ask
                 </h2>
                 <dl className="mt-8">
                   {post.faqs.map((f) => (
@@ -323,7 +323,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <div className="wrap">
           <div className="flex items-baseline justify-between gap-6">
             <h2 className="display text-5xl md:text-6xl">
-              More from <em>the Journal</em>
+              More from the Journal
             </h2>
             <Link href="/journal" className="label ul shrink-0 text-ochre">
               All stories

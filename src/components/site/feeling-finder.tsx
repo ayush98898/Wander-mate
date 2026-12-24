@@ -58,7 +58,7 @@ export function FeelingFinder() {
                 <span
                   className={cn(
                     "display text-5xl transition-[color,transform] duration-500 md:text-7xl",
-                    on ? "translate-x-0 text-ink italic" : "text-ink/25 group-hover:text-ink/60",
+                    on ? "translate-x-0 text-ink" : "text-ink/25 group-hover:text-ink/60",
                   )}
                 >
                   {f.label}
