@@ -280,3 +280,11 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | shimla-sunset-town.jpg | https://www.pexels.com/photo/5414576/ |
 | shimla-hills-sunrise.jpg | https://www.pexels.com/photo/30550231/ |
 | shimla-christ-church.jpg | https://www.pexels.com/photo/5238342/ |
+| kashi-golden-hour-ghats.jpg | https://www.pexels.com/photo/34741303/ |
+| kashi-mist-boat.jpg | https://www.pexels.com/photo/39121731/ |
+| kashi-boatman-sunrise.jpg | https://www.pexels.com/photo/31072594/ |
+| kashi-aarti-priests.jpg | https://www.pexels.com/photo/36122673/ |
+| kashi-traveller-boat.jpg | https://www.pexels.com/photo/8112554/ |
+| kashi-sage-steps.jpg | https://www.pexels.com/photo/36429317/ |
+| kashi-ghat-palaces.jpg | https://www.pexels.com/photo/40411831/ |
+| kashi-boat-mist-tall.jpg | https://www.pexels.com/photo/32549463/ |
