@@ -1,7 +1,5 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import { PhotoCard } from "@/components/site/lux/photo-card";
@@ -24,20 +22,17 @@ export function JournalBrowser({ cards }: { cards: Card[] }) {
     () => cards.filter((c) => (cat === "All" || c.category === cat) && (region === "All" || c.region === region)),
     [cards, cat, region],
   );
-  const counts = useMemo(() => {
-    const m = new Map<string, number>();
-    for (const c of cards) m.set(c.category, (m.get(c.category) ?? 0) + 1);
-    return m;
-  }, [cards]);
 
-  const [lead, ...rest] = shown;
+  // No lead story here: the page above already has its cover story and themed rows.
+  const rest = shown;
+  const lead = shown[0];
   const [limit, setLimit] = useState(PAGE);
 
   return (
     <div>
       <div className="flex flex-col items-center gap-5 border-b border-ink/12 pb-6">
         <div role="group" aria-label="Filter by theme" className="no-scrollbar -mx-5 flex max-w-full gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:justify-center md:px-0">
-          {(["All", ...categories] as const).map((c) => {
+          {(["All", ...categories.filter((c) => c !== "Guides"), "Guides"] as const).map((c) => {
             const on = cat === c;
             return (
               <button
@@ -54,7 +49,6 @@ export function JournalBrowser({ cards }: { cards: Card[] }) {
                 )}
               >
                 {c}
-                <span className={on ? "text-bone/60" : "text-smoke"}>{c === "All" ? cards.length : (counts.get(c) ?? 0)}</span>
               </button>
             );
           })}
@@ -86,35 +80,10 @@ export function JournalBrowser({ cards }: { cards: Card[] }) {
 
       {lead ? (
         <>
-          <Link
-            href={`/journal/${lead.slug}`}
-            data-category={lead.category}
-            data-region={lead.region}
-            data-cursor="Read"
-            className="group mt-12 grid gap-6 md:grid-cols-12 md:items-center md:gap-12">
-            <div className="relative aspect-[4/3] overflow-hidden bg-ink md:col-span-7">
-              <Image
-                src={lead.image}
-                alt={lead.imageAlt}
-                fill
-                sizes="(min-width:768px) 55vw, 100vw"
-                style={{ objectPosition: lead.imagePosition }}
-                className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-expo)] group-hover:scale-[1.04]"
-              />
-            </div>
-            <div className="md:col-span-5">
-              <Meta c={lead} />
-              <h3 className="display mt-5 text-[2.2rem] leading-[1.05] text-ink md:text-5xl">
-                <span className="ul">{lead.title}</span>
-              </h3>
-              <p className="mt-5 text-[0.98rem] leading-relaxed text-smoke md:text-lg">{lead.excerpt}</p>
-              <p className="label mt-6 text-gold">Read the story · {lead.read}</p>
-            </div>
-          </Link>
 
           {rest.length ? (
             <>
-              <ul className="mt-14 grid grid-cols-2 gap-x-3 gap-y-10 border-t border-ink/12 pt-12 md:gap-x-6 md:gap-y-16 lg:grid-cols-3">
+              <ul className="mt-12 grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-6 md:gap-y-16 lg:grid-cols-3">
                 {rest.slice(0, limit).map((c) => (
                   <li key={c.slug} data-category={c.category} data-region={c.region}>
                     <PhotoCard
@@ -164,17 +133,5 @@ export function JournalBrowser({ cards }: { cards: Card[] }) {
         </div>
       )}
     </div>
-  );
-}
-
-function Meta({ c }: { c: Card }) {
-  return (
-    <p className="label flex flex-wrap items-center gap-x-3 gap-y-1 text-smoke">
-      <span className="text-gold">{c.category}</span>
-      <span aria-hidden>·</span>
-      <span>{c.place}</span>
-      <span aria-hidden>·</span>
-      <span>{c.read}</span>
-    </p>
   );
 }
