@@ -4,21 +4,17 @@ import Link from "next/link";
 
 import { CinematicList, type CinematicItem } from "@/components/site/cinematic-list";
 import { DestinationExplorer } from "@/components/site/destination-explorer";
-import { FeelingFinder } from "@/components/site/feeling-finder";
 import { HeroSlides, type Slide } from "@/components/site/hero-slides";
 import { HeroSearch } from "@/components/site/hero-search";
-import { FestivalStrip, Tiers } from "@/components/site/home-sections";
-import { JourneyRail } from "@/components/site/journey-rail";
 import { Reveal } from "@/components/site/reveal";
 import { Reviews } from "@/components/site/reviews";
 import { SplitHeading } from "@/components/site/split-heading";
 import { Btn, Eyebrow } from "@/components/site/ui";
 import { site, team, whatsappLink } from "@/lib/content";
-import { allTrips, destinations, featuredTripSlugs, getDestination } from "@/lib/destinations";
+import { getDestination } from "@/lib/destinations";
 import { livePosts, readTime } from "@/lib/journal";
 import { pageMeta } from "@/lib/seo";
 import { liveTravelGuides } from "@/lib/travel-guides";
-
 
 export const metadata: Metadata = pageMeta({
   title: "WanderMate: Varanasi Tours & Heritage Journeys in India",
@@ -27,11 +23,6 @@ export const metadata: Metadata = pageMeta({
     "Private and small-group Varanasi tours led by people from Kashi, from the Ganga Aarti to Dev Deepawali, and heritage journeys across India and the world.",
   path: "/",
 });
-
-
-const featured = featuredTripSlugs.map((s) => allTrips.find((t) => t.slug === s)!);
-const tripCount = allTrips.length;
-const countries = new Set(destinations.map((d) => d.country)).size;
 
 const slides: Slide[] = [
   { src: "/images/journal/aarti-torches-dashashwamedh.jpg", alt: "Priests raise flaming lamps at the Ganga Aarti on Dashashwamedh Ghat", place: "The Ganga Aarti, Kashi", position: "50% 35%" },
@@ -47,19 +38,14 @@ const kashiTrips = ["banaras-unfiltered", "kashi-premium", "kashi-in-four-days",
   .map((slug) => getDestination("kashi")?.trips.find((t) => t.slug === slug))
   .filter((t) => t !== undefined);
 
-/** Living traditions, one per corner of the map. */
+/** Living traditions: five, led by Kashi. */
 const traditions: CinematicItem[] = [
   { slug: "aarti", title: "The Ganga Aarti", kicker: "Varanasi", time: "India", duration: "Ritual", image: "/images/premium/stock/band-aarti-fan.jpg", href: "/journal/the-ganga-aarti-explained" },
-  { slug: "tea", title: "The tea ceremony", kicker: "Kyoto", time: "Japan", duration: "Ritual", image: "/images/destinations/kyoto.jpg", href: "/destinations/kyoto" },
   { slug: "langar", title: "Seva in the langar", kicker: "Amritsar", time: "India", duration: "Tradition", image: "/images/destinations/amritsar.jpg", href: "/journal/langar-the-kitchen-that-feeds-everyone" },
-  { slug: "sema", title: "The whirling dervishes", kicker: "Konya", time: "Türkiye", duration: "Ritual", image: "/images/destinations/istanbul.jpg", href: "/destinations/istanbul" },
   { slug: "tshechu", title: "Masked dances of the Tshechu", kicker: "Paro", time: "Bhutan", duration: "Festival", image: "/images/destinations/bhutan.jpg", href: "/destinations/bhutan" },
-  { slug: "zellige", title: "Zellige, tile by tile", kicker: "Fes", time: "Morocco", duration: "Craft", image: "/images/destinations/morocco.jpg", href: "/destinations/morocco" },
+  { slug: "tea", title: "The tea ceremony", kicker: "Kyoto", time: "Japan", duration: "Ritual", image: "/images/destinations/kyoto.jpg", href: "/destinations/kyoto" },
   { slug: "inti-raymi", title: "Inti Raymi, the festival of the sun", kicker: "Cusco", time: "Peru", duration: "Festival", image: "/images/destinations/peru.jpg", href: "/destinations/peru" },
-  { slug: "alms", title: "The dawn alms round", kicker: "Chiang Mai", time: "Thailand", duration: "Ritual", image: "/images/destinations/thailand.jpg", href: "/destinations/thailand" },
 ];
-
-
 
 export default function Home() {
   const stories = livePosts()
@@ -168,59 +154,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Approach ---------- */}
-      <section className="py-28 md:py-40">
-        <div className="wrap">
-          <Eyebrow className="text-smoke">
-            Our approach
-          </Eyebrow>
-          <SplitHeading className="display mt-10 max-w-[19ch] text-[2.8rem] leading-[0.98] sm:text-6xl md:text-[5.6rem]">
-            Every place has its people. We travel <em>with them,</em> not past them.
-          </SplitHeading>
-          <div className="mt-16 grid gap-12 md:grid-cols-12">
-            <Reveal className="relative aspect-[3/4] md:col-span-4 md:col-start-2">
-              <Image src="/images/premium/stock/hero-aarti.jpg" alt="A priest lifts a flaming lamp at the Ganga Aarti in Varanasi" fill sizes="(min-width:768px) 30vw, 100vw" className="object-cover" />
-            </Reveal>
-            <div className="flex flex-col justify-end gap-8 md:col-span-5 md:col-start-7">
-              <Reveal>
-                <p className="text-lg leading-relaxed text-ink-2 md:text-xl">
-                  The boatman at Assi, the weaver in Madanpura, the priest who lifts the lamp at
-                  Dashashwamedh: in Kashi the people are the journey and the monuments are the backdrop.
-                  We are from here, and we open each new place only when we have the same depth of local
-                  people there.
-                </p>
-              </Reveal>
-              <Reveal delay={0.1} className="grid grid-cols-3 border-t border-ink/15 pt-6">
-                <div>
-                  <p className="display text-5xl">{destinations.length}</p>
-                  <p className="label mt-2 text-smoke">Destinations</p>
-                </div>
-                <div>
-                  <p className="display text-5xl">{countries}</p>
-                  <p className="label mt-2 text-smoke">Countries</p>
-                </div>
-                <div>
-                  <p className="display text-5xl">{site.rating.score}</p>
-                  <p className="label mt-2 text-smoke">{site.rating.count} reviews</p>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ---------- Reviews ---------- */}
       <section className="border-t border-ink/12 py-24 md:py-32">
-        <div className="wrap mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <Eyebrow className="text-smoke">
-              In their words
-            </Eyebrow>
-            <h2 className="display mt-6 text-5xl md:text-7xl">
-              {site.rating.score} <span className="text-ochre">★</span>
+        <div className="wrap mb-14 grid gap-8 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-7">
+            <h2 className="display max-w-[22ch] text-3xl leading-[1.1] md:text-5xl">
+              We are from Kashi. We travel <em>with</em> its people, not past them.
             </h2>
           </div>
-          <p className="label text-smoke">Based on {site.rating.count} traveller reviews</p>
+          <div className="md:col-span-5 md:text-right">
+            <p className="display text-6xl md:text-7xl">
+              {site.rating.score} <span className="text-ochre">★</span>
+            </p>
+            <p className="label mt-3 text-smoke">From {site.rating.count} traveller reviews</p>
+          </div>
         </div>
         <Reviews />
       </section>
@@ -239,27 +186,6 @@ export default function Home() {
           </Btn>
         </div>
         <CinematicList items={traditions} />
-      </section>
-
-      {/* ---------- Feeling finder ---------- */}
-      <section className="border-t border-ink/12 py-24 md:py-36">
-        <div className="wrap">
-          <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <Eyebrow className="text-smoke">
-                Travel by feeling
-              </Eyebrow>
-              <SplitHeading className="display mt-6 text-5xl md:text-7xl">
-                How do you want to <em>feel?</em>
-              </SplitHeading>
-            </div>
-            <p className="max-w-sm text-smoke">
-              Start with the feeling, not the map. We&apos;ll find the places, people and hours of
-              the day that bring it to life, in India or beyond.
-            </p>
-          </div>
-          <FeelingFinder />
-        </div>
       </section>
 
       {/* ---------- Destinations ---------- */}
@@ -282,65 +208,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Journeys rail ---------- */}
-      <JourneyRail
-        trips={featured}
-        intro={
-          <>
-            <Eyebrow className="text-smoke">
-              Beyond Kashi · on request
-            </Eyebrow>
-            <h2 className="display mt-6 text-5xl md:text-7xl">
-              Further <em>afield.</em>
-            </h2>
-            <p className="mt-6 max-w-sm text-smoke">
-              The Taj at first light, Rajputana in private, Angkor at sunrise or Petra by candlelight. Beyond
-              Kashi we plan each journey privately on request: {tripCount} journeys across {destinations.length}{" "}
-              destinations in {countries} countries.
-            </p>
-            <div className="mt-8">
-              <Btn href="/journeys" variant="line">
-                See all {tripCount} tours
-              </Btn>
-            </div>
-          </>
-        }
-      />
-
-      {/* ---------- Festivals ---------- */}
-      <section id="festivals" className="scroll-mt-20 bg-river py-24 text-bone md:py-32">
-        <div className="wrap">
-          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <Eyebrow className="text-bone/55">
-                Festivals
-              </Eyebrow>
-              <SplitHeading className="display mt-6 text-5xl md:text-7xl">
-                Arrive on the days <em>that matter.</em>
-              </SplitHeading>
-            </div>
-            <p className="max-w-sm text-bone/65">
-              Festival journeys go on sale 90 days ahead with a fixed number of places. Dates follow
-              the lunar calendar and are confirmed each year.
-            </p>
-          </div>
-          <FestivalStrip />
-        </div>
-      </section>
-
-      {/* ---------- Read before you go: Journal + India travel guides ---------- */}
+      {/* ---------- Read before you go ---------- */}
       <section className="py-24 md:py-32">
         <div className="wrap">
           <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <Eyebrow className="text-smoke">From the Journal</Eyebrow>
-              <SplitHeading className="display mt-6 text-5xl md:text-7xl">
-                Heritage, <em>introduced.</em>
+              <SplitHeading className="display text-5xl md:text-7xl">
+                Read before <em>you go.</em>
               </SplitHeading>
             </div>
-            <Btn href="/journal" variant="line">
-              All stories
-            </Btn>
+            <Link href="/journal" className="label ul text-smoke">
+              All Journal stories
+            </Link>
           </div>
           <ul className="grid gap-x-8 gap-y-14 md:grid-cols-3">
             {stories.map((p, i) => (
@@ -420,27 +299,6 @@ export default function Home() {
               </ul>
             </div>
           ) : null}
-        </div>
-      </section>
-
-      {/* ---------- How we travel ---------- */}
-      <section className="py-24 md:py-36">
-        <div className="wrap">
-          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <Eyebrow className="text-smoke">
-                How we travel
-              </Eyebrow>
-              <SplitHeading className="display mt-6 text-5xl md:text-7xl">
-                Four ways to <em>stay and move.</em>
-              </SplitHeading>
-            </div>
-            <p className="max-w-sm text-smoke">
-              Tiers are defined by what is included, so you can compare them at a glance. Every
-              journey can be priced in any tier.
-            </p>
-          </div>
-          <Tiers />
         </div>
       </section>
 

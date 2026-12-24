@@ -9,7 +9,7 @@ const ladder = [
   { name: "Experiences", what: "A single moment, sold alone or added to any trip.", eg: "Sunrise boat · Silk Walk · Ramayana Ballet", href: "/experiences" },
   { name: "City journeys", what: "One place, 2 to 5 nights, private or as a Solo Series.", eg: "Banaras Unfiltered · Udaipur", href: "/journeys" },
   { name: "Circuits", what: "Several places joined into one journey, 3 to 9 nights.", eg: "Spiritual Triangle · Kashi to Kathmandu", href: "/destinations" },
-  { name: "Festivals", what: "Dated specials with a fixed number of places.", eg: "Dev Deepawali · Esala Perahera", href: "#festivals" },
+  { name: "Festivals", what: "Dated specials with a fixed number of places.", eg: "Dev Deepawali · Esala Perahera", href: "/journeys#festivals" },
   { name: "Bespoke", what: "Fully private, any length, any mix of the above.", eg: "Kashi in Private · Java to Bali", href: "/plan" },
 ];
 
