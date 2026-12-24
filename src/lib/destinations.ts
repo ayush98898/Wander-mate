@@ -86,7 +86,7 @@ export const destinations: Destination[] = [
     coords: "25.32° N · 82.97° E",
     line: "The world's oldest living city, where life and death meet on the Ganga.",
     season: "Oct – Mar · Dev Deepawali in Nov",
-    image: "/images/hero-ghats.jpg",
+    image: "/images/journal/kashi-ghat-palaces.jpg",
     tone: 0,
     trips: [
       {
@@ -232,7 +232,7 @@ export const destinations: Destination[] = [
     coords: "30.09° N · 78.27° E",
     line: "Where the Ganga leaves the mountains, and the mind slows down.",
     season: "Mar – May · Sep – Nov",
-    image: "/images/destinations/rishikesh.jpg",
+    image: "/images/journal/rishikesh-triveni-aarti.jpg",
     tone: 2,
     trips: [
       {
@@ -821,7 +821,7 @@ export const destinations: Destination[] = [
     coords: "9.93° N · 76.26° E",
     line: "Spice ports, temple elephants, Kathakali and slow backwaters.",
     season: "Sep – Mar",
-    image: "/images/destinations/kerala.jpg",
+    image: "/images/journal/kerala-kettuvallam.jpg",
     tone: 18,
     trips: [
       {
@@ -1295,7 +1295,7 @@ export const destinations: Destination[] = [
     coords: "7.80° S · 110.36° E",
     line: "Borobudur, Prambanan and the Ramayana danced under the stars.",
     season: "Apr – Oct",
-    image: "/images/destinations/java-bali.jpg",
+    image: "/images/journal/bali-ulun-danu-beratan.jpg",
     tone: 12,
     trips: [
       {
@@ -1401,7 +1401,7 @@ export const destinations: Destination[] = [
     coords: "41.01° N · 28.98° E",
     line: "Byzantium and the Ottomans on two continents, and Rumi's whirling dervishes.",
     season: "Apr – Jun · Sep – Nov",
-    image: "/images/destinations/istanbul.jpg",
+    image: "/images/journal/hagia-sophia-aerial.jpg",
     tone: 24,
     trips: [
       {
@@ -1712,7 +1712,7 @@ export const destinations: Destination[] = [
     coords: "37.97° N · 23.73° E",
     line: "The Acropolis, the oracle at Delphi and monasteries on pillars of stone.",
     season: "Apr – Jun · Sep – Oct",
-    image: "/images/destinations/greece.jpg",
+    image: "/images/journal/acropolis-sunset.jpg",
     tone: 30,
     trips: [
       {
