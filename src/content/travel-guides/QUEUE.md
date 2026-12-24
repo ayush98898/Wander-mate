@@ -24,7 +24,7 @@ Where WanderMate has a destination, use it (`destination`, and `tours` from its 
 | 12 | jodhpur | Jodhpur | Rajasthan | rajputana ✓ 2026-12-23 |
 | 13 | jaisalmer | Jaisalmer | Rajasthan | rajputana ✓ 2026-12-23 |
 | 14 | hampi | Hampi | Karnataka | hampi ✓ 2026-12-24 |
-| 15 | darjeeling | Darjeeling | West Bengal | |
+| 15 | darjeeling | Darjeeling | West Bengal | ✓ 2026-12-24 |
 | 16 | shimla | Shimla | Himachal Pradesh | |
 | 17 | srinagar | Srinagar | Jammu and Kashmir | |
 | 18 | mysore | Mysuru (Mysore) | Karnataka | |

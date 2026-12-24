@@ -267,3 +267,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | kolkata-dakshineswar-reflection.jpg | https://www.pexels.com/photo/2783133/ |
 | kolkata-hooghly-boats-vidyasagar.jpg | https://www.pexels.com/photo/31172247/ |
 | kolkata-howrah-bridge-night.jpg | https://www.pexels.com/photo/33612641/ |
+| darjeeling-kanchenjunga-mono.jpg | https://www.pexels.com/photo/11122256/ |
+| darjeeling-kanchenjunga-range.jpg | https://www.pexels.com/photo/14200014/ |
+| darjeeling-kanchenjunga-sunrise.jpg | https://www.pexels.com/photo/28635442/ |
+| darjeeling-ropeway-tea.jpg | https://www.pexels.com/photo/33736751/ |
+| darjeeling-ropeway-tower.jpg | https://www.pexels.com/photo/33718524/ |
