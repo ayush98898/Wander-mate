@@ -263,3 +263,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | hampi-stone-chariot.jpg | https://www.pexels.com/photo/19029629/ |
 | hampi-stepped-tank.jpg | https://www.pexels.com/photo/20061273/ |
 | hampi-hemakuta-pavilion.jpg | https://www.pexels.com/photo/18753593/ |
+| kolkata-howrah-bridge-river.jpg | https://www.pexels.com/photo/39219236/ |
+| kolkata-dakshineswar-reflection.jpg | https://www.pexels.com/photo/2783133/ |
+| kolkata-hooghly-boats-vidyasagar.jpg | https://www.pexels.com/photo/31172247/ |
+| kolkata-howrah-bridge-night.jpg | https://www.pexels.com/photo/33612641/ |

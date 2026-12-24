@@ -36,6 +36,7 @@ import g_golden_temple_amritsar_guide from "@/content/guides/golden-temple-amrit
 import g_grand_egyptian_museum_guide from "@/content/guides/grand-egyptian-museum-guide";
 import g_grand_palace_bangkok_guide from "@/content/guides/grand-palace-bangkok-guide";
 import g_hampi_travel_guide from "@/content/guides/hampi-travel-guide";
+import g_hooghly_ferry_dakshineswar_belur_math_guide from "@/content/guides/hooghly-ferry-dakshineswar-belur-math-guide";
 import g_how_many_days_in_varanasi from "@/content/guides/how-many-days-in-varanasi";
 import g_how_to_reach_varanasi from "@/content/guides/how-to-reach-varanasi";
 import g_humayuns_tomb_delhi_guide from "@/content/guides/humayuns-tomb-delhi-guide";
@@ -112,6 +113,7 @@ export const dailyPosts: Post[] = [
   g_grand_egyptian_museum_guide,
   g_grand_palace_bangkok_guide,
   g_hampi_travel_guide,
+  g_hooghly_ferry_dakshineswar_belur_math_guide,
   g_how_many_days_in_varanasi,
   g_how_to_reach_varanasi,
   g_humayuns_tomb_delhi_guide,
