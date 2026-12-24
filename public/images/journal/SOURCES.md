@@ -272,3 +272,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | darjeeling-kanchenjunga-sunrise.jpg | https://www.pexels.com/photo/28635442/ |
 | darjeeling-ropeway-tea.jpg | https://www.pexels.com/photo/33736751/ |
 | darjeeling-ropeway-tower.jpg | https://www.pexels.com/photo/33718524/ |
+| chiang-mai-wat-chiang-man.jpg | https://www.pexels.com/photo/16986826/ |
+| chiang-mai-doi-suthep-chedi.jpg | https://www.pexels.com/photo/17319023/ |
+| chiang-mai-doi-suthep-naga-stairs.jpg | https://www.pexels.com/photo/32647729/ |
+| chiang-mai-chedi-luang-monks.jpg | https://www.pexels.com/photo/33614599/ |
