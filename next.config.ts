@@ -11,6 +11,8 @@ const nextConfig: NextConfig = isExport
       images: { unoptimized: true },
     }
   : {
+      // Serve the smallest modern formats the browser accepts.
+      images: { formats: ["image/avif", "image/webp"] },
       // Keep v1 URLs working after the v2 information architecture.
       redirects() {
         return [

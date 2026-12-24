@@ -68,7 +68,7 @@ export function PinnedJourneys({ items, intro }: { items: JourneyItem[]; intro: 
       >
         <div className="hidden shrink-0 flex-col justify-center lg:flex lg:w-[36vw] lg:pr-12">{intro}</div>
         {items.map((j) => (
-          <Link key={j.href + j.name} href={j.href} className="group block w-[78vw] shrink-0 snap-start sm:w-[46vw] lg:w-[26vw]">
+          <Link key={j.href + j.name} href={j.href} data-cursor="View" className="group block w-[78vw] shrink-0 snap-start sm:w-[46vw] lg:w-[26vw]">
             <div className="relative aspect-[4/5] overflow-hidden bg-stone">
               <div data-drift className="absolute inset-y-0 -left-[8%] w-[116%]">
                 <Image

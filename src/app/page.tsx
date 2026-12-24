@@ -6,6 +6,8 @@ import { Fragment, type ReactNode } from "react";
 import { DestinationTabs, type Place } from "@/components/site/home/destination-tabs";
 import { WhatsAppIcon } from "@/components/site/icons";
 import { GoldRule, ParallaxImage, PlaceBand, Rise } from "@/components/site/lux/effects";
+import { JourneyDesigner } from "@/components/site/lux/journey-designer";
+import { SeasonalEdit, type Season } from "@/components/site/lux/seasonal-edit";
 import { LuxHero, MaskLines, type LuxSlide } from "@/components/site/lux/lux-hero";
 import { PinnedJourneys, type JourneyItem } from "@/components/site/lux/pinned-journeys";
 import { ScrollRevealImage } from "@/components/site/lux/scroll-reveal-image";
@@ -104,6 +106,56 @@ const steps = [
   { title: "Travel", line: "Stays, guides and transfers arranged. You simply arrive." },
 ];
 
+const j = (f: string) => `/images/journal/${f}.jpg`;
+const seasons: Season[] = [
+  {
+    id: "winter",
+    label: "The Winter Edit",
+    months: "December – February",
+    places: [
+      { slug: "rajputana", name: "Rajasthan", why: "Cool, sunny days for forts, palaces and the desert.", image: j("amber-fort-sunset-aravallis") },
+      { slug: "kerala", name: "Kerala", why: "Dry, warm days on the backwaters and in the hills.", image: j("kerala-backwater-village") },
+      { slug: "kashi", name: "Varanasi", why: "Misty sunrises on the Ganga and the evening Aarti.", image: j("kashi-boat-mist-tall") },
+      { slug: "egypt", name: "Egypt", why: "Mild days on the Nile, from Cairo to Abu Simbel.", image: j("abu-simbel-great-temple-palm") },
+    ],
+  },
+  {
+    id: "spring",
+    label: "The Spring Edit",
+    months: "March – May",
+    places: [
+      { slug: "kyoto", name: "Kyoto", why: "Cherry blossom, from late March into early April.", image: j("kyoto-yasaka-night-lanterns") },
+      { slug: "bhutan", name: "Bhutan", why: "The Paro Tshechu festival and clear mountain days.", image: j("bhutan-temple-mountains") },
+      { slug: "braj", name: "Braj", why: "Holi in Barsana, Nandgaon and Vrindavan.", image: "/images/holi.jpg" },
+      { slug: "rishikesh", name: "Rishikesh", why: "Warm days on the Ganga before the monsoon.", image: j("rishikesh-suspension-bridge") },
+    ],
+  },
+  {
+    id: "summer",
+    label: "The Summer Edit",
+    months: "June – August",
+    places: [
+      { slug: "ladakh", name: "Ladakh", why: "The high passes open and the skies are clear.", image: j("ladakh-nubra-valley") },
+      { slug: "peru", name: "Machu Picchu", why: "The dry season in the Andes.", image: j("machu-picchu-terraces") },
+      { slug: "java-bali", name: "Bali", why: "Dry, bright days among the rice terraces.", image: j("bali-jatiluwih-terraces") },
+      { slug: "istanbul", name: "Cappadocia", why: "Long, dry days in the rock-cut valleys.", image: j("cappadocia-rock-cut-church") },
+    ],
+  },
+  {
+    id: "autumn",
+    label: "The Autumn Edit",
+    months: "September – November",
+    places: [
+      { slug: "kashi", name: "Varanasi", why: "Dev Deepawali lights every ghat in November.", image: j("kashi-ghat-palaces") },
+      { slug: "kyoto", name: "Kyoto", why: "Maple colour in the temple gardens.", image: j("kyoto-temple-gate-autumn") },
+      { slug: "rajputana", name: "Pushkar", why: "The great camel fair, usually in November.", image: j("pushkar-fair-camels") },
+      { slug: "jordan", name: "Petra", why: "Mild days for Petra and Wadi Rum.", image: j("petra-monastery") },
+    ],
+  },
+];
+const month = new Date().getMonth();
+const currentSeason = month === 11 || month <= 1 ? "winter" : month <= 4 ? "spring" : month <= 7 ? "summer" : "autumn";
+
 const band = ["Rajasthan", "Kyoto", "Kerala", "Petra", "Ladakh", "Angkor", "Varanasi", "Bali", "Agra", "Machu Picchu"];
 
 /* ---------- Building blocks ---------- */
@@ -201,8 +253,8 @@ export default function Home() {
       </LuxHero>
 
       {/* ---------- 2 · Statement + a photograph that opens as you scroll ---------- */}
-      <section className="pt-20 pb-16 md:pt-36 md:pb-28">
-        <div className="wrap mb-14 flex flex-col items-center text-center md:mb-24">
+      <section className="pt-20 pb-4 md:pt-36 md:pb-8">
+        <div className="wrap flex flex-col items-center text-center">
           <GoldRule />
           <MaskLines
             as="p"
@@ -210,7 +262,6 @@ export default function Home() {
             className="display mt-8 max-w-4xl text-[1.9rem] leading-[1.15] text-ink md:text-[3.4rem]"
           />
         </div>
-        <ScrollRevealImage src="/images/journal/kashi-golden-hour-ghats.jpg" alt="The ghats of Varanasi at golden hour, boats resting on the Ganga" caption="The ghats of Varanasi" />
       </section>
 
       {/* ---------- 3 · Signature destinations ---------- */}
@@ -243,6 +294,14 @@ export default function Home() {
         }
       />
 
+      {/* ---------- Seasonal edits ---------- */}
+      <section className="py-16 md:py-28">
+        <div className="wrap">
+          <Head kicker="Where to go now" lines={[<Fragment key="se">The season&rsquo;s <em>edit</em></Fragment>]} sub="Our travel designers' picks for each time of year." />
+          <SeasonalEdit seasons={seasons} initial={currentSeason} />
+        </div>
+      </section>
+
       {/* ---------- 5 · Ways to travel ---------- */}
       <section className="py-16 md:py-28">
         <div className="wrap">
@@ -251,7 +310,7 @@ export default function Home() {
             {ways.map((w, i) => (
               <li key={w.title}>
                 <Rise delay={i * 0.08}>
-                  <Link href={w.href} className="group block cursor-pointer">
+                  <Link href={w.href} data-cursor="View" className="group block cursor-pointer">
                     <ParallaxImage src={w.image} alt="" sizes="(min-width:768px) 24vw, 48vw" className="aspect-[3/4] md:aspect-[4/5]" amount={8} />
                     <h3 className="display mt-4 text-2xl leading-tight text-ink transition-colors duration-300 group-hover:text-gold md:text-[1.75rem]">
                       {w.title}
@@ -272,7 +331,7 @@ export default function Home() {
           <ul className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-5 md:gap-4 md:overflow-visible md:px-0">
             {moments.map((m, i) => (
               <li key={m.line} className={`w-[70%] shrink-0 snap-start md:w-auto ${i % 2 ? "md:mt-16" : ""}`}>
-                <Link href={m.href} className="group block cursor-pointer">
+                <Link href={m.href} data-cursor="View" className="group block cursor-pointer">
                   <ParallaxImage src={m.image} alt={m.line} sizes="(min-width:768px) 19vw, 70vw" className="aspect-[3/4] bg-ink-2 md:aspect-[2/3]" amount={12} />
                   <p className="display mt-4 text-[1.45rem] leading-snug transition-colors duration-300 group-hover:text-gold">{m.line}</p>
                   <p className="label mt-2 text-bone/55">{m.place}</p>
@@ -316,6 +375,11 @@ export default function Home() {
             </ol>
           </div>
         </div>
+      </section>
+
+      {/* ---------- A pause: Varanasi opens as you scroll ---------- */}
+      <section className="pb-16 md:pb-28">
+        <ScrollRevealImage src="/images/journal/kashi-golden-hour-ghats.jpg" alt="The ghats of Varanasi at golden hour, boats resting on the Ganga" caption="The ghats of Varanasi" />
       </section>
 
       {/* ---------- 8 · Where to go, when ---------- */}
@@ -368,7 +432,7 @@ export default function Home() {
             {guides.map((g, i) => (
               <li key={g.slug} className="w-[70%] shrink-0 snap-start md:w-auto">
                 <Rise delay={i * 0.08}>
-                  <Link href={`/travel-guides/${g.slug}`} className="group block cursor-pointer">
+                  <Link href={`/travel-guides/${g.slug}`} data-cursor="Read" className="group block cursor-pointer">
                     <ParallaxImage src={g.image} alt={g.imageAlt} position={g.imagePosition} sizes="(min-width:768px) 24vw, 70vw" className="aspect-[4/5]" amount={8} />
                     <p className="label mt-4 text-gold">{g.state}</p>
                     <h3 className="display mt-2 text-[1.7rem] leading-tight text-ink transition-colors duration-300 group-hover:text-gold">{g.name}</h3>
@@ -388,7 +452,7 @@ export default function Home() {
             <Head kicker="The Journal" lines={[<Fragment key="l11">Stories from <em>the road</em></Fragment>]} />
             <div className="grid gap-10 md:grid-cols-12 md:gap-14">
               <Rise className="md:col-span-7">
-                <Link href={`/journal/${feature.slug}`} className="group block cursor-pointer">
+                <Link href={`/journal/${feature.slug}`} data-cursor="Read" className="group block cursor-pointer">
                   <ParallaxImage src={feature.image} alt={feature.imageAlt} position={feature.imagePosition} sizes="(min-width:768px) 58vw, 100vw" className="aspect-[4/3]" amount={8} />
                   <p className="label mt-5 text-gold">
                     {feature.place} · {readTime(feature)}
@@ -419,30 +483,29 @@ export default function Home() {
         </section>
       ) : null}
 
-      {/* ---------- 12 · Speak to a travel designer ---------- */}
-      <section className="relative isolate overflow-hidden bg-ink text-bone">
-        <ParallaxImage src="/images/journal/udaipur-lake-palace.jpg" alt="" sizes="100vw" className="!absolute inset-0 -z-20 bg-ink" amount={10} />
-        <div className="absolute inset-0 -z-10 bg-ink/75" />
-        <div className="wrap flex flex-col items-center py-20 text-center md:py-36">
-          <p className="label text-gold">Begin your journey</p>
-          <GoldRule className="mt-4" />
-          <MaskLines lines={[<Fragment key="l12">Speak to a <em>travel designer</em></Fragment>]} className="display mt-5 max-w-3xl text-[2.5rem] leading-[1.02] md:text-[4.2rem]" />
-          <p className="mt-5 max-w-lg text-[0.95rem] text-bone/75 md:text-base">Tell us where you would like to go. We usually reply within two hours.</p>
-          <div className="mt-10 grid w-full max-w-md gap-3 sm:max-w-none sm:grid-flow-col sm:justify-center">
-            <Link href="/plan" className="label flex h-12 items-center justify-center bg-bone px-8 text-ink transition-colors duration-300 hover:bg-gold hover:text-bone">
-              Plan your journey
-            </Link>
-            <a
-              href={whatsappLink("Namaste WanderMate! I'd like to speak to a travel designer.")}
-              target="_blank"
-              rel="noreferrer"
-              className="label flex h-12 items-center justify-center gap-2 border border-bone/50 px-8 transition-colors duration-300 hover:bg-bone/10"
-            >
-              <WhatsAppIcon className="size-4" aria-hidden /> WhatsApp
-            </a>
-            <a href={`tel:+${site.whatsapp}`} className="label flex h-12 items-center justify-center border border-bone/50 px-8 transition-colors duration-300 hover:bg-bone/10">
-              {site.phoneDisplay}
-            </a>
+      {/* ---------- 12 · Design your journey ---------- */}
+      <section className="relative isolate overflow-hidden bg-ivory py-16 md:py-28">
+        <div className="wrap">
+          <Head kicker="Design your journey" lines={[<Fragment key="dj">Three questions to <em>begin</em></Fragment>]} />
+          <JourneyDesigner />
+          <div className="mt-14 flex flex-col items-center gap-4 border-t border-ink/10 pt-10 text-center md:mt-20">
+            <p className="label text-smoke">Prefer to talk to a travel designer?</p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <a
+                href={whatsappLink("Namaste WanderMate! I'd like to speak to a travel designer.")}
+                target="_blank"
+                rel="noreferrer"
+                className="label flex h-12 items-center justify-center gap-2 border border-ink/20 px-7 text-ink transition-colors duration-300 hover:border-gold hover:text-gold"
+              >
+                <WhatsAppIcon className="size-4" aria-hidden /> WhatsApp
+              </a>
+              <a
+                href={`tel:+${site.whatsapp}`}
+                className="label flex h-12 items-center justify-center border border-ink/20 px-7 text-ink transition-colors duration-300 hover:border-gold hover:text-gold"
+              >
+                {site.phoneDisplay}
+              </a>
+            </div>
           </div>
         </div>
       </section>

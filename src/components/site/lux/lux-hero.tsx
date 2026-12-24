@@ -33,7 +33,7 @@ export function LuxHero({ slides, children }: { slides: LuxSlide[]; children: Re
 
   return (
     <section ref={ref} className="relative isolate overflow-hidden bg-ink text-bone">
-      <motion.div aria-hidden={false} className="absolute inset-0 -z-20" style={{ y: photoY }}>
+      <motion.div className="grain absolute inset-0 -z-20" style={{ y: photoY }}>
         {slides.map((s, n) => (
           <div
             key={s.src}
