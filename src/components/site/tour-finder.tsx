@@ -5,7 +5,7 @@ import { useId, useState } from "react";
 
 import { PhotoCard } from "@/components/site/lux/photo-card";
 import { feelings, whatsappLink, type FeelingId } from "@/lib/content";
-import { allTrips, destinations, type Format, tripHref, type TripWithPlace } from "@/lib/destinations";
+import { destinations, type Format, interleavedTrips, tripHref, type TripWithPlace } from "@/lib/destinations";
 import { cn } from "@/lib/utils";
 
 type Region = "all" | "india" | "beyond";
@@ -33,23 +33,9 @@ const styles: { id: Format; label: string }[] = [
 /** Nights from a duration like "3N", "2 – 3N" or "2N · 3D" (the shortest version). */
 const nights = (t: TripWithPlace) => Number(t.duration.match(/\d+/)?.[0] ?? 0);
 
-// Interleave places so the list reads across India and the world: one journey from
-// each destination in turn, alternating India and beyond, rather than one place at a time.
-const sorted = (() => {
-  const byPlace = new Map<string, TripWithPlace[]>();
-  for (const t of allTrips) byPlace.set(t.destination.slug, [...(byPlace.get(t.destination.slug) ?? []), t]);
-  const groups = [...byPlace.values()];
-  const india = groups.filter((g) => g[0].destination.group === "india");
-  const beyond = groups.filter((g) => g[0].destination.group === "beyond");
-  const order: TripWithPlace[][] = [];
-  for (let i = 0; i < Math.max(india.length, beyond.length); i++) {
-    if (india[i]) order.push(india[i]);
-    if (beyond[i]) order.push(beyond[i]);
-  }
-  const out: TripWithPlace[] = [];
-  for (let k = 0; out.length < allTrips.length; k++) for (const g of order) if (g[k]) out.push(g[k]);
-  return out;
-})();
+// Private journeys and circuits first; small-group departures at the end.
+const sorted = [...interleavedTrips].sort((a, b) => Number(a.format === "Solo Series") - Number(b.format === "Solo Series"));
+const PAGE = 12;
 
 export type TourFilters = { region?: string; dest?: string; len?: string; style?: string; feel?: string };
 
@@ -61,8 +47,10 @@ export type TourFilters = { region?: string; dest?: string; len?: string; style?
  */
 export function TourFinder({ initial }: { initial: TourFilters }) {
   const uid = useId();
-  const [open, setOpen] = useState(false);
   const [f, setF] = useState<TourFilters>(initial);
+  // Filters start folded away unless the link that brought you here set some.
+  const [open, setOpen] = useState(Boolean(initial.dest || initial.len || initial.style || initial.feel));
+  const [limit, setLimit] = useState(PAGE);
 
   const region = (regions.some((r) => r.id === f.region) ? f.region : "all") as Region;
   const dest = f.dest ?? "";
@@ -73,6 +61,7 @@ export function TourFinder({ initial }: { initial: TourFilters }) {
   function set(next: TourFilters) {
     const merged = { ...f, ...next };
     setF(merged);
+    setLimit(PAGE);
     const q = new URLSearchParams();
     for (const [k, v] of Object.entries(merged)) if (v && v !== "all") q.set(k, v);
     const s = q.toString();
@@ -101,12 +90,11 @@ export function TourFinder({ initial }: { initial: TourFilters }) {
 
   return (
     <div>
-      {/* Region — the first, biggest choice */}
-      <div className="flex flex-col justify-between gap-6 border-b border-ink/15 md:flex-row md:items-end">
-        <div role="radiogroup" aria-label="Region" className="flex gap-6 md:gap-8">
+      {/* Region and the filter toggle, kept quiet */}
+      <div className="flex flex-wrap items-center justify-center gap-3 border-b border-ink/12 pb-6">
+        <div role="radiogroup" aria-label="Region" className="flex border border-ink/15">
           {regions.map((r) => {
             const on = r.id === region;
-            const count = allTrips.filter((t) => r.id === "all" || t.destination.group === r.id).length;
             return (
               <button
                 key={r.id}
@@ -114,13 +102,9 @@ export function TourFinder({ initial }: { initial: TourFilters }) {
                 role="radio"
                 aria-checked={on}
                 onClick={() => set({ region: r.id, dest: "" })}
-                className={cn(
-                  "-mb-px flex min-h-11 items-baseline gap-3 border-b-2 pb-4 transition-colors",
-                  on ? "border-ink text-ink" : "border-transparent text-ink/35 hover:text-ink/70",
-                )}
+                className={cn("label min-h-11 cursor-pointer px-5 transition-colors", on ? "bg-ink text-bone" : "text-ink hover:bg-ink/5")}
               >
-                <span className={cn("display text-[1.7rem] whitespace-nowrap sm:text-4xl md:text-5xl", on && "text-gold")}>{r.label}</span>
-                <span className="label tabular-nums">{count}</span>
+                {r.label}
               </button>
             );
           })}
@@ -130,15 +114,16 @@ export function TourFinder({ initial }: { initial: TourFilters }) {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls={`${uid}-filters`}
-          className="label mb-4 inline-flex min-h-11 items-center gap-3 self-start border border-ink/25 px-4 md:hidden"
+          className="label inline-flex min-h-11 cursor-pointer items-center gap-3 border border-ink/15 px-5 text-ink transition-colors hover:border-gold"
         >
           <SlidersHorizontal aria-hidden className="size-4" />
-          Filters{active.length ? ` · ${active.length}` : ""}
+          {open ? "Hide filters" : "Filters"}
+          {active.length ? ` · ${active.length}` : ""}
         </button>
       </div>
 
-      {/* Filters — always open on larger screens, a toggle on phones */}
-      <div id={`${uid}-filters`} className={cn("grid gap-8 border-b border-ink/15 py-8 md:grid md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-x-12", !open && "max-md:hidden")}>
+      {/* Filters, folded away until asked for */}
+      <div id={`${uid}-filters`} className={cn("grid gap-8 border-b border-ink/12 py-8 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-x-12", !open && "hidden")}>
         <div>
           <label htmlFor={`${uid}-dest`} className="label text-smoke">
             Destination
@@ -165,10 +150,9 @@ export function TourFinder({ initial }: { initial: TourFilters }) {
       </div>
 
       {/* Result count and active filters */}
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 py-6">
-        <p role="status" aria-atomic="true" className="display text-2xl">
-          {results.length} {results.length === 1 ? "tour" : "tours"}
-          {region !== "all" ? <span className="text-smoke"> · {regions.find((r) => r.id === region)?.label}</span> : null}
+      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 py-6">
+        <p role="status" aria-atomic="true" className="label text-smoke">
+          {filtered ? `${results.length} ${results.length === 1 ? "journey matches" : "journeys match"}` : "Every journey, across India and the world"}
         </p>
         {active.map((a) => (
           <button
@@ -191,7 +175,7 @@ export function TourFinder({ initial }: { initial: TourFilters }) {
 
       {results.length ? (
         <ul className="grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-6 md:gap-y-16 lg:grid-cols-3">
-          {results.map((t) => (
+          {results.slice(0, limit).map((t) => (
             <li
               key={`${t.destination.slug}-${t.slug}`}
               data-region={t.destination.group}
@@ -204,21 +188,31 @@ export function TourFinder({ initial }: { initial: TourFilters }) {
                 href={tripHref(t)}
                 image={t.image ?? t.destination.image}
                 alt={t.name}
-                kicker={`${t.destination.name}${t.destination.group === "beyond" ? ` · ${t.destination.country}` : ""}`}
+                kicker={`${t.destination.name}${t.destination.group === "beyond" && t.destination.name !== t.destination.country ? ` · ${t.destination.country}` : ""}`}
                 title={t.name}
                 line={t.summary}
-                meta={`${t.duration} · ${t.format}`}
+                meta={`${t.duration} · ${t.format === "Solo Series" ? "Small group" : t.format}`}
                 sizes="(min-width:1024px) 30vw, 50vw"
                 compact
               />
             </li>
           ))}
         </ul>
-      ) : (
+      ) : null}
+      {results.length > limit ? (
+        <div className="mt-14 text-center">
+          <button
+            type="button"
+            onClick={() => setLimit((n) => n + PAGE)}
+            className="label inline-flex h-12 cursor-pointer items-center justify-center border border-ink/70 px-8 text-ink transition-colors hover:bg-ink hover:text-bone"
+          >
+            Show more journeys · {results.length - limit} more
+          </button>
+        </div>
+      ) : null}
+      {results.length ? null : (
         <div className="border-y border-ink/15 py-16 text-center">
-          <p className="display text-4xl md:text-5xl">
-            Nothing quite matches.
-          </p>
+          <p className="display text-[2.2rem] text-ink md:text-5xl">Nothing quite matches</p>
           <p className="mx-auto mt-4 max-w-md text-smoke">
             Try removing a filter — or tell us what you have in mind, and we&apos;ll shape a journey around it.
           </p>

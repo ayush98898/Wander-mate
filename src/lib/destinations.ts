@@ -300,7 +300,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "udaipur-lakes-and-palaces",
-        image: "/images/journal/udaipur-lake-palace.jpg",
+        image: "/images/journal/udaipur-city-palace-aerial.jpg",
         name: "Udaipur: Lakes & Palaces",
         format: "Private",
         duration: "3N",
@@ -1151,7 +1151,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "cultural-triangle",
-        image: "/images/journal/sigiriya-aerial.jpg",
+        image: "/images/journal/sigiriya-drone.jpg",
         name: "The Cultural Triangle",
         format: "Circuit",
         duration: "5N",
@@ -1665,7 +1665,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "machu-picchu-unhurried",
-        image: "/images/journal/machu-picchu-terraces.jpg",
+        image: "/images/journal/machu-picchu-huayna.jpg",
         name: "Machu Picchu, Unhurried",
         format: "Private",
         duration: "5N",
@@ -1868,6 +1868,26 @@ export type TripWithPlace = Trip & { destination: Destination };
 export const allTrips: TripWithPlace[] = destinations.flatMap((d) =>
   d.trips.map((t) => ({ ...t, destination: d })),
 );
+
+/**
+ * Every trip, interleaved so a list reads across India and the world: one journey from
+ * each destination in turn, alternating India and beyond, rather than one place at a time.
+ */
+export const interleavedTrips: TripWithPlace[] = (() => {
+  const byPlace = new Map<string, TripWithPlace[]>();
+  for (const t of allTrips) byPlace.set(t.destination.slug, [...(byPlace.get(t.destination.slug) ?? []), t]);
+  const groups = [...byPlace.values()];
+  const ind = groups.filter((g) => g[0].destination.group === "india");
+  const bey = groups.filter((g) => g[0].destination.group === "beyond");
+  const order: TripWithPlace[][] = [];
+  for (let i = 0; i < Math.max(ind.length, bey.length); i++) {
+    if (ind[i]) order.push(ind[i]);
+    if (bey[i]) order.push(bey[i]);
+  }
+  const out: TripWithPlace[] = [];
+  for (let k = 0; out.length < allTrips.length; k++) for (const g of order) if (g[k]) out.push(g[k]);
+  return out;
+})();
 
 export function tripHref(t: TripWithPlace) {
   return t.href ?? `/destinations/${t.destination.slug}#${t.slug}`;
