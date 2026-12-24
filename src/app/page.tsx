@@ -194,7 +194,7 @@ export default function Home() {
   return (
     <>
       {/* ---------- 1 · Hero ---------- */}
-      <LuxHero slides={slides} film={{ src: "/videos/journeys-film.mp4", poster: "/videos/journeys-film-poster.jpg", place: "Agra · Ladakh · Kyoto · Varanasi", alt: "A short film: sunrise over Agra, Pangong Lake in Ladakh, the Golden Pavilion in Kyoto, the Ganga Aarti and the ghats of Varanasi at night" }}>
+      <LuxHero slides={slides} film={{ src: "/videos/journeys-film.mp4", poster: "/videos/journeys-film-poster.jpg", mobileSrc: "/videos/journeys-film-mobile.mp4", mobilePoster: "/videos/journeys-film-mobile-poster.jpg", place: "Agra · Cappadocia · Petra · Varanasi", alt: "A short film: the Taj Mahal through morning mist, balloons over Cappadocia at sunrise, the Treasury at Petra, camels crossing desert dunes, the Ganga Aarti and the ghats of Varanasi at night" }}>
         <div className="wrap flex min-h-[88svh] flex-col items-center justify-end pt-28 pb-14 text-center md:min-h-svh md:justify-center md:pb-28">
           <Rise>
             <p className="label text-bone/80">India · The world</p>

@@ -10,9 +10,10 @@ export type LuxSlide = { src: string; alt: string; place: string; position?: str
 
 const SLIDE_MS = 7000;
 
-export type LuxFilm = { src: string; poster: string; place: string; alt: string };
+/** `src`/`poster` are landscape for desktop; `mobileSrc`/`mobilePoster` are a lighter portrait cut for phones. */
+export type LuxFilm = { src: string; poster: string; mobileSrc?: string; mobilePoster?: string; place: string; alt: string };
 
-// Film only on wide screens: phones keep the lighter photo slideshow.
+// Which cut of the film to load. Null on the server, so the video only mounts in the browser.
 const wide = {
   subscribe: (cb: () => void) => {
     const mq = window.matchMedia("(min-width: 768px)");
@@ -20,8 +21,15 @@ const wide = {
     return () => mq.removeEventListener("change", cb);
   },
   get: () => window.matchMedia("(min-width: 768px)").matches,
-  server: () => false,
+  server: (): boolean | null => null,
 };
+
+// iOS only autoplays a video that is muted as a property, which React does not always set.
+function startMuted(el: HTMLVideoElement | null) {
+  if (!el) return;
+  el.muted = true;
+  if (el.autoplay) el.play().catch(() => {});
+}
 
 /**
  * Full-screen hero: photographs crossfade with a slow push-in, numbered progress
@@ -32,7 +40,9 @@ export function LuxHero({ slides, film, children }: { slides: LuxSlide[]; film?:
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const isWide = useSyncExternalStore(wide.subscribe, wide.get, wide.server);
-  const showFilm = Boolean(film) && isWide;
+  const showFilm = Boolean(film) && isWide !== null;
+  const filmSrc = film ? (isWide || !film.mobileSrc ? film.src : film.mobileSrc) : "";
+  const filmPoster = film ? (isWide || !film.mobilePoster ? film.poster : film.mobilePoster) : "";
   const [i, setI] = useState(0);
 
   useEffect(() => {
@@ -70,9 +80,11 @@ export function LuxHero({ slides, film, children }: { slides: LuxSlide[]; film?:
         ))}
         {showFilm && film ? (
           <video
+            key={filmSrc}
+            ref={startMuted}
             className="absolute inset-0 h-full w-full object-cover"
-            src={film.src}
-            poster={film.poster}
+            src={filmSrc}
+            poster={filmPoster}
             autoPlay={!reduce}
             muted
             loop
