@@ -14,6 +14,7 @@ import {
 
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
+import { BottomNav } from "@/components/site/bottom-nav";
 import { WhatsAppFab } from "@/components/site/whatsapp-fab";
 import { site } from "@/lib/content";
 import { JsonLd, organization, website } from "@/lib/seo";
@@ -115,6 +116,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <Footer />
         <WhatsAppFab />
+        <BottomNav />
+        {/* Room for the phone tab bar under the footer */}
+        <div aria-hidden className="h-16 md:hidden" />
       </body>
     </html>
   );

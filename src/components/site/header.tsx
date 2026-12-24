@@ -10,6 +10,14 @@ import { InstagramIcon, WhatsAppIcon } from "@/components/site/icons";
 import { nav, site, whatsappLink } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
+const primary = [
+  { href: "/destinations", label: "Destinations" },
+  { href: "/journeys", label: "Tours" },
+  { href: "/travel-guides", label: "Travel guides" },
+  { href: "/journal", label: "Journal" },
+  { href: "/about", label: "About" },
+];
+
 export function Header() {
   const pathname = usePathname();
   const reduce = useReducedMotion();
@@ -71,39 +79,68 @@ export function Header() {
           open && "text-bone",
         )}
       >
-        <div className="wrap grid h-16 grid-cols-[1fr_auto_1fr] items-center md:h-20">
-          <button
-            ref={menuBtn}
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="site-menu"
-            className="label group flex min-h-11 items-center gap-3 justify-self-start"
-          >
-            <span aria-hidden className="relative block h-3 w-6">
-              <span
-                className={cn(
-                  "absolute left-0 h-px w-6 bg-current transition-transform duration-500",
-                  open ? "top-1.5 rotate-45" : "top-0",
-                )}
-              />
-              <span
-                className={cn(
-                  "absolute left-0 h-px bg-current transition-all duration-500",
-                  open ? "top-1.5 w-6 -rotate-45" : "top-3 w-4 group-hover:w-6",
-                )}
-              />
-            </span>
-            {open ? "Close" : "Menu"}
-          </button>
-
-          <Link href="/" aria-label="WanderMate — home" className="text-[0.9rem] font-normal tracking-[0.3em] uppercase sm:text-[0.95rem] sm:tracking-[0.42em] md:text-[1.05rem]">
+        <div className="wrap flex h-16 items-center justify-between gap-6 md:h-20">
+          <Link href="/" aria-label="WanderMate — home" className="text-[0.95rem] font-medium tracking-[0.3em] uppercase md:text-[1.05rem]">
             WanderMate
           </Link>
 
-          <Link href="/plan" className="label ul flex min-h-11 items-center justify-self-end">
-            Enquire
-          </Link>
+          {/* Desktop: the menu is always in view */}
+          <nav aria-label="Primary" className="hidden items-center gap-8 text-[0.95rem] lg:flex">
+            {primary.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={pathname.startsWith(item.href) ? "page" : undefined}
+                className="ul py-2 opacity-90 hover:opacity-100 aria-[current=page]:opacity-100"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <a
+              href={whatsappLink("Namaste WanderMate! I'd like to plan a journey.")}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden items-center gap-2 text-[0.95rem] opacity-90 hover:opacity-100 xl:flex"
+            >
+              <WhatsAppIcon className="size-4" /> {site.phoneDisplay}
+            </a>
+            <Link
+              href="/plan"
+              className={cn(
+                "hidden min-h-11 items-center rounded-full px-5 text-[0.9rem] font-medium transition-colors md:inline-flex",
+                solid ? "bg-ink text-bone hover:bg-ochre" : "bg-bone text-ink hover:bg-ochre-lit",
+              )}
+            >
+              Plan a trip
+            </Link>
+            <button
+              ref={menuBtn}
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="site-menu"
+              aria-label={open ? "Close menu" : "Open menu"}
+              className="group flex size-11 items-center justify-center lg:hidden"
+            >
+              <span aria-hidden className="relative block h-3 w-6">
+                <span
+                  className={cn(
+                    "absolute left-0 h-px w-6 bg-current transition-transform duration-500",
+                    open ? "top-1.5 rotate-45" : "top-0",
+                  )}
+                />
+                <span
+                  className={cn(
+                    "absolute left-0 h-px w-6 bg-current transition-all duration-500",
+                    open ? "top-1.5 -rotate-45" : "top-3",
+                  )}
+                />
+              </span>
+            </button>
+          </div>
         </div>
       </header>
 
