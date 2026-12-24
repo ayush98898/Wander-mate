@@ -98,7 +98,7 @@ export default function PremiumPage() {
     <>
       <JsonLd data={premiumSchema} />
       {/* ---------- Hero ---------- */}
-      <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden text-bone">
+      <section className="grain relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden text-bone">
         <Image
           src="/images/premium/stock/hero-aarti.jpg"
           alt="The Aarti flame raised above the crowd on the ghats at night"
@@ -108,28 +108,29 @@ export default function PremiumPage() {
           style={{ objectPosition: "50% 22%" }}
           className="animate-kenburns -z-20 object-cover"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/30 to-black/45" />
-        <div className="wrap pt-36 pb-10 md:pb-14">
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/25 to-black/80" />
+        <div className="wrap flex flex-col items-center pt-32 pb-12 text-center md:pb-14">
           <Kicker light>
             {premium.name} · {premium.duration}
           </Kicker>
-          <h1 className="display mt-6 max-w-5xl text-[clamp(3.5rem,10vw,10rem)] leading-[0.92]">
+          <span aria-hidden className="mt-5 block h-px w-16 bg-gold" />
+          <h1 className="display mt-6 max-w-5xl text-[3rem] leading-[1] md:text-[6rem] md:leading-[0.96]">
             Varanasi, the eternal experience
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-bone/85">
-            {premium.tagline}. Three days with a companion who knows every lane, a boat of your own, and a seat beside the Aarti.
+          <p className="mt-6 max-w-xl text-[0.98rem] leading-relaxed text-bone/80 md:text-lg">
+            {premium.tagline}. Three days with a travel companion who knows every lane, a boat of your own, and a seat beside the Aarti.
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-6">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
             <EnquireButton light />
             <a href="#itinerary" className="label inline-flex min-h-12 items-center gap-3 border-b border-bone/50 hover:border-bone">
               See the three days <ArrowDown aria-hidden className="size-4" />
             </a>
           </div>
-          <dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-bone/25 pt-6 sm:grid-cols-3 lg:grid-cols-5">
+          <dl className="mt-12 grid w-full max-w-5xl grid-cols-2 gap-x-8 gap-y-6 border-t border-bone/25 pt-6 sm:grid-cols-3 lg:grid-cols-5">
             {premium.facts.map((f) => (
               <div key={f.k}>
                 <dt className="label text-bone/55">{f.k}</dt>
-                <dd className="mt-2 font-display text-2xl">{f.v}</dd>
+                <dd className="mt-2 font-display text-xl md:text-2xl">{f.v}</dd>
               </div>
             ))}
           </dl>
@@ -164,7 +165,7 @@ export default function PremiumPage() {
           <div className="grid gap-12 border-t border-ink/15 pt-12 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
             <Reveal>
               <Kicker>Why Varanasi</Kicker>
-              <h2 className="display mt-6 text-5xl md:text-6xl">
+              <h2 className="display mt-6 text-[2.3rem] leading-[1.04] md:text-[3.6rem]">
                 The city that transcends time
               </h2>
             </Reveal>
@@ -189,7 +190,7 @@ export default function PremiumPage() {
         <div className="wrap mt-24 md:mt-36">
           <Reveal>
             <Kicker>From the founders</Kicker>
-            <h2 className="display mt-6 max-w-3xl text-5xl md:text-6xl">
+            <h2 className="display mt-6 max-w-3xl text-[2.3rem] leading-[1.04] md:text-[3.6rem]">
               Hosted the way we&rsquo;d host our closest friends
             </h2>
           </Reveal>

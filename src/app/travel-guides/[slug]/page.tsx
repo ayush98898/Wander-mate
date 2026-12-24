@@ -107,24 +107,25 @@ export default async function TravelGuidePage({ params }: { params: Promise<{ sl
       <JsonLd data={schema} />
 
       {/* ---------- Hero ---------- */}
-      <header className="relative isolate flex min-h-[86svh] flex-col justify-end overflow-hidden text-bone">
+      <header className="grain relative isolate flex min-h-[78svh] flex-col items-center justify-center overflow-hidden text-bone md:min-h-[88svh]">
         <Image src={g.image} alt={g.imageAlt} fill priority sizes="100vw" style={{ objectPosition: g.imagePosition }} className="-z-20 object-cover" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/30 to-black/40" />
-        <div className="wrap pt-36 pb-12 md:pb-16">
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/25 to-black/75" />
+        <div className="wrap flex flex-col items-center pt-32 pb-16 text-center">
           <p className="label text-bone/75">
             <Link href="/travel-guides" className="hover:text-bone">
               India travel guides
             </Link>{" "}
             · {g.state} · <time dateTime={g.updated ?? g.published}>Updated {formatDate(g.updated ?? g.published)}</time>
           </p>
-          <h1 className="display mt-6 max-w-5xl text-[clamp(3rem,8vw,7rem)] leading-[0.95]">{g.name} travel guide</h1>
+          <span aria-hidden className="mt-5 block h-px w-16 bg-gold" />
+          <h1 className="display mt-6 max-w-5xl text-[2.9rem] leading-[1.02] md:text-[5.4rem] md:leading-[0.98]">{g.name} travel guide</h1>
         </div>
       </header>
 
       <article className="py-20 md:py-28">
         <div className="wrap grid gap-14 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:gap-20">
           <aside className="lg:sticky lg:top-28 lg:self-start">
-            <div className="border-t-2 border-ink pt-5">
+            <div className="border-t border-gold pt-5">
               <p className="label text-ochre">{g.name} at a glance</p>
               <dl className="mt-4">
                 {g.glance.map((f) => (

@@ -184,6 +184,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "braj-holi-unfiltered",
+        image: "/images/journal/braj-holi-barsana-colour.jpg",
         name: "Braj Holi Unfiltered",
         format: "Solo Series",
         duration: "3N",
@@ -193,6 +194,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "vrindavan-family-darshan",
+        image: "/images/journal/braj-holi-vrindavan-temple.jpg",
         name: "Vrindavan Family Darshan",
         format: "Private",
         duration: "2 – 3N",
@@ -202,6 +204,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "janmashtami-in-braj",
+        image: "/images/journal/braj-holi-singers.jpg",
         name: "Janmashtami in Braj",
         format: "Festival",
         duration: "2N",
@@ -234,6 +237,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "ganga-stillness",
+        image: "/images/journal/rishikesh-tera-manzil-ganga.jpg",
         name: "Ganga Stillness",
         format: "Private",
         duration: "3 – 4N",
@@ -243,6 +247,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "haridwar-rishikesh-darshan",
+        image: "/images/journal/haridwar-har-ki-pauri.jpg",
         name: "Haridwar & Rishikesh Darshan",
         format: "Private",
         duration: "2 – 3N",
@@ -252,6 +257,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "ganga-source-to-kashi",
+        image: "/images/journal/rishikesh-valley-sunset.jpg",
         name: "The Ganga, Source to Kashi",
         format: "Circuit",
         duration: "7N",
@@ -284,6 +290,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "rajputana-in-private",
+        image: "/images/journal/amber-fort-from-maota.jpg",
         name: "Rajputana in Private",
         format: "Circuit",
         duration: "7 – 9N",
@@ -293,6 +300,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "udaipur-lakes-and-palaces",
+        image: "/images/journal/udaipur-lake-palace.jpg",
         name: "Udaipur: Lakes & Palaces",
         format: "Private",
         duration: "3N",
@@ -302,6 +310,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "jaipur-crafts-trail",
+        image: "/images/journal/jaipur-hawa-mahal-facade.jpg",
         name: "Jaipur Crafts Trail",
         format: "Private",
         duration: "2 – 3N",
@@ -311,6 +320,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "jodhpur-unfiltered",
+        image: "/images/journal/jodhpur-blue-city-aerial.jpg",
         name: "Jodhpur Unfiltered",
         format: "Solo Series",
         duration: "3N",
@@ -345,6 +355,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "stone-and-sculpture",
+        image: "/images/journal/khajuraho-kandariya.jpg",
         name: "Stone & Sculpture",
         format: "Circuit",
         duration: "3 – 4N",
@@ -354,6 +365,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "khajuraho-dance-festival",
+        image: "/images/journal/khajuraho-lakshmana.jpg",
         name: "Khajuraho Dance Festival",
         format: "Festival",
         duration: "3N",
@@ -363,6 +375,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "orchha-river-town",
+        image: "/images/journal/khajuraho-western-group.jpg",
         name: "Orchha, River Town",
         format: "Private",
         duration: "2N",
@@ -394,6 +407,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "hampi-unfiltered",
+        image: "/images/journal/hampi-boulders-sunset.jpg",
         name: "Hampi Unfiltered",
         format: "Solo Series",
         duration: "3N",
@@ -403,6 +417,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "cradle-of-temple-architecture",
+        image: "/images/journal/hampi-virupaksha-aerial.jpg",
         name: "Cradle of Temple Architecture",
         format: "Circuit",
         duration: "5N",
@@ -412,6 +427,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "hampi-in-private",
+        image: "/images/journal/hampi-vittala-chariot.jpg",
         name: "Hampi in Private",
         format: "Private",
         duration: "3N",
@@ -443,6 +459,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "temple-country",
+        image: "/images/journal/brihadeeswarar-vimana-thanjavur.jpg",
         name: "Temple Country",
         format: "Circuit",
         duration: "5 – 6N",
@@ -461,6 +478,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "chola-heritage-trail",
+        image: "/images/journal/airavatesvara-darasuram-relief.jpg",
         name: "Chola Heritage Trail",
         format: "Private",
         duration: "4N",
@@ -493,6 +511,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "jagannath-darshan",
+        image: "/images/journal/bhubaneswar-mukteswar-group.jpg",
         name: "Jagannath Darshan",
         format: "Private",
         duration: "2 – 3N",
@@ -511,6 +530,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "odisha-temples-and-crafts",
+        image: "/images/journal/konark-jagamohana.jpg",
         name: "Temples & Crafts of Odisha",
         format: "Private",
         duration: "4N",
@@ -544,6 +564,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "taj-at-first-light",
+        image: "/images/journal/agra-taj-dawn.jpg",
         name: "The Taj at First Light",
         format: "Private",
         duration: "2N",
@@ -553,6 +574,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "mughal-heartland",
+        image: "/images/journal/fatehpur-sikri-buland-darwaza.jpg",
         name: "The Mughal Heartland",
         format: "Circuit",
         duration: "4N",
@@ -562,6 +584,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "marble-and-memory",
+        image: "/images/journal/agra-itimad-ud-daulah.jpg",
         name: "Marble & Memory",
         format: "Private",
         duration: "3N",
@@ -593,6 +616,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "seven-cities-of-delhi",
+        image: "/images/journal/delhi-qutub-minar-twilight.jpg",
         name: "Seven Cities of Delhi",
         format: "Private",
         duration: "3N",
@@ -602,6 +626,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "old-delhi-after-dark",
+        image: "/images/journal/jama-masjid-arch.jpg",
         name: "Old Delhi After Dark",
         format: "Solo Series",
         duration: "2N",
@@ -611,6 +636,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "sufi-delhi",
+        image: "/images/journal/humayun-tomb-facade-sky.jpg",
         name: "Sufi Delhi",
         format: "Private",
         duration: "2N",
@@ -643,6 +669,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "golden-temple-at-dawn",
+        image: "/images/journal/golden-temple-pool.jpg",
         name: "Golden Temple at Dawn",
         format: "Private",
         duration: "2N",
@@ -652,6 +679,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "punjab-heritage-trail",
+        image: "/images/journal/amritsar-golden-temple-aerial-dusk.jpg",
         name: "Punjab Heritage Trail",
         format: "Circuit",
         duration: "4N",
@@ -661,6 +689,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "amritsari-by-the-plate",
+        image: "/images/journal/golden-temple-evening.jpg",
         name: "Amritsari by the Plate",
         format: "Solo Series",
         duration: "2N",
@@ -692,6 +721,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "monasteries-of-the-indus",
+        image: "/images/journal/thiksey-monastery-hill.jpg",
         name: "Monasteries of the Indus",
         format: "Private",
         duration: "5N",
@@ -701,6 +731,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "hemis-festival",
+        image: "/images/journal/thiksey-stupas-flags.jpg",
         name: "Hemis Festival",
         format: "Festival",
         duration: "5N",
@@ -710,6 +741,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "nubra-and-the-high-passes",
+        image: "/images/journal/ladakh-nubra-valley.jpg",
         name: "Nubra & the High Passes",
         format: "Circuit",
         duration: "7N",
@@ -741,6 +773,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "durga-puja-in-kolkata",
+        image: "/images/journal/durga-pandal.jpg",
         name: "Durga Puja in Kolkata",
         format: "Festival",
         duration: "4N",
@@ -750,6 +783,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "old-calcutta",
+        image: "/images/journal/victoria-memorial-sunset-reflection.jpg",
         name: "Old Calcutta",
         format: "Private",
         duration: "3N",
@@ -759,6 +793,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "tagore-and-terracotta",
+        image: "/images/journal/kumartuli-artisan.jpg",
         name: "Tagore & Terracotta",
         format: "Circuit",
         duration: "5N",
@@ -791,6 +826,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "the-spice-coast",
+        image: "/images/journal/kerala-kettuvallam.jpg",
         name: "The Spice Coast",
         format: "Private",
         duration: "3N",
@@ -809,6 +845,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "arts-and-backwaters",
+        image: "/images/journal/alleppey-houseboat-sunset.jpg",
         name: "Arts & Backwaters",
         format: "Circuit",
         duration: "6N",
@@ -841,6 +878,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "stepwells-and-sun-temples",
+        image: "/images/journal/gujarat-modhera-sun-temple-sunset.jpg",
         name: "Stepwells & Sun Temples",
         format: "Circuit",
         duration: "4N",
@@ -850,6 +888,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "the-pols-of-ahmedabad",
+        image: "/images/journal/gujarat-adalaj-balcony.jpg",
         name: "The Pols of Ahmedabad",
         format: "Private",
         duration: "2N",
@@ -859,6 +898,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "kutch-and-the-white-rann",
+        image: "/images/journal/rann-kutch-camel.jpg",
         name: "Kutch & the White Rann",
         format: "Circuit",
         duration: "5N",
@@ -890,6 +930,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "churches-of-old-goa",
+        image: "/images/journal/goa-bom-jesus-basilica.jpg",
         name: "Churches of Old Goa",
         format: "Private",
         duration: "2N",
@@ -899,6 +940,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "fontainhas-and-feni",
+        image: "/images/journal/goa-fontainhas-house.jpg",
         name: "Fontainhas & Feni",
         format: "Solo Series",
         duration: "2N",
@@ -908,6 +950,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "temples-and-spice-farms",
+        image: "/images/journal/goa-south-beach-palms.jpg",
         name: "Temples & Spice Farms",
         format: "Private",
         duration: "3N",
@@ -939,6 +982,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "under-the-bodhi-tree",
+        image: "/images/journal/mahabodhi-temple.jpg",
         name: "Under the Bodhi Tree",
         format: "Private",
         duration: "2N",
@@ -948,6 +992,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "nalanda-and-rajgir",
+        image: "/images/journal/bodh-gaya-great-buddha.jpg",
         name: "Nalanda & Rajgir",
         format: "Circuit",
         duration: "4N",
@@ -957,6 +1002,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "kashi-to-bodh-gaya",
+        image: "/images/journal/dhamek-stupa.jpg",
         name: "Kashi to Bodh Gaya",
         format: "Circuit",
         duration: "5N",
@@ -988,6 +1034,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "caves-of-the-deccan",
+        image: "/images/journal/ajanta-chaitya-facade.jpg",
         name: "Caves of the Deccan",
         format: "Private",
         duration: "3N",
@@ -997,6 +1044,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "ellora-and-grishneshwar",
+        image: "/images/journal/ellora-kailasa.jpg",
         name: "Ellora & Grishneshwar",
         format: "Private",
         duration: "2N",
@@ -1006,6 +1054,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "domes-of-the-deccan",
+        image: "/images/journal/ajanta-chaitya-hall.jpg",
         name: "Domes of the Deccan",
         format: "Circuit",
         duration: "6N",
@@ -1039,6 +1088,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "kathmandu-valley-heritage",
+        image: "/images/journal/patan-durbar-square.jpg",
         name: "Kathmandu Valley Heritage",
         format: "Private",
         duration: "4N",
@@ -1048,6 +1098,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "kashi-to-kathmandu",
+        image: "/images/journal/pashupatinath-bagmati.jpg",
         name: "Kashi to Kathmandu",
         format: "Circuit",
         duration: "6 – 7N",
@@ -1057,6 +1108,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "footsteps-of-the-buddha",
+        image: "/images/journal/boudhanath-stupa.jpg",
         name: "Footsteps of the Buddha",
         format: "Circuit",
         duration: "5N",
@@ -1089,6 +1141,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "ramayana-trail",
+        image: "/images/journal/sigiriya-pidurangala.jpg",
         name: "The Ramayana Trail",
         format: "Circuit",
         duration: "6N",
@@ -1098,6 +1151,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "cultural-triangle",
+        image: "/images/journal/sigiriya-aerial.jpg",
         name: "The Cultural Triangle",
         format: "Circuit",
         duration: "5N",
@@ -1107,6 +1161,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "esala-perahera",
+        image: "/images/journal/temple-of-the-tooth-moat.jpg",
         name: "Kandy Esala Perahera",
         format: "Festival",
         duration: "3N",
@@ -1139,6 +1194,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "dzongs-and-valleys",
+        image: "/images/journal/bhutan-temple-mountains.jpg",
         name: "Dzongs & Valleys",
         format: "Private",
         duration: "5N",
@@ -1148,6 +1204,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "tshechu-festival",
+        image: "/images/journal/tigers-nest-prayer-flags.jpg",
         name: "Tshechu Festival",
         format: "Festival",
         duration: "5N",
@@ -1157,6 +1214,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "bhutan-in-stillness",
+        image: "/images/journal/tigers-nest-cliff-valley.jpg",
         name: "Bhutan in Stillness",
         format: "Private",
         duration: "4N",
@@ -1189,6 +1247,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "angkor-in-depth",
+        image: "/images/journal/angkor-wat.jpg",
         name: "Angkor in Depth",
         format: "Private",
         duration: "4N",
@@ -1198,6 +1257,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "beyond-angkor",
+        image: "/images/journal/ta-prohm-tree.jpg",
         name: "Beyond Angkor",
         format: "Private",
         duration: "3N",
@@ -1207,6 +1267,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "angkor-and-phnom-penh",
+        image: "/images/journal/bayon-stone-faces.jpg",
         name: "Angkor & Phnom Penh",
         format: "Circuit",
         duration: "6N",
@@ -1239,6 +1300,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "borobudur-and-prambanan",
+        image: "/images/journal/borobudur-stupas.jpg",
         name: "Borobudur & Prambanan",
         format: "Private",
         duration: "4N",
@@ -1248,6 +1310,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "bali-temples-and-terraces",
+        image: "/images/journal/bali-jatiluwih-terraces.jpg",
         name: "Bali: Temples & Terraces",
         format: "Private",
         duration: "5N",
@@ -1257,6 +1320,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "java-to-bali",
+        image: "/images/journal/prambanan-temples.jpg",
         name: "Java to Bali",
         format: "Circuit",
         duration: "8N",
@@ -1291,6 +1355,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "temples-of-kyoto",
+        image: "/images/journal/kyoto-kiyomizu-autumn.jpg",
         name: "Temples of Kyoto",
         format: "Private",
         duration: "5N",
@@ -1309,6 +1374,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "the-craft-of-kyoto",
+        image: "/images/journal/kyoto-yasaka-night-lanterns.jpg",
         name: "The Craft of Kyoto",
         format: "Private",
         duration: "4N",
@@ -1340,6 +1406,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "city-on-two-continents",
+        image: "/images/journal/hagia-sophia-aerial.jpg",
         name: "City on Two Continents",
         format: "Private",
         duration: "4N",
@@ -1349,6 +1416,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "the-rumi-trail",
+        image: "/images/journal/suleymaniye-mosque.jpg",
         name: "The Rumi Trail",
         format: "Circuit",
         duration: "6N",
@@ -1358,6 +1426,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "cappadocia-at-dawn",
+        image: "/images/journal/cappadocia-balloons-valley.jpg",
         name: "Cappadocia at Dawn",
         format: "Private",
         duration: "3N",
@@ -1389,6 +1458,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "petra-by-night",
+        image: "/images/journal/petra-by-night.jpg",
         name: "Petra by Night",
         format: "Private",
         duration: "4N",
@@ -1398,6 +1468,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "stars-over-wadi-rum",
+        image: "/images/journal/wadi-rum-dome-camp.jpg",
         name: "Stars over Wadi Rum",
         format: "Private",
         duration: "3N",
@@ -1438,6 +1509,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "pyramids-and-old-cairo",
+        image: "/images/journal/giza-sunset.jpg",
         name: "Pyramids & Old Cairo",
         format: "Private",
         duration: "3N",
@@ -1447,6 +1519,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "the-nile-by-dahabiya",
+        image: "/images/journal/luxor-temple-pylon.jpg",
         name: "The Nile by Dahabiya",
         format: "Private",
         duration: "6N",
@@ -1456,6 +1529,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "abu-simbel-at-sunrise",
+        image: "/images/journal/abu-simbel-ramesses-colossi.jpg",
         name: "Abu Simbel at Sunrise",
         format: "Circuit",
         duration: "8N",
@@ -1487,6 +1561,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "inside-the-medina-of-fes",
+        image: "/images/journal/fes-tannery.jpg",
         name: "Inside the Medina of Fes",
         format: "Private",
         duration: "3N",
@@ -1496,6 +1571,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "imperial-cities",
+        image: "/images/journal/bab-bou-jeloud.jpg",
         name: "Imperial Cities",
         format: "Circuit",
         duration: "7N",
@@ -1505,6 +1581,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "over-the-atlas-to-the-sahara",
+        image: "/images/journal/merzouga-caravan-sunset.jpg",
         name: "Over the Atlas to the Sahara",
         format: "Circuit",
         duration: "6N",
@@ -1536,6 +1613,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "silk-road-cities",
+        image: "/images/journal/bukhara-poi-kalyan-panorama.jpg",
         name: "Silk Road Cities",
         format: "Circuit",
         duration: "7N",
@@ -1545,6 +1623,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "timurs-samarkand",
+        image: "/images/journal/registan-night.jpg",
         name: "Timur's Samarkand",
         format: "Private",
         duration: "3N",
@@ -1554,6 +1633,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "roots-of-the-mughals",
+        image: "/images/journal/shah-i-zinda-tiles.jpg",
         name: "Roots of the Mughals",
         format: "Circuit",
         duration: "8N",
@@ -1585,6 +1665,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "machu-picchu-unhurried",
+        image: "/images/journal/machu-picchu-terraces.jpg",
         name: "Machu Picchu, Unhurried",
         format: "Private",
         duration: "5N",
@@ -1594,6 +1675,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "inti-raymi",
+        image: "/images/journal/cusco-cathedral-facade.jpg",
         name: "Inti Raymi",
         format: "Festival",
         duration: "5N",
@@ -1603,6 +1685,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "weavers-of-the-andes",
+        image: "/images/journal/cusco-rooftops-flags.jpg",
         name: "Weavers of the Andes",
         format: "Private",
         duration: "4N",
@@ -1634,6 +1717,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "classical-greece",
+        image: "/images/journal/parthenon-blue-sky.jpg",
         name: "Classical Greece",
         format: "Circuit",
         duration: "6N",
@@ -1643,6 +1727,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "monasteries-of-meteora",
+        image: "/images/journal/meteora-roussanou.jpg",
         name: "Monasteries of Meteora",
         format: "Private",
         duration: "3N",
@@ -1652,6 +1737,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "athens-in-depth",
+        image: "/images/journal/acropolis-night-aerial.jpg",
         name: "Athens in Depth",
         format: "Private",
         duration: "3N",
@@ -1683,6 +1769,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "rome-in-depth",
+        image: "/images/journal/colosseum-aerial.jpg",
         name: "Rome in Depth",
         format: "Private",
         duration: "4N",
@@ -1701,6 +1788,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "rome-to-assisi",
+        image: "/images/journal/vatican-st-peters-dome-sunset.jpg",
         name: "Rome to Assisi",
         format: "Circuit",
         duration: "6N",
@@ -1732,6 +1820,7 @@ export const destinations: Destination[] = [
     trips: [
       {
         slug: "ancient-capitals",
+        image: "/images/journal/phra-si-rattana-chedi.jpg",
         name: "Ancient Capitals",
         format: "Circuit",
         duration: "6N",
@@ -1741,6 +1830,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "temples-of-chiang-mai",
+        image: "/images/journal/chiang-mai-doi-suthep-chedi.jpg",
         name: "Temples of Chiang Mai",
         format: "Private",
         duration: "4N",
@@ -1750,6 +1840,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "yi-peng-and-loy-krathong",
+        image: "/images/journal/yi-peng-lanterns.jpg",
         name: "Yi Peng & Loy Krathong",
         format: "Festival",
         duration: "5N",

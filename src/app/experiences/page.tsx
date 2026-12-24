@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
+import { ParallaxImage, Rise } from "@/components/site/lux/effects";
+import { SectionHead, Statement } from "@/components/site/lux/section-head";
 import { PageHero } from "@/components/site/page-hero";
-import { Reveal } from "@/components/site/reveal";
-import { Btn } from "@/components/site/ui";
 import { experiences, feelings } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { abs, breadcrumbs, JsonLd, ORG_ID, pageMeta } from "@/lib/seo";
@@ -49,49 +48,38 @@ export default function ExperiencesPage() {
       <PageHero
         image="/images/aarti-priest.jpg"
         label="Experiences · from 04:30 to midnight"
-        title={
-          <>
-            Hours you&apos;ll keep.
-          </>
-        }
-        intro="Add any of these to a journey. Each is led by someone who knows its story — the priest, the weaver, the boatman, the cook."
+        title="Hours you will keep"
+        intro="Private experiences in Varanasi, from a sunrise boat to a night food walk."
       />
 
-      <section className="py-24 md:py-32">
-        <div className="wrap space-y-28 md:space-y-40">
-          {sorted.map((e, i) => (
-            <article key={e.slug} id={e.slug} className="grid scroll-mt-28 items-center gap-10 md:grid-cols-12">
-              <Reveal className={cn("md:col-span-6", i % 2 ? "md:order-2 md:col-start-7" : "")}>
-                <div className="relative aspect-[4/5] overflow-hidden bg-stone">
-                  <Image src={e.image} alt={e.title} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
-                </div>
-              </Reveal>
-              <Reveal delay={0.08} className={cn("md:col-span-5", i % 2 ? "md:col-start-1 md:row-start-1" : "md:col-start-8")}>
-                <div className="flex items-baseline justify-between border-b border-ink/15 pb-4">
-                  <span className="display text-6xl md:text-7xl">{e.time}</span>
-                  <span className="label text-smoke">{e.duration}</span>
-                </div>
-                <p className="label mt-6 text-ochre">{e.kicker}</p>
-                <h2 className="display mt-3 text-5xl leading-[0.95] md:text-6xl">{e.title}</h2>
-                <p className="mt-6 text-lg leading-relaxed text-ink-2">{e.body}</p>
-                <p className="label mt-6 text-smoke">For {e.feelings.map((f) => feelingLabel[f].toLowerCase()).join(" · ")}</p>
-                <Link href={`/plan?experience=${e.slug}`} className="label ul mt-8 inline-block">
-                  Add to a journey →
-                </Link>
-              </Reveal>
-            </article>
-          ))}
-        </div>
-      </section>
+      <Statement>Each hour is led by someone who knows its story: the priest, the weaver, the boatman, the cook.</Statement>
 
-      <section className="bg-ink py-24 text-bone md:py-32">
-        <div className="wrap flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-          <p className="display max-w-3xl text-5xl md:text-7xl">
-            Weave them into one unhurried journey.
-          </p>
-          <Btn href="/plan" variant="light">
-            Plan a journey
-          </Btn>
+      <section className="bg-ivory py-16 md:py-28">
+        <div className="wrap">
+          <SectionHead kicker="Varanasi, hour by hour" lines={["From first light", "to midnight"]} sub="Add any of these to a journey, or weave several into one unhurried day." />
+          <div className="space-y-16 md:space-y-32">
+            {sorted.map((e, i) => (
+              <article key={e.slug} id={e.slug} className="grid scroll-mt-28 items-center gap-6 md:grid-cols-12 md:gap-10">
+                <Rise className={cn("md:col-span-6", i % 2 ? "md:order-2 md:col-start-7" : "")}>
+                  <ParallaxImage src={e.image} alt={e.title} sizes="(min-width:768px) 50vw, 100vw" className="aspect-[4/5] md:aspect-[5/6]" amount={6} />
+                </Rise>
+                <Rise delay={0.08} className={cn("md:col-span-5", i % 2 ? "md:col-start-1 md:row-start-1" : "md:col-start-8")}>
+                  <div className="flex items-baseline justify-between border-b border-gold/40 pb-4">
+                    <span className="display text-5xl text-gold tabular-nums md:text-7xl">{e.time}</span>
+                    <span className="label text-smoke">{e.duration}</span>
+                  </div>
+                  <p className="label mt-6 text-gold">{e.kicker}</p>
+                  <h2 className="display mt-3 text-[2.4rem] leading-[1.02] text-ink md:text-6xl">{e.title}</h2>
+                  <p className="mt-5 text-[0.98rem] leading-relaxed text-smoke md:text-lg">{e.body}</p>
+                  <p className="label mt-5 text-smoke">For {e.feelings.map((f) => feelingLabel[f].toLowerCase()).join(" · ")}</p>
+                  <Link href={`/plan?experience=${e.slug}`} className="label group relative mt-7 inline-flex min-h-11 cursor-pointer items-center pb-1 text-ink">
+                    Add to a journey
+                    <span aria-hidden className="absolute inset-x-0 bottom-1 h-px origin-left bg-gold transition-transform duration-500 group-hover:scale-x-50" />
+                  </Link>
+                </Rise>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
     </>

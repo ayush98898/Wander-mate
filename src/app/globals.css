@@ -3,17 +3,18 @@
 /* WanderMate v2 — see design-system/wandermate/MASTER.md */
 
 @theme {
-  /* Brand: WanderMate navy (#072268) and off-white. The "ochre" names are kept
-     for existing classes but now hold the brand's lighter blues. */
+  /* Brand: WanderMate navy (#072268), white, ivory and a thin antique gold.
+     The "ochre" and "river" names are kept for existing classes: ochre is now
+     a deep gold for actions and accents, ochre-lit a pale gold for use on navy. */
   --color-ink: #072268;
   --color-ink-2: #23336b;
   --color-bone: #ffffff;
-  --color-paper: #f4f6fb;
+  --color-paper: #faf7f2; /* warm off-white panel ground */
   --color-stone: #d6d9e2;
   --color-smoke: #5b6380;
-  --color-ochre: #1f45d6; /* royal blue — actions and highlights */
-  --color-ochre-lit: #9db4ff; /* royal blue, light — accents on navy */
-  --color-river: #1838b8; /* royal blue band */
+  --color-ochre: #85683a; /* deep antique gold — accents and links on light grounds (4.9:1 on white) */
+  --color-ochre-lit: #d9c49b; /* pale gold — accents on navy */
+  --color-river: #072268; /* was a royal blue band; now the brand navy */
   --color-gold: #a8874f; /* thin luxury accent: rules, numerals, small labels */
   --color-ivory: #f7f4ee; /* warm section ground */
 

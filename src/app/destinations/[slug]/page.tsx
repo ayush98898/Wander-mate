@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { DestinationPlate } from "@/components/site/destination-plate";
 import { HeritageStore } from "@/components/site/heritage-store";
+import { PhotoCard } from "@/components/site/lux/photo-card";
+import { MoreLink, SectionHead } from "@/components/site/lux/section-head";
 import { Reveal } from "@/components/site/reveal";
 import { SplitHeading } from "@/components/site/split-heading";
 import { TripCard } from "@/components/site/trip-card";
-import { Btn, Eyebrow } from "@/components/site/ui";
+import { Btn } from "@/components/site/ui";
 import { feelings } from "@/lib/content";
 import { allTrips, destinations, getDestination, tripHref } from "@/lib/destinations";
 import { livePosts, readTime } from "@/lib/journal";
@@ -85,52 +86,43 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
     <>
       <JsonLd data={schema} />
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-ink text-bone">
+      <section className="grain relative isolate overflow-hidden bg-ink text-bone">
         <DestinationPlate d={d} priority sizes="100vw" showName={false} className="absolute inset-0 -z-10 opacity-90" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/40 to-black/30" />
-        <div className="wrap flex min-h-[82svh] flex-col justify-end pt-32 pb-12 md:pb-16">
-          <p className="label text-bone/75">
-            {d.country} · {d.status}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/25 to-black/80" />
+        <div className="wrap flex min-h-[78svh] flex-col items-center justify-center pt-32 pb-14 text-center md:min-h-[90svh]">
+          <p className="label text-bone/80">
+            {d.country}
+            {d.status === "Now" ? "" : ` · ${d.status}`}
           </p>
-          <SplitHeading as="h1" onLoad className="display mt-5 max-w-6xl text-[3.6rem] sm:text-7xl md:text-8xl lg:text-[9rem]">
+          <span aria-hidden className="mt-5 block h-px w-16 bg-gold" />
+          <SplitHeading as="h1" onLoad className="display mt-6 max-w-5xl text-[3.2rem] leading-[1] sm:text-7xl md:text-[6.4rem]">
             {d.name}
           </SplitHeading>
-          <p className="mt-6 max-w-xl text-lg text-bone/80">{d.line}</p>
-          <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-bone/25 pt-6 text-sm md:grid-cols-4">
-            <div>
-              <dt className="label text-bone/55">Base</dt>
-              <dd className="mt-1 font-display text-2xl">{d.hub}</dd>
-            </div>
+          <p className="mt-6 max-w-xl text-[0.98rem] leading-relaxed text-bone/80 md:text-lg">{d.line}</p>
+          <dl className="mt-10 grid w-full max-w-3xl grid-cols-2 gap-6 border-t border-bone/25 pt-6 md:grid-cols-3">
             <div>
               <dt className="label text-bone/55">Best time</dt>
-              <dd className="mt-1 font-display text-2xl">{d.season}</dd>
+              <dd className="mt-1 font-display text-xl md:text-2xl">{d.season}</dd>
             </div>
-            <div className="col-span-2">
-              <dt className="label text-bone/55">Also</dt>
-              <dd className="mt-1 font-display text-2xl">{d.places.join(", ")}</dd>
+            <div>
+              <dt className="label text-bone/55">Journeys</dt>
+              <dd className="mt-1 font-display text-xl md:text-2xl">{trips.length}</dd>
+            </div>
+            <div className="col-span-2 md:col-span-1">
+              <dt className="label text-bone/55">Places</dt>
+              <dd className="mt-1 font-display text-xl md:text-2xl">{d.places.slice(0, 3).join(", ")}</dd>
             </div>
           </dl>
         </div>
       </section>
 
       {/* Journeys */}
-      <section className="py-24 md:py-32">
+      <section className="bg-ivory py-16 md:py-28">
         <div className="wrap">
-          <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <Eyebrow index="01" className="text-smoke">
-                Journeys in {d.name}
-              </Eyebrow>
-              <h2 className="display mt-6 text-5xl md:text-7xl">
-                {trips.length} ways in.
-              </h2>
-            </div>
-            <p className="max-w-sm text-smoke">{statusNote[d.status]}</p>
-          </div>
-
-          <div className="space-y-20">
+          <SectionHead kicker={`Journeys in ${d.name}`} lines={["Ways to travel", `in ${d.name}`]} sub={statusNote[d.status]} />
+          <div className="space-y-16 md:space-y-24">
             {trips.map((t, i) => (
-              <article key={t.slug} id={t.slug} className="grid scroll-mt-28 gap-8 border-t border-ink/15 pt-10 md:grid-cols-12">
+              <article key={t.slug} id={t.slug} className="grid scroll-mt-28 gap-6 border-t border-gold/30 pt-10 md:grid-cols-12 md:gap-8">
                 <Reveal className="md:col-span-5">
                   <TripCard trip={t} sizes="(min-width:768px) 40vw, 100vw" />
                 </Reveal>
@@ -138,10 +130,10 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
                   <p className="label text-smoke">
                     {String(i + 1).padStart(2, "0")} · {t.format} · {t.duration}
                   </p>
-                  <p className="display mt-4 text-3xl leading-[1.08] md:text-4xl">{t.summary}</p>
+                  <p className="display mt-4 text-[1.7rem] leading-[1.15] text-ink md:text-[2.2rem]">{t.summary}</p>
                   <ul className="mt-6 divide-y divide-ink/12 border-y border-ink/12">
                     {t.highlights.map((h) => (
-                      <li key={h} className="py-3">
+                      <li key={h} className="py-3 text-[0.95rem] text-smoke">
                         {h}
                       </li>
                     ))}
@@ -162,21 +154,16 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
       </section>
 
       {/* Experiences */}
-      <section className="bg-ink py-24 text-bone md:py-32">
+      <section className="bg-ink py-16 text-bone md:py-28">
         <div className="wrap">
-          <Eyebrow index="02" className="text-bone/55">
-            Experiences in {d.name}
-          </Eyebrow>
-          <h2 className="display mt-6 text-5xl md:text-7xl">
-            Add to any journey.
-          </h2>
-          <ol className="mt-14 grid border-t border-bone/15 md:grid-cols-3">
+          <SectionHead kicker={`Experiences in ${d.name}`} lines={["Add to any journey"]} light />
+          <ol className="grid border-t border-gold/40 md:grid-cols-3">
             {d.experiences.map((e, i) => (
               <li key={e.name} className="border-b border-bone/15 py-8 md:border-r md:border-b-0 md:px-8 md:first:pl-0 md:last:border-r-0">
-                <p className="label text-ochre-lit">
+                <p className="label text-gold">
                   {String(i + 1).padStart(2, "0")} · {feelingLabel[e.feeling]}
                 </p>
-                <h3 className="display mt-5 text-4xl">{e.name}</h3>
+                <h3 className="display mt-5 text-[2rem] leading-[1.08]">{e.name}</h3>
                 <p className="mt-3 text-bone/70">{e.line}</p>
               </li>
             ))}
@@ -186,43 +173,28 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
 
       {/* Guides and stories about this place, from the Journal */}
       {guides.length ? (
-        <section className="border-t border-ink/12 bg-paper py-24 md:py-32">
+        <section className="bg-bone py-16 md:py-28">
           <div className="wrap">
-            <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <div>
-                <Eyebrow className="text-smoke">From the Journal</Eyebrow>
-                <h2 className="display mt-6 text-5xl leading-[1] md:text-7xl">
-                  Before you go to {d.name}
-                </h2>
-              </div>
-              <Btn href={d.slug === "kashi" ? "/varanasi-travel-guide" : "/journal"} variant="line">
-                {d.slug === "kashi" ? "Varanasi travel guide" : "All guides"}
-              </Btn>
-            </div>
-            <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            <SectionHead kicker="From the Journal" lines={[`Before you go to ${d.name}`]} />
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-6 lg:grid-cols-3">
               {guides.slice(0, 6).map((p) => (
                 <li key={p.slug}>
-                  <Link href={`/journal/${p.slug}`} className="group block">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-ink">
-                      <Image
-                        src={p.image}
-                        alt={p.imageAlt}
-                        fill
-                        sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw"
-                        style={{ objectPosition: p.imagePosition }}
-                        className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-expo)] group-hover:scale-[1.04]"
-                      />
-                    </div>
-                    <p className="label mt-5 text-smoke">
-                      <span className="text-ochre">{p.category}</span> · {readTime(p)}
-                    </p>
-                    <h3 className="display mt-3 text-[1.8rem] leading-[1.1]">
-                      <span className="ul">{p.title}</span>
-                    </h3>
-                  </Link>
+                  <PhotoCard
+                    href={`/journal/${p.slug}`}
+                    image={p.image}
+                    alt={p.imageAlt}
+                    position={p.imagePosition}
+                    kicker={p.category}
+                    title={p.title}
+                    meta={readTime(p)}
+                    sizes="(min-width:1024px) 30vw, 50vw"
+                    cursor="Read"
+                    compact
+                  />
                 </li>
               ))}
             </ul>
+            <MoreLink href={d.slug === "kashi" ? "/varanasi-travel-guide" : "/journal"}>{d.slug === "kashi" ? "The Varanasi travel guide" : "All stories"}</MoreLink>
           </div>
         </section>
       ) : null}
@@ -231,19 +203,15 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
       {shelf ? <HeritageStore shelf={shelf} tone="light" /> : null}
 
       {/* Next destination */}
-      <section className="py-20 md:py-28">
-        <div className="wrap flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-          <div>
-            <p className="label text-smoke">Next destination</p>
-            <Link href={`/destinations/${next.slug}`} className="group mt-4 block">
-              <span className="display text-6xl md:text-8xl">
-                <span className="ul">{next.name}</span> <span aria-hidden>→</span>
-              </span>
-            </Link>
-          </div>
-          <Btn href={`/plan?destination=${d.slug}`} variant="line">
-            Plan a journey to {d.name}
-          </Btn>
+      <section className="border-t border-ink/10 bg-ivory py-16 md:py-24">
+        <div className="wrap flex flex-col items-center text-center">
+          <p className="label text-gold">Next destination</p>
+          <Link href={`/destinations/${next.slug}`} data-cursor="View" className="group mt-5 block">
+            <span className="display text-[3rem] leading-none text-ink md:text-[5.5rem]">
+              <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 group-hover:bg-[length:100%_1px]">{next.name}</span>
+            </span>
+          </Link>
+          <MoreLink href={`/plan?destination=${d.slug}`}>Plan a journey to {d.name}</MoreLink>
         </div>
       </section>
     </>

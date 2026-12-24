@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
-import { DestinationPlate } from "@/components/site/destination-plate";
+import { Rise } from "@/components/site/lux/effects";
+import { PhotoCard } from "@/components/site/lux/photo-card";
+import { MoreLink, SectionHead, Statement } from "@/components/site/lux/section-head";
 import { PageHero } from "@/components/site/page-hero";
-import { Reveal } from "@/components/site/reveal";
-import { Btn, Eyebrow } from "@/components/site/ui";
 import { beyond, india, type Destination } from "@/lib/destinations";
 import { abs, breadcrumbs, JsonLd, pageMeta } from "@/lib/seo";
 
@@ -15,33 +14,27 @@ export const metadata: Metadata = pageMeta({
   path: "/destinations",
 });
 
-function Row({ d, i }: { d: Destination; i: number }) {
+function Grid({ list }: { list: Destination[] }) {
   return (
-    <Reveal>
-      <Link
-        href={`/destinations/${d.slug}`}
-        className="group grid gap-6 border-b border-ink/15 py-10 md:grid-cols-12 md:items-center md:py-12"
-      >
-        <span className="label text-smoke md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
-        <div className="md:col-span-5">
-          <p className="label text-ochre">
-            {d.status} · {d.country}
-          </p>
-          <h2 className="display mt-3 text-5xl md:text-6xl">
-            <span className="ul">{d.name}</span>
-          </h2>
-          <p className="mt-4 max-w-md text-smoke">{d.line}</p>
-          <p className="label mt-5 text-smoke">
-            {d.trips.length} journeys · {d.experiences.length} experiences · {d.season}
-          </p>
-        </div>
-        <DestinationPlate
-          d={d}
-          sizes="(min-width:768px) 40vw, 100vw"
-          className="aspect-[16/10] md:col-span-5 md:col-start-8"
-        />
-      </Link>
-    </Reveal>
+    <ul className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3 md:gap-x-6 md:gap-y-16 lg:grid-cols-4">
+      {list.map((d, i) => (
+        <li key={d.slug}>
+          <Rise delay={(i % 4) * 0.06}>
+            <PhotoCard
+              href={`/destinations/${d.slug}`}
+              image={d.image}
+              alt={d.name}
+              kicker={d.group === "india" ? d.places.slice(0, 2).join(" · ") : d.country}
+              title={d.name}
+              line={d.line}
+              meta={d.season}
+              badge={d.status === "Now" ? undefined : d.status}
+              compact
+            />
+          </Rise>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -63,46 +56,27 @@ export default function DestinationsPage() {
             India and the world.
           </>
         }
-        intro="We open a place only when we have local people there we trust. Kashi is home; the rest open in waves, and journeys beyond India are planned privately on request."
+        intro="Private journeys across India and the world, each shaped by a travel designer who knows the place."
       />
 
-      <section className="py-24 md:py-32">
+      <Statement>Places we know well, opened to you by the people who keep them alive.</Statement>
+
+      <section className="bg-ivory py-16 md:py-28">
         <div className="wrap">
-          <Eyebrow index="01" className="text-smoke">
-            India
-          </Eyebrow>
-          <div className="mt-8 border-t border-ink/15">
-            {india.map((d, i) => (
-              <Row key={d.slug} d={d} i={i} />
-            ))}
-          </div>
+          <SectionHead kicker={`India · ${india.length} destinations`} lines={["Across India"]} sub="Forts and palaces, rivers and temples, mountains and backwaters." />
+          <Grid list={india} />
+        </div>
+      </section>
 
-          <div className="mt-28">
-            <Eyebrow index="02" className="text-smoke">
-              Beyond India
-            </Eyebrow>
-            <p className="display mt-6 max-w-3xl text-4xl leading-[1.05] md:text-5xl">
-              Where India&apos;s stories travelled: the Ramayana in Sri Lanka and Java, the Buddha in
-              Nepal and Bhutan, Shiva and Vishnu at Angkor.
-            </p>
-            <div className="mt-12 border-t border-ink/15">
-              {beyond.map((d, i) => (
-                <Row key={d.slug} d={d} i={i} />
-              ))}
-            </div>
-          </div>
-
-          <Reveal className="mt-24 flex flex-col items-start justify-between gap-8 bg-ink p-8 text-bone md:flex-row md:items-end md:p-14">
-            <div>
-              <Eyebrow className="text-bone/55">Somewhere not listed?</Eyebrow>
-              <p className="display mt-5 max-w-2xl text-4xl md:text-6xl">
-                Tell us where, and how you want to feel.
-              </p>
-            </div>
-            <Btn href="/plan" variant="light">
-              Plan a journey
-            </Btn>
-          </Reveal>
+      <section className="bg-bone py-16 md:py-28">
+        <div className="wrap">
+          <SectionHead
+            kicker={`The world · ${beyond.length} destinations`}
+            lines={["Beyond India"]}
+            sub="Where India's stories travelled: the Ramayana in Sri Lanka and Java, the Buddha in Nepal and Bhutan, Shiva and Vishnu at Angkor. Planned privately, on request."
+          />
+          <Grid list={beyond} />
+          <MoreLink href="/plan">Somewhere not listed? Tell us where</MoreLink>
         </div>
       </section>
     </>

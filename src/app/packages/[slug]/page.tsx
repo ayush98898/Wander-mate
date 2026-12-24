@@ -139,7 +139,7 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
           <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:items-center lg:gap-20">
             <Reveal>
               <p className="label text-ochre-lit">{p.river.kicker}</p>
-              <h2 className="display mt-6 text-5xl leading-[1] md:text-7xl">
+              <h2 className="display mt-6 text-[2.5rem] leading-[1.02] md:text-[4.2rem]">
                 {p.river.title?.[0] ?? "The river,"} {p.river.title?.[1] ?? "ghat by ghat."}
               </h2>
               <p className="mt-6 max-w-sm text-bone/65">{p.river.note}</p>
@@ -153,10 +153,10 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
       {p.features?.map((f, i) => <FeatureBand key={f.title} feature={f} index={i} />)}
 
       {/* ---------- Day by day ---------- */}
-      <section id="days" className="scroll-mt-16 py-24 md:py-32">
+      <section id="days" className="scroll-mt-16 py-16 md:py-28">
         <div className="wrap">
           <Reveal className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <h2 className="display text-5xl md:text-7xl">
+            <h2 className="display text-[2.5rem] leading-[1.02] md:text-[4.2rem]">
               Day by day
             </h2>
             <p className="label text-smoke">Tap a day</p>
@@ -166,12 +166,12 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
       </section>
 
       {/* ---------- Where you'll stay ---------- */}
-      <section className="border-t border-ink/12 py-24 md:py-32">
+      <section className="border-t border-ink/12 py-16 md:py-28">
         <div className="wrap">
           <Reveal className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="label text-ochre">{p.length.split(" · ")[0]}</p>
-              <h2 className="display mt-6 text-5xl md:text-7xl">
+              <h2 className="display mt-6 text-[2.5rem] leading-[1.02] md:text-[4.2rem]">
                 Where you&rsquo;ll stay
               </h2>
             </div>
@@ -186,10 +186,10 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
       </section>
 
       {/* ---------- Included ---------- */}
-      <section className="border-t border-ink/12 bg-paper py-24 md:py-32">
+      <section className="border-t border-ink/12 bg-paper py-16 md:py-28">
         <div className="wrap grid gap-14 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
           <Reveal>
-            <h2 className="display text-5xl md:text-6xl">
+            <h2 className="display text-[2.3rem] leading-[1.04] md:text-[3.6rem]">
               In the price
             </h2>
             <ul className="mt-10 grid gap-x-10 sm:grid-cols-2">
@@ -231,13 +231,13 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
       ) : null}
 
       {/* ---------- Build your trip ---------- */}
-      <section id="price" className="scroll-mt-16 border-t border-ink/12 bg-paper py-24 md:py-32">
+      <section id="price" className="scroll-mt-16 border-t border-ink/12 bg-paper py-16 md:py-28">
         <div className="wrap">
           {p.booking ? (
             <>
               <Reveal className="mb-12">
                 <p className="label text-ochre">{p.booking.kicker ?? "Fixed dates"}</p>
-                <h2 className="display mt-6 text-5xl md:text-7xl">
+                <h2 className="display mt-6 text-[2.5rem] leading-[1.02] md:text-[4.2rem]">
                   Reserve your seat
                 </h2>
               </Reveal>
@@ -247,7 +247,7 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
             <>
               <Reveal className="mb-12">
                 <p className="label text-ochre">Your price in three taps</p>
-                <h2 className="display mt-6 text-5xl md:text-7xl">
+                <h2 className="display mt-6 text-[2.5rem] leading-[1.02] md:text-[4.2rem]">
                   Build your trip
                 </h2>
               </Reveal>
@@ -258,11 +258,11 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
       </section>
 
       {/* ---------- Before you go ---------- */}
-      <section className="py-24 md:py-32">
+      <section className="py-16 md:py-28">
         <div className="wrap">
           <Reveal className="mb-12">
             <p className="label text-ochre">Before you go</p>
-            <h2 className="display mt-6 text-5xl md:text-7xl">
+            <h2 className="display mt-6 text-[2.5rem] leading-[1.02] md:text-[4.2rem]">
               Good to know
             </h2>
           </Reveal>
@@ -272,11 +272,11 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
 
       {/* ---------- Booking terms ---------- */}
       {p.terms?.length ? (
-        <section className="border-t border-ink/12 py-24 md:py-32">
+        <section className="border-t border-ink/12 py-16 md:py-28">
           <div className="wrap grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-20">
             <Reveal>
               <p className="label text-ochre">Before you book</p>
-              <h2 className="display mt-6 text-5xl leading-[1] md:text-6xl">
+              <h2 className="display mt-6 text-[2.3rem] leading-[1.04] md:text-[3.6rem]">
                 Booking terms
               </h2>
               <p className="mt-6 max-w-xs text-smoke">The full terms for this journey. Tap one to read it.</p>
@@ -293,12 +293,12 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
 
       {/* ---------- Stories from the Journal ---------- */}
       {stories.length ? (
-        <section className="border-t border-ink/12 bg-paper py-24 md:py-32">
+        <section className="border-t border-ink/12 bg-paper py-16 md:py-28">
           <div className="wrap">
             <Reveal className="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
               <div>
                 <p className="label text-ochre">From the Journal</p>
-                <h2 className="display mt-6 text-5xl leading-[1] md:text-7xl">
+                <h2 className="display mt-6 text-[2.5rem] leading-[1.02] md:text-[4.2rem]">
                   Stories of Kashi
                 </h2>
               </div>

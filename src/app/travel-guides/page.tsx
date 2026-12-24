@@ -1,5 +1,6 @@
-import Image from "next/image";
-import Link from "next/link";
+import { PhotoCard } from "@/components/site/lux/photo-card";
+import { SectionHead } from "@/components/site/lux/section-head";
+import { PageHero } from "@/components/site/page-hero";
 
 import { abs, breadcrumbs, JsonLd, pageMeta } from "@/lib/seo";
 import { liveTravelGuides } from "@/lib/travel-guides";
@@ -45,38 +46,33 @@ export default function TravelGuidesPage() {
   return (
     <>
       <JsonLd data={[list, breadcrumbs([["India travel guides", "/travel-guides"]])]} />
-      <section className="pt-36 pb-12 md:pt-44">
+      <PageHero
+        image="/images/journal/jaipur-hawa-mahal-facade.jpg"
+        position="50% 40%"
+        label={`Travel guides · ${cards.length} places in India`}
+        title="Know before you go"
+        intro="When to go, how long to stay, how to get there and what not to miss, answered first in a few lines and then in depth."
+      />
+
+      <section className="bg-ivory py-16 md:py-28">
         <div className="wrap">
-          <p className="label text-ochre">WanderMate · India travel guides</p>
-          <h1 className="display mt-6 max-w-5xl text-[clamp(3rem,8vw,7rem)] leading-[0.95]">
-            Travel guides to India
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-2">
-            One complete guide to each of India&apos;s great places: when to go, how long to stay, how to get there, where to stay,
-            what to see and eat, answered first in a few lines and then in depth. A new place is added most days.
-          </p>
-        </div>
-      </section>
-      <section className="pb-24 md:pb-36">
-        <div className="wrap">
-          <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <SectionHead kicker="Travel guides to India" lines={["Place by place"]} sub="One complete guide to each of India's great places. A new place is added most days." />
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-6 md:gap-y-16 lg:grid-cols-3">
             {cards.map((c) => (
               <li key={c.href}>
-                <Link href={c.href} className="group block">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-ink">
-                    <Image
-                      src={c.image}
-                      alt={c.alt}
-                      fill
-                      sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw"
-                      style={{ objectPosition: c.position }}
-                      className="object-cover transition-transform duration-[1.4s] group-hover:scale-[1.04]"
-                    />
-                  </div>
-                  <p className="label mt-5 text-smoke">{c.state}</p>
-                  <h2 className="display mt-2 text-3xl group-hover:text-ochre">{c.name} travel guide</h2>
-                  <p className="mt-2 text-ink-2">{c.line}</p>
-                </Link>
+                <PhotoCard
+                  href={c.href}
+                  image={c.image}
+                  alt={c.alt}
+                  position={c.position}
+                  kicker={c.state}
+                  title={c.name}
+                  line={c.line}
+                  meta="Travel guide"
+                  sizes="(min-width:1024px) 30vw, 50vw"
+                  cursor="Read"
+                  compact
+                />
               </li>
             ))}
           </ul>

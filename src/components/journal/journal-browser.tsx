@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
+import { PhotoCard } from "@/components/site/lux/photo-card";
 import { categories, type Category, type Post, type Region } from "@/lib/journal";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +13,7 @@ type Card = Pick<Post, "slug" | "title" | "excerpt" | "category" | "region" | "p
 };
 
 const regions: ("All" | Region)[] = ["All", "India", "World"];
+const PAGE = 12;
 
 /** Story grid with category and region filters. */
 export function JournalBrowser({ cards }: { cards: Card[] }) {
@@ -29,11 +31,12 @@ export function JournalBrowser({ cards }: { cards: Card[] }) {
   }, [cards]);
 
   const [lead, ...rest] = shown;
+  const [limit, setLimit] = useState(PAGE);
 
   return (
     <div>
-      <div className="flex flex-col gap-6 border-b border-ink/15 pb-6 lg:flex-row lg:items-end lg:justify-between">
-        <div role="group" aria-label="Filter by theme" className="flex flex-wrap gap-2">
+      <div className="flex flex-col items-center gap-5 border-b border-ink/12 pb-6">
+        <div role="group" aria-label="Filter by theme" className="no-scrollbar -mx-5 flex max-w-full gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:justify-center md:px-0">
           {(["All", ...categories] as const).map((c) => {
             const on = cat === c;
             return (
@@ -41,10 +44,13 @@ export function JournalBrowser({ cards }: { cards: Card[] }) {
                 key={c}
                 type="button"
                 aria-pressed={on}
-                onClick={() => setCat(c)}
+                onClick={() => {
+                  setCat(c);
+                  setLimit(PAGE);
+                }}
                 className={cn(
-                  "label inline-flex min-h-11 items-center gap-2 border px-4 transition-colors",
-                  on ? "border-ink bg-ink text-bone" : "border-ink/20 text-ink hover:border-ink",
+                  "label inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 border px-4 transition-colors",
+                  on ? "border-ink bg-ink text-bone" : "border-ink/15 text-ink hover:border-gold",
                 )}
               >
                 {c}
@@ -53,16 +59,19 @@ export function JournalBrowser({ cards }: { cards: Card[] }) {
             );
           })}
         </div>
-        <div role="group" aria-label="Filter by region" className="flex shrink-0 border border-ink/20">
+        <div role="group" aria-label="Filter by region" className="flex shrink-0 border border-ink/15">
           {regions.map((r) => (
             <button
               key={r}
               type="button"
               aria-pressed={region === r}
-              onClick={() => setRegion(r)}
+              onClick={() => {
+                setRegion(r);
+                setLimit(PAGE);
+              }}
               className={cn(
-                "label min-h-11 px-4 transition-colors",
-                region === r ? "bg-ochre text-bone" : "text-ink hover:bg-ink/5",
+                "label min-h-11 cursor-pointer px-4 transition-colors",
+                region === r ? "bg-gold text-bone" : "text-ink hover:bg-ink/5",
               )}
             >
               {r === "World" ? "The world" : r}
@@ -81,7 +90,8 @@ export function JournalBrowser({ cards }: { cards: Card[] }) {
             href={`/journal/${lead.slug}`}
             data-category={lead.category}
             data-region={lead.region}
-            className="group mt-12 grid gap-8 md:grid-cols-12 md:items-center md:gap-12">
+            data-cursor="Read"
+            className="group mt-12 grid gap-6 md:grid-cols-12 md:items-center md:gap-12">
             <div className="relative aspect-[4/3] overflow-hidden bg-ink md:col-span-7">
               <Image
                 src={lead.image}
@@ -94,40 +104,48 @@ export function JournalBrowser({ cards }: { cards: Card[] }) {
             </div>
             <div className="md:col-span-5">
               <Meta c={lead} />
-              <h3 className="display mt-5 text-4xl leading-[1.05] md:text-5xl">
+              <h3 className="display mt-5 text-[2.2rem] leading-[1.05] text-ink md:text-5xl">
                 <span className="ul">{lead.title}</span>
               </h3>
-              <p className="mt-5 text-lg leading-relaxed text-ink-2">{lead.excerpt}</p>
-              <p className="label mt-6 text-ochre">Read the story · {lead.read}</p>
+              <p className="mt-5 text-[0.98rem] leading-relaxed text-smoke md:text-lg">{lead.excerpt}</p>
+              <p className="label mt-6 text-gold">Read the story · {lead.read}</p>
             </div>
           </Link>
 
           {rest.length ? (
-            <ul className="mt-16 grid gap-x-8 gap-y-14 border-t border-ink/15 pt-14 sm:grid-cols-2 lg:grid-cols-3">
-              {rest.map((c) => (
-                <li key={c.slug} data-category={c.category} data-region={c.region}>
-                  <Link href={`/journal/${c.slug}`} className="group block">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-ink">
-                      <Image
-                        src={c.image}
-                        alt={c.imageAlt}
-                        fill
-                        sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw"
-                        style={{ objectPosition: c.imagePosition }}
-                        className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-expo)] group-hover:scale-[1.04]"
-                      />
-                    </div>
-                    <div className="mt-5">
-                      <Meta c={c} />
-                      <h3 className="display mt-3 text-[1.9rem] leading-[1.08]">
-                        <span className="ul">{c.title}</span>
-                      </h3>
-                      <p className="mt-3 line-clamp-3 leading-relaxed text-ink-2">{c.excerpt}</p>
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <>
+              <ul className="mt-14 grid grid-cols-2 gap-x-3 gap-y-10 border-t border-ink/12 pt-12 md:gap-x-6 md:gap-y-16 lg:grid-cols-3">
+                {rest.slice(0, limit).map((c) => (
+                  <li key={c.slug} data-category={c.category} data-region={c.region}>
+                    <PhotoCard
+                      href={`/journal/${c.slug}`}
+                      image={c.image}
+                      alt={c.imageAlt}
+                      position={c.imagePosition}
+                      kicker={`${c.category} · ${c.place}`}
+                      title={c.title}
+                      line={c.excerpt}
+                      meta={c.read}
+                      ratio="aspect-[4/5]"
+                      sizes="(min-width:1024px) 30vw, 50vw"
+                      cursor="Read"
+                      compact
+                    />
+                  </li>
+                ))}
+              </ul>
+              {rest.length > limit ? (
+                <div className="mt-14 text-center">
+                  <button
+                    type="button"
+                    onClick={() => setLimit((n) => n + PAGE)}
+                    className="label inline-flex h-12 cursor-pointer items-center justify-center border border-ink/70 px-8 text-ink transition-colors hover:bg-ink hover:text-bone"
+                  >
+                    Show more stories · {rest.length - limit} more
+                  </button>
+                </div>
+              ) : null}
+            </>
           ) : null}
         </>
       ) : (
@@ -152,7 +170,7 @@ export function JournalBrowser({ cards }: { cards: Card[] }) {
 function Meta({ c }: { c: Card }) {
   return (
     <p className="label flex flex-wrap items-center gap-x-3 gap-y-1 text-smoke">
-      <span className="text-ochre">{c.category}</span>
+      <span className="text-gold">{c.category}</span>
       <span aria-hidden>·</span>
       <span>{c.place}</span>
       <span aria-hidden>·</span>

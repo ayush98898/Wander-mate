@@ -3,9 +3,9 @@
 import { SlidersHorizontal, X } from "lucide-react";
 import { useId, useState } from "react";
 
-import { TripCard } from "@/components/site/trip-card";
+import { PhotoCard } from "@/components/site/lux/photo-card";
 import { feelings, whatsappLink, type FeelingId } from "@/lib/content";
-import { allTrips, destinations, type Destination, type Format, type TripWithPlace } from "@/lib/destinations";
+import { allTrips, destinations, type Format, tripHref, type TripWithPlace } from "@/lib/destinations";
 import { cn } from "@/lib/utils";
 
 type Region = "all" | "india" | "beyond";
@@ -30,13 +30,26 @@ const styles: { id: Format; label: string }[] = [
   { id: "Solo Series", label: "Solo Series" },
 ];
 
-// Bookable places first, then the ones opening soon, then on request.
-const statusOrder: Record<Destination["status"], number> = { Now: 0, "Opening 2027": 1, "Coming later": 2, "On request": 3 };
-
 /** Nights from a duration like "3N", "2 – 3N" or "2N · 3D" (the shortest version). */
 const nights = (t: TripWithPlace) => Number(t.duration.match(/\d+/)?.[0] ?? 0);
 
-const sorted = [...allTrips].sort((a, b) => statusOrder[a.destination.status] - statusOrder[b.destination.status]);
+// Interleave places so the list reads across India and the world: one journey from
+// each destination in turn, alternating India and beyond, rather than one place at a time.
+const sorted = (() => {
+  const byPlace = new Map<string, TripWithPlace[]>();
+  for (const t of allTrips) byPlace.set(t.destination.slug, [...(byPlace.get(t.destination.slug) ?? []), t]);
+  const groups = [...byPlace.values()];
+  const india = groups.filter((g) => g[0].destination.group === "india");
+  const beyond = groups.filter((g) => g[0].destination.group === "beyond");
+  const order: TripWithPlace[][] = [];
+  for (let i = 0; i < Math.max(india.length, beyond.length); i++) {
+    if (india[i]) order.push(india[i]);
+    if (beyond[i]) order.push(beyond[i]);
+  }
+  const out: TripWithPlace[] = [];
+  for (let k = 0; out.length < allTrips.length; k++) for (const g of order) if (g[k]) out.push(g[k]);
+  return out;
+})();
 
 export type TourFilters = { region?: string; dest?: string; len?: string; style?: string; feel?: string };
 
@@ -106,7 +119,7 @@ export function TourFinder({ initial }: { initial: TourFilters }) {
                   on ? "border-ink text-ink" : "border-transparent text-ink/35 hover:text-ink/70",
                 )}
               >
-                <span className={cn("display text-[1.9rem] whitespace-nowrap sm:text-4xl md:text-5xl", on && "text-gold")}>{r.label}</span>
+                <span className={cn("display text-[1.7rem] whitespace-nowrap sm:text-4xl md:text-5xl", on && "text-gold")}>{r.label}</span>
                 <span className="label tabular-nums">{count}</span>
               </button>
             );
@@ -162,7 +175,7 @@ export function TourFinder({ initial }: { initial: TourFilters }) {
             key={a.key}
             type="button"
             onClick={() => set({ [a.key]: "" })}
-            className="label inline-flex min-h-9 items-center gap-2 bg-ink px-3 text-bone transition-colors hover:bg-ochre"
+            className="label inline-flex min-h-9 items-center gap-2 bg-ink px-3 text-bone transition-colors hover:bg-gold"
             aria-label={`Remove filter: ${a.label}`}
           >
             {a.label}
@@ -177,7 +190,7 @@ export function TourFinder({ initial }: { initial: TourFilters }) {
       </div>
 
       {results.length ? (
-        <ul className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-6 md:gap-y-16 lg:grid-cols-3">
           {results.map((t) => (
             <li
               key={`${t.destination.slug}-${t.slug}`}
@@ -187,8 +200,17 @@ export function TourFinder({ initial }: { initial: TourFilters }) {
               data-style={t.format}
               data-feel={t.feelings.join(" ")}
             >
-              <TripCard trip={t} sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw" />
-              <p className="mt-3 text-sm leading-relaxed text-smoke">{t.summary}</p>
+              <PhotoCard
+                href={tripHref(t)}
+                image={t.image ?? t.destination.image}
+                alt={t.name}
+                kicker={`${t.destination.name}${t.destination.group === "beyond" ? ` · ${t.destination.country}` : ""}`}
+                title={t.name}
+                line={t.summary}
+                meta={`${t.duration} · ${t.format}`}
+                sizes="(min-width:1024px) 30vw, 50vw"
+                compact
+              />
             </li>
           ))}
         </ul>
@@ -210,7 +232,7 @@ export function TourFinder({ initial }: { initial: TourFilters }) {
               href={whatsappLink("Namaste WanderMate! I'm looking for a journey that isn't on the list.")}
               target="_blank"
               rel="noreferrer"
-              className="label inline-flex min-h-11 items-center bg-ink px-5 text-bone hover:bg-ochre"
+              className="label inline-flex min-h-11 items-center bg-ink px-5 text-bone hover:bg-gold"
             >
               Ask us on WhatsApp
             </a>

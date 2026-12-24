@@ -285,7 +285,7 @@ export function Planner({ initial = {} }: { initial?: PlannerInitial }) {
                 rel="noreferrer"
                 className="label inline-flex min-h-12 items-center gap-3 bg-ink px-6 text-bone transition-colors hover:bg-ochre"
               >
-                <WhatsAppIcon className="size-4 text-[#25D366]" /> Send to a WanderMate companion
+                <WhatsAppIcon className="size-4 text-[#25D366]" /> Send to a WanderMate travel designer
               </a>
             )}
           </div>
@@ -313,7 +313,7 @@ export function Planner({ initial = {} }: { initial?: PlannerInitial }) {
             ))}
           </dl>
           <p className="mt-6 text-sm leading-relaxed text-bone/60">
-            A WanderMate companion replies on WhatsApp, usually within two hours, with a day-by-day
+            A WanderMate travel designer replies on WhatsApp, usually within two hours, with a day-by-day
             itinerary and quote. No payment upfront.
           </p>
         </div>

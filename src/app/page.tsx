@@ -1,7 +1,7 @@
 import { BedDouble, Car, Compass, Headset, Search } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Fragment, type ReactNode } from "react";
+import { Fragment } from "react";
 
 import { DestinationTabs, type Place } from "@/components/site/home/destination-tabs";
 import { WhatsAppIcon } from "@/components/site/icons";
@@ -11,6 +11,7 @@ import { SeasonalEdit, type Season } from "@/components/site/lux/seasonal-edit";
 import { LuxHero, MaskLines, type LuxSlide } from "@/components/site/lux/lux-hero";
 import { PinnedJourneys, type JourneyItem } from "@/components/site/lux/pinned-journeys";
 import { ScrollRevealImage } from "@/components/site/lux/scroll-reveal-image";
+import { MoreLink, SectionHead } from "@/components/site/lux/section-head";
 import { site, testimonials, whatsappLink } from "@/lib/content";
 import { allTrips, beyond, festivals, getDestination, india, type TripWithPlace, tripHref } from "@/lib/destinations";
 import { livePosts, readTime } from "@/lib/journal";
@@ -160,31 +161,6 @@ const band = ["Rajasthan", "Kyoto", "Kerala", "Petra", "Ladakh", "Angkor", "Vara
 
 /* ---------- Building blocks ---------- */
 
-function Head({ kicker, lines, sub, light = false }: { kicker: string; lines: ReactNode[]; sub?: string; light?: boolean }) {
-  return (
-    <div className="mx-auto mb-10 flex max-w-3xl flex-col items-center text-center md:mb-16">
-      <p className="label text-gold">{kicker}</p>
-      <GoldRule className="mt-4" />
-      <MaskLines lines={lines} className={`display mt-5 text-[2.5rem] leading-[1.02] md:text-[4.2rem] ${light ? "text-bone" : "text-ink"}`} />
-      {sub ? <p className={`mt-5 max-w-xl text-[0.95rem] leading-relaxed md:text-base ${light ? "text-bone/70" : "text-smoke"}`}>{sub}</p> : null}
-    </div>
-  );
-}
-
-function More({ href, children, light = false }: { href: string; children: ReactNode; light?: boolean }) {
-  return (
-    <div className="mt-10 text-center md:mt-14">
-      <Link
-        href={href}
-        className={`label group relative inline-flex min-h-11 cursor-pointer items-center pb-1 ${light ? "text-bone" : "text-ink"}`}
-      >
-        {children}
-        <span aria-hidden className="absolute inset-x-0 bottom-1 h-px origin-left bg-gold transition-transform duration-500 group-hover:scale-x-50" />
-      </Link>
-    </div>
-  );
-}
-
 export default function Home() {
   const guides = liveTravelGuides().slice(0, 4);
   const [feature, ...stories] = livePosts()
@@ -267,9 +243,9 @@ export default function Home() {
       {/* ---------- 3 · Signature destinations ---------- */}
       <section className="py-16 md:py-28">
         <div className="wrap">
-          <Head kicker="Signature destinations" lines={[<Fragment key="l3">Where would you like to go?</Fragment>]} />
+          <SectionHead kicker="Signature destinations" lines={[<Fragment key="l3">Where would you like to go?</Fragment>]} />
           <DestinationTabs india={indiaPlaces} world={worldPlaces} />
-          <More href="/destinations">All destinations</More>
+          <MoreLink href="/destinations">All destinations</MoreLink>
         </div>
       </section>
 
@@ -297,7 +273,7 @@ export default function Home() {
       {/* ---------- Seasonal edits ---------- */}
       <section className="py-16 md:py-28">
         <div className="wrap">
-          <Head kicker="Where to go now" lines={[<Fragment key="se">The season&rsquo;s edit</Fragment>]} sub="Our travel designers' picks for each time of year." />
+          <SectionHead kicker="Where to go now" lines={[<Fragment key="se">The season&rsquo;s edit</Fragment>]} sub="Our travel designers' picks for each time of year." />
           <SeasonalEdit seasons={seasons} initial={currentSeason} />
         </div>
       </section>
@@ -305,7 +281,7 @@ export default function Home() {
       {/* ---------- 5 · Ways to travel ---------- */}
       <section className="py-16 md:py-28">
         <div className="wrap">
-          <Head kicker="Ways to travel" lines={[<Fragment key="l5">Travel, your way</Fragment>]} />
+          <SectionHead kicker="Ways to travel" lines={[<Fragment key="l5">Travel, your way</Fragment>]} />
           <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
             {ways.map((w, i) => (
               <li key={w.title}>
@@ -327,7 +303,7 @@ export default function Home() {
       {/* ---------- 6 · Moments ---------- */}
       <section className="bg-ink py-16 text-bone md:py-28">
         <div className="wrap">
-          <Head kicker="Moments" lines={["The moments", <Fragment key="l6">you will remember</Fragment>]} light />
+          <SectionHead kicker="Moments" lines={["The moments", <Fragment key="l6">you will remember</Fragment>]} light />
           <ul className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-5 md:gap-4 md:overflow-visible md:px-0">
             {moments.map((m, i) => (
               <li key={m.line} className={`w-[70%] shrink-0 snap-start md:w-auto ${i % 2 ? "md:mt-16" : ""}`}>
@@ -345,7 +321,7 @@ export default function Home() {
       {/* ---------- 7 · The WanderMate difference + How it works ---------- */}
       <section className="py-16 md:py-28">
         <div className="wrap">
-          <Head kicker="The WanderMate difference" lines={["Designed for you,", <Fragment key="l7">looked after throughout</Fragment>]} />
+          <SectionHead kicker="The WanderMate difference" lines={["Designed for you,", <Fragment key="l7">looked after throughout</Fragment>]} />
           <ul className="grid grid-cols-1 gap-8 border-t border-ink/10 pt-10 sm:grid-cols-2 md:grid-cols-4 md:gap-10 md:pt-14">
             {promises.map(({ title, line, Icon }, i) => (
               <li key={title}>
@@ -385,7 +361,7 @@ export default function Home() {
       {/* ---------- 8 · Where to go, when ---------- */}
       <section className="border-t border-ink/10 py-16 md:py-28">
         <div className="wrap">
-          <Head kicker="Where to go, when" lines={[<Fragment key="l8">A year of celebrations</Fragment>]} sub="Plan around the festivals that bring a place to life." />
+          <SectionHead kicker="Where to go, when" lines={[<Fragment key="l8">A year of celebrations</Fragment>]} sub="Plan around the festivals that bring a place to life." />
           <ul className="mx-auto max-w-4xl border-t border-ink/10">
             {festivals.slice(0, 8).map((f) => (
               <li key={f.name} className="border-b border-ink/10">
@@ -406,7 +382,7 @@ export default function Home() {
       {/* ---------- 9 · Guest stories ---------- */}
       <section className="bg-ivory py-16 md:py-28">
         <div className="wrap">
-          <Head kicker="Guest stories" lines={[<Fragment key="l9">{site.rating.score} out of 5, from {site.rating.count} guests</Fragment>]} />
+          <SectionHead kicker="Guest stories" lines={[<Fragment key="l9">{site.rating.score} out of 5, from {site.rating.count} guests</Fragment>]} />
           <ul className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-3 md:gap-12 md:overflow-visible md:px-0">
             {testimonials.slice(0, 3).map((t, i) => (
               <li key={t.name} className="w-[85%] shrink-0 snap-start md:w-auto">
@@ -427,7 +403,7 @@ export default function Home() {
       {/* ---------- 10 · Travel guides ---------- */}
       <section className="py-16 md:py-28">
         <div className="wrap">
-          <Head kicker="Travel guides" lines={[<Fragment key="l10">Know before you go</Fragment>]} sub="When to go, how long to stay and what not to miss, place by place." />
+          <SectionHead kicker="Travel guides" lines={[<Fragment key="l10">Know before you go</Fragment>]} sub="When to go, how long to stay and what not to miss, place by place." />
           <ul className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-4 md:gap-8 md:overflow-visible md:px-0">
             {guides.map((g, i) => (
               <li key={g.slug} className="w-[70%] shrink-0 snap-start md:w-auto">
@@ -441,7 +417,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <More href="/travel-guides">All travel guides</More>
+          <MoreLink href="/travel-guides">All travel guides</MoreLink>
         </div>
       </section>
 
@@ -449,7 +425,7 @@ export default function Home() {
       {feature ? (
         <section className="border-t border-ink/10 py-16 md:py-28">
           <div className="wrap">
-            <Head kicker="The Journal" lines={[<Fragment key="l11">Stories from the road</Fragment>]} />
+            <SectionHead kicker="The Journal" lines={[<Fragment key="l11">Stories from the road</Fragment>]} />
             <div className="grid gap-10 md:grid-cols-12 md:gap-14">
               <Rise className="md:col-span-7">
                 <Link href={`/journal/${feature.slug}`} data-cursor="Read" className="group block cursor-pointer">
@@ -478,7 +454,7 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <More href="/journal">The Journal</More>
+            <MoreLink href="/journal">The Journal</MoreLink>
           </div>
         </section>
       ) : null}
@@ -486,7 +462,7 @@ export default function Home() {
       {/* ---------- 12 · Design your journey ---------- */}
       <section className="relative isolate overflow-hidden bg-ivory py-16 md:py-28">
         <div className="wrap">
-          <Head kicker="Design your journey" lines={[<Fragment key="dj">Three questions to begin</Fragment>]} />
+          <SectionHead kicker="Design your journey" lines={[<Fragment key="dj">Three questions to begin</Fragment>]} />
           <JourneyDesigner />
           <div className="mt-14 flex flex-col items-center gap-4 border-t border-ink/10 pt-10 text-center md:mt-20">
             <p className="label text-smoke">Prefer to talk to a travel designer?</p>

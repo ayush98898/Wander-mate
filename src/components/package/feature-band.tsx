@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 export function FeatureBand({ feature: f, index }: { feature: Feature; index: number }) {
   const night = index % 2 === 1;
   return (
-    <section className={cn("overflow-hidden py-24 md:py-32", night ? "bg-ink text-bone" : "border-t border-ink/12")}>
+    <section className={cn("overflow-hidden py-16 md:py-28", night ? "bg-ink text-bone" : "border-t border-ink/12")}>
       <div className="wrap grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
         <Reveal className={cn("relative", night && "lg:order-2")}>
           <figure className="relative aspect-[4/5] overflow-hidden md:aspect-[5/4] lg:aspect-[4/5]">
@@ -20,7 +20,7 @@ export function FeatureBand({ feature: f, index }: { feature: Feature; index: nu
         </Reveal>
         <Reveal delay={0.1} className="min-w-0">
           <p className={cn("label", night ? "text-ochre-lit" : "text-ochre")}>{f.kicker}</p>
-          <h2 className="display mt-6 text-5xl leading-[1] md:text-7xl">
+          <h2 className="display mt-6 text-[2.5rem] leading-[1.02] md:text-[4.2rem]">
             {f.title} {f.italic}
           </h2>
           <p className={cn("mt-6 max-w-md text-lg leading-relaxed", night ? "text-bone/70" : "text-ink-2")}>{f.line}</p>

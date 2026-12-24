@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 
+import { MoreLink, SectionHead } from "@/components/site/lux/section-head";
 import { PageHero } from "@/components/site/page-hero";
-import { Reveal } from "@/components/site/reveal";
 import { TourFinder, type TourFilters } from "@/components/site/tour-finder";
-import { Btn, Eyebrow } from "@/components/site/ui";
 import { allTrips, destinations, tripHref } from "@/lib/destinations";
 import { abs, breadcrumbs, JsonLd, pageMeta } from "@/lib/seo";
 
@@ -32,29 +31,19 @@ export default async function JourneysPage({ searchParams }: { searchParams: Pro
         image="/images/temple-tree.jpg"
         position="50% 40%"
         label={`All tours · ${allTrips.length} across ${destinations.length} destinations`}
-        title={
-          <>
-            Ways in.
-          </>
-        }
-        intro="Every journey is private and tailored — these are starting points. Choose one, or tell us how you want to feel and we'll begin there."
+        title="Journeys"
+        intro="Private journeys across India and the world, each one shaped around you."
       />
 
-      <section id="tours" className="scroll-mt-20 py-20 md:py-28">
+      <section id="tours" className="scroll-mt-20 bg-ivory py-16 md:py-28">
         <div className="wrap">
+          <SectionHead
+            kicker="Find your journey"
+            lines={["Where would you", "like to begin?"]}
+            sub="Every journey is private and tailored. These are starting points: filter by place, length or how you want to feel."
+          />
           <TourFinder initial={initial} />
-
-          <Reveal className="mt-28 flex flex-col items-start justify-between gap-8 bg-ink p-8 text-bone md:flex-row md:items-end md:p-14">
-            <div>
-              <Eyebrow className="text-bone/55">Something else in mind?</Eyebrow>
-              <p className="display mt-5 max-w-2xl text-4xl md:text-6xl">
-                Tell us how you want to feel.
-              </p>
-            </div>
-            <Btn href="/plan" variant="light">
-              Plan a journey
-            </Btn>
-          </Reveal>
+          <MoreLink href="/plan">Something else in mind? Tell a travel designer</MoreLink>
         </div>
       </section>
     </>

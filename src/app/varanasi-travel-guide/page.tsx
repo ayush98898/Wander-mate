@@ -98,7 +98,7 @@ export default function VaranasiGuidePage() {
       <JsonLd data={schema} />
 
       {/* ---------- Hero ---------- */}
-      <section className="relative isolate flex min-h-[82svh] flex-col justify-end overflow-hidden text-bone">
+      <section className="grain relative isolate flex min-h-[78svh] flex-col items-center justify-center overflow-hidden text-bone md:min-h-[88svh]">
         <Image
           src="/images/hero-ghats.jpg"
           alt="The ghats of Varanasi along the Ganga, with temples and old palaces above the stone steps and boats on the river"
@@ -107,13 +107,14 @@ export default function VaranasiGuidePage() {
           sizes="100vw"
           className="-z-20 object-cover"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/35 to-black/40" />
-        <div className="wrap pt-36 pb-12 md:pb-16">
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/25 to-black/75" />
+        <div className="wrap flex flex-col items-center pt-32 pb-16 text-center">
           <p className="label text-bone/75">
             Varanasi · Kashi · Banaras{updated && ` · Updated ${new Date(updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`}
           </p>
-          <h1 className="display mt-6 max-w-5xl text-[clamp(3rem,8vw,7rem)] leading-[0.95]">Varanasi travel guide</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-bone/85">
+          <span aria-hidden className="mt-5 block h-px w-16 bg-gold" />
+          <h1 className="display mt-6 max-w-5xl text-[2.9rem] leading-[1.02] md:text-[5.4rem] md:leading-[0.98]">Varanasi travel guide</h1>
+          <p className="mt-6 max-w-2xl text-[0.95rem] leading-relaxed text-bone/80 md:text-lg">
             Varanasi, also called Kashi and Banaras, is one of the oldest living cities in the world, on the west bank of the
             Ganga in Uttar Pradesh. Here is what to know before you go, answered by {site.name}, a heritage travel company.
           </p>

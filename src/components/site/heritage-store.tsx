@@ -13,12 +13,12 @@ import { cn } from "@/lib/utils";
 export function HeritageStore({ shelf, tone = "dark" }: { shelf: Shelf; tone?: "dark" | "light" }) {
   const dark = tone === "dark";
   return (
-    <section className={cn("py-24 md:py-32", dark ? "bg-ink text-bone" : "border-t border-ink/12")}>
+    <section className={cn("py-16 md:py-28", dark ? "bg-ink text-bone" : "border-t border-ink/12")}>
       <div className="wrap">
         <Reveal className="mb-12 flex flex-col justify-between gap-8 md:mb-16 md:flex-row md:items-end">
           <div>
             <p className={cn("label", dark ? "text-ochre-lit" : "text-ochre")}>The Heritage Store</p>
-            <h2 className="display mt-6 text-5xl leading-[1] md:text-7xl">
+            <h2 className="display mt-6 text-[2.5rem] leading-[1.02] md:text-[4.2rem]">
               Take {shelf.place} home
             </h2>
           </div>
@@ -50,7 +50,7 @@ export function HeritageStore({ shelf, tone = "dark" }: { shelf: Shelf; tone?: "
                       <p className={cn("label tabular-nums", dark ? "text-bone/45" : "text-smoke")}>
                         {String(n + 1).padStart(2, "0")} · Made in {shelf.place}
                       </p>
-                      <h3 className={cn("display mt-3 leading-none", n === 0 ? "text-5xl md:text-6xl" : "text-4xl")}>{c.name}</h3>
+                      <h3 className={cn("display mt-3 leading-none", n === 0 ? "text-[2.3rem] leading-[1.04] md:text-[3.6rem]" : "text-4xl")}>{c.name}</h3>
                       <p className={cn("mt-4 max-w-md leading-relaxed", dark ? "text-bone/70" : "text-ink-2")}>{c.line}</p>
                       <p className={cn("label mt-5", dark ? "text-ochre-lit" : "text-ochre")}>{c.range}</p>
                     </div>

@@ -113,7 +113,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <ReadingProgress />
 
       {/* ---------- Opening ---------- */}
-      <header className="relative isolate flex min-h-[92svh] flex-col justify-end overflow-hidden text-bone">
+      <header className="grain relative isolate flex min-h-[78svh] flex-col items-center justify-center overflow-hidden text-bone md:min-h-[92svh]">
         <Image
           src={post.image}
           alt={post.imageAlt}
@@ -123,9 +123,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           style={{ objectPosition: post.imagePosition }}
           className="-z-20 object-cover"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/30 to-black/40" />
-        <div className="wrap pt-36 pb-12 md:pb-16">
-          <p className="label flex flex-wrap gap-x-3 gap-y-1 text-bone/75">
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/25 to-black/75" />
+        <div className="wrap flex flex-col items-center pt-32 pb-16 text-center">
+          <p className="label flex flex-wrap justify-center gap-x-3 gap-y-1 text-bone/80">
             <Link href="/journal" className="ul">
               The Journal
             </Link>
@@ -144,7 +144,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               </>
             ) : null}
           </p>
-          <h1 className="display mt-6 max-w-5xl text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.98]">{post.title}</h1>
+          <span aria-hidden className="mt-5 block h-px w-16 bg-gold" />
+          <h1 className="display mt-6 max-w-5xl text-[2.6rem] leading-[1.02] md:text-[5.2rem] md:leading-[0.98]">{post.title}</h1>
         </div>
       </header>
 
@@ -153,7 +154,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <div className="wrap grid gap-14 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:gap-20">
           <aside className="lg:sticky lg:top-28 lg:self-start">
             {post.facts?.length ? (
-              <div className="border-t-2 border-ink pt-5">
+              <div className="border-t border-gold pt-5">
                 <p className="label text-ochre">At a glance</p>
                 <dl className="mt-4">
                   {post.facts.map((f) => (
@@ -285,7 +286,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               <div className="flex flex-col justify-between gap-10 p-8 md:p-14">
                 <div>
                   <p className="label text-bone/60">Travel there with WanderMate · {dest.status}</p>
-                  <h2 className="display mt-6 text-5xl md:text-6xl">
+                  <h2 className="display mt-6 text-[2.3rem] leading-[1.04] md:text-[3.6rem]">
                     <Link href={`/destinations/${dest.slug}`} className="ul">
                       {dest.name}
                     </Link>
@@ -319,10 +320,10 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       ) : null}
 
       {/* ---------- More from the Journal ---------- */}
-      <section className="border-t border-ink/12 bg-paper py-24 md:py-32">
+      <section className="border-t border-ink/12 bg-paper py-16 md:py-28">
         <div className="wrap">
           <div className="flex items-baseline justify-between gap-6">
-            <h2 className="display text-5xl md:text-6xl">
+            <h2 className="display text-[2.3rem] leading-[1.04] md:text-[3.6rem]">
               More from the Journal
             </h2>
             <Link href="/journal" className="label ul shrink-0 text-ochre">

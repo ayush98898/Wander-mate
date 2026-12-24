@@ -10,19 +10,24 @@ export function Footer() {
     <footer className="relative overflow-hidden bg-ink text-bone">
       <div className="wrap pt-14 md:pt-20">
         <HideOnHome>
-        <div className="grid gap-10 border-b border-bone/12 pb-16 md:grid-cols-[1.4fr_1fr] md:items-end">
-          <p className="display max-w-3xl text-5xl md:text-7xl">
-            Every journey begins with a conversation.
-          </p>
-          <div className="flex flex-col gap-3 sm:flex-row md:justify-end">
-            <Btn href="/plan" variant="light">
-              Plan a journey
-            </Btn>
-            <Btn href={whatsappLink("Namaste WanderMate! I'd like to plan a journey.")} variant="line-light">
-              WhatsApp us
-            </Btn>
+          <div className="flex flex-col items-center border-b border-bone/12 pb-16 text-center md:pb-24">
+            <p className="label text-gold">Design your journey</p>
+            <span aria-hidden className="mt-4 block h-px w-16 bg-gold" />
+            <p className="display mt-6 max-w-3xl text-[2.6rem] leading-[1.04] md:text-[4.4rem]">
+              Every journey begins with a conversation.
+            </p>
+            <p className="mt-5 max-w-md text-[0.95rem] leading-relaxed text-bone/70">
+              Tell a travel designer where you would like to go. We will shape it around you.
+            </p>
+            <div className="mt-9 grid w-full max-w-md gap-3 sm:grid-cols-2">
+              <Btn href="/plan" variant="light">
+                Plan your journey
+              </Btn>
+              <Btn href={whatsappLink("Namaste WanderMate! I'd like to plan a journey.")} variant="line-light">
+                WhatsApp us
+              </Btn>
+            </div>
           </div>
-        </div>
         </HideOnHome>
 
         <div className="grid gap-10 py-14 text-sm sm:grid-cols-2 lg:grid-cols-3">

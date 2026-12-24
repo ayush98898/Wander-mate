@@ -67,7 +67,9 @@ export function Header() {
     };
   }, [open]);
 
-  const solid = scrolled && !open;
+  // Pages that open on a light ground rather than a photograph need the solid bar from the start.
+  const lightTop = pathname === "/plan" || pathname === "/privacy";
+  const solid = (scrolled || lightTop) && !open;
 
   return (
     <>
