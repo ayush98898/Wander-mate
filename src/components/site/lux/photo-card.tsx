@@ -63,7 +63,7 @@ export function PhotoCard({
             {title}
           </span>
         </h3>
-        {line ? <p className={cn("mt-3 max-w-md text-[0.92rem] leading-relaxed text-smoke", compact && "hidden md:block")}>{line}</p> : null}
+        {line ? <p className={cn("mt-3 line-clamp-3 max-w-md text-[0.92rem] leading-relaxed text-smoke", compact && "hidden md:block")}>{line}</p> : null}
         {meta ? <p className={cn("label mt-3 text-smoke", compact && "text-[0.6rem]")}>{meta}</p> : null}
       </div>
     </Link>
