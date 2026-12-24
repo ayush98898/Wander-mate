@@ -20,8 +20,6 @@ export const metadata: Metadata = {
   alternates: { ...meta.alternates, types: { "application/rss+xml": [{ url: "/journal/feed.xml", title: "The WanderMate Journal" }] } },
 };
 
-// New guides go live on their publication date; refresh hourly so they appear without a deploy.
-export const revalidate = 3600;
 
 export default function JournalPage() {
   const posts = livePosts();

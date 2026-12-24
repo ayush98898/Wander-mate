@@ -1,8 +1,9 @@
 import { livePosts } from "@/lib/journal";
 import { abs } from "@/lib/seo";
 
-// New guides go live on their date; the feed refreshes hourly to carry them.
-export const revalidate = 3600;
+// Built at deploy time; each new guide is a new deploy.
+export const dynamic = "force-static";
+
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 

@@ -14,6 +14,10 @@ import { getJourney, journeys } from "@/lib/journeys";
 import { exclusions, inclusions, itinerary, solo } from "@/lib/solo";
 import { abs, breadcrumbs, JsonLd, ORG_ID, pageMeta, parsePrice } from "@/lib/seo";
 
+// Every page is built at deploy time (each new guide is a new deploy), so no route
+// needs a server function: the Vercel Hobby plan allows only 12 per deployment.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   // kashi-premium has its own page at journeys/kashi-premium.
   return journeys.filter((j) => !j.external && !j.page && j.slug !== "kashi-premium").map((j) => ({ slug: j.slug }));

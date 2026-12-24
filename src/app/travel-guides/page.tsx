@@ -11,8 +11,6 @@ export const metadata = pageMeta({
   path: "/travel-guides",
 });
 
-// A new guide goes live most days; refresh hourly.
-export const revalidate = 3600;
 
 export default function TravelGuidesPage() {
   const guides = liveTravelGuides().sort((a, b) => a.name.localeCompare(b.name));

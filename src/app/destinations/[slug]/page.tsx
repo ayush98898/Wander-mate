@@ -15,8 +15,10 @@ import { livePosts, readTime } from "@/lib/journal";
 import { getShelf } from "@/lib/store";
 import { abs, breadcrumbs, JsonLd, ORG_ID, pageMeta } from "@/lib/seo";
 
-// New Journal guides about a place appear here on their publication date.
-export const revalidate = 3600;
+// Every page is built at deploy time (each new guide is a new deploy), so no route
+// needs a server function: the Vercel Hobby plan allows only 12 per deployment.
+export const dynamicParams = false;
+
 
 export function generateStaticParams() {
   return destinations.map((d) => ({ slug: d.slug }));

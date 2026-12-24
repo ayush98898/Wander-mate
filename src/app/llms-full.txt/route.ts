@@ -5,8 +5,9 @@ import { packages } from "@/lib/packages";
 import { abs } from "@/lib/seo";
 import { liveTravelGuides } from "@/lib/travel-guides";
 
-// Refreshed hourly so new guides are included on the day they go live.
-export const revalidate = 3600;
+// Built at deploy time; each new guide is a new deploy.
+export const dynamic = "force-static";
+
 
 /**
  * llms-full.txt: the full text of WanderMate's tours and Journal guides in plain text,

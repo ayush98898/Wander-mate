@@ -22,8 +22,6 @@ export const metadata = pageMeta({
   path: "/varanasi-travel-guide",
 });
 
-// Answers come from the live guides; refresh hourly so new ones appear on their date.
-export const revalidate = 3600;
 
 /** The questions, in the order a first-time visitor asks them, and the guide that answers each. */
 const QUESTIONS: [string, string][] = [

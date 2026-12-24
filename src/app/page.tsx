@@ -28,8 +28,6 @@ export const metadata: Metadata = pageMeta({
   path: "/",
 });
 
-// The Journal section shows the newest guides; refresh hourly as new ones go live.
-export const revalidate = 3600;
 
 const featured = featuredTripSlugs.map((s) => allTrips.find((t) => t.slug === s)!);
 const tripCount = allTrips.length;

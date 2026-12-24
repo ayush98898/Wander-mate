@@ -11,8 +11,10 @@ import { site } from "@/lib/content";
 import { formatDate, getPost, headingId, isLive, livePosts, posts, readTime, wordCount, type Block } from "@/lib/journal";
 import { abs, breadcrumbs, JsonLd, ORG_ID, pageMeta } from "@/lib/seo";
 
-// Guides written ahead go live on their publication date; pages refresh hourly.
-export const revalidate = 3600;
+// Every page is built at deploy time (each new guide is a new deploy), so no route
+// needs a server function: the Vercel Hobby plan allows only 12 per deployment.
+export const dynamicParams = false;
+
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));

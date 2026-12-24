@@ -1,7 +1,5 @@
 import type { MetadataRoute } from "next";
 
-// New Journal guides go live on their date; rebuild the sitemap hourly to include them.
-export const revalidate = 3600;
 
 import { destinations } from "@/lib/destinations";
 import { livePosts } from "@/lib/journal";

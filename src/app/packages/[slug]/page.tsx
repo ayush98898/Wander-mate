@@ -24,6 +24,10 @@ import { getPackage, packages } from "@/lib/packages";
 import { abs, breadcrumbs, JsonLd, ORG_ID, pageMeta, parsePrice } from "@/lib/seo";
 import { getShelf } from "@/lib/store";
 
+// Every page is built at deploy time (each new guide is a new deploy), so no route
+// needs a server function: the Vercel Hobby plan allows only 12 per deployment.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return packages.map((p) => ({ slug: p.slug }));
 }
