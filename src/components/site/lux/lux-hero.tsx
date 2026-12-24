@@ -100,7 +100,7 @@ export function LuxHero({ slides, children }: { slides: LuxSlide[]; children: Re
  */
 export function MaskLines({
   lines,
-  as: Tag = "h2",
+  as = "h2",
   className,
   onLoad = false,
   delay = 0,
@@ -112,15 +112,17 @@ export function MaskLines({
   delay?: number;
 }) {
   const reduce = useReducedMotion();
-  const play = onLoad ? { animate: { y: "0%" } } : { whileInView: { y: "0%" }, viewport: { once: true, margin: "-10% 0px" } };
+  const Tag = as === "h1" ? motion.h1 : as === "p" ? motion.p : motion.h2;
+  // The trigger is the whole heading (always on screen), not the hidden lines:
+  // a line that starts below its mask never "enters" the viewport by itself.
+  const play = onLoad ? { animate: "show" } : { whileInView: "show", viewport: { once: true, amount: 0.2 } };
   return (
-    <Tag className={className}>
+    <Tag className={className} initial={reduce ? false : "hidden"} {...play}>
       {lines.map((line, n) => (
         <span key={n} className="block overflow-hidden pb-[0.08em]">
           <motion.span
             className="block"
-            initial={reduce ? false : { y: "105%" }}
-            {...play}
+            variants={{ hidden: { y: "105%" }, show: { y: "0%" } }}
             transition={{ duration: 1.1, delay: delay + n * 0.12, ease: [0.16, 1, 0.3, 1] }}
           >
             {line}

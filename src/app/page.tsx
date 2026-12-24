@@ -28,7 +28,7 @@ const slides: LuxSlide[] = [
   { src: "/images/journal/kyoto-kiyomizu-autumn.jpg", alt: "Kiyomizu-dera in Kyoto in autumn", place: "Kyoto, Japan" },
   { src: "/images/journal/agra-taj-dawn.jpg", alt: "The Taj Mahal at dawn", place: "Agra, India" },
   { src: "/images/journal/petra-treasury.jpg", alt: "The Treasury at Petra", place: "Petra, Jordan" },
-  { src: "/images/journal/kashi-golden-hour-ghats.jpg", alt: "The ghats of Varanasi at golden hour", place: "Varanasi, India", position: "50% 60%" },
+  { src: "/images/journal/kashi-ghat-palaces.jpg", alt: "Palaces and temples above the ghats of Varanasi", place: "Varanasi, India" },
 ];
 
 /* ---------- Content ---------- */
@@ -37,7 +37,7 @@ const photo: Record<string, string> = {
   rajputana: "/images/journal/jaipur-hawa-mahal-facade.jpg",
   kerala: "/images/journal/alleppey-houseboat-sunset.jpg",
   ladakh: "/images/journal/ladakh-pangong-reflection.jpg",
-  kashi: "/images/journal/kashi-golden-hour-ghats.jpg",
+  kashi: "/images/journal/darbhanga-ghat.jpg",
   agra: "/images/journal/agra-taj-dawn.jpg",
   amritsar: "/images/journal/golden-temple-evening.jpg",
   kyoto: "/images/journal/kyoto-kiyomizu-autumn.jpg",
@@ -210,7 +210,7 @@ export default function Home() {
             className="display mt-8 max-w-4xl text-[1.9rem] leading-[1.15] text-ink md:text-[3.4rem]"
           />
         </div>
-        <ScrollRevealImage src="/images/journal/wadi-rum-golden-hour.jpg" alt="Wadi Rum's red desert at golden hour" caption="Wadi Rum, Jordan" />
+        <ScrollRevealImage src="/images/journal/kashi-golden-hour-ghats.jpg" alt="The ghats of Varanasi at golden hour, boats resting on the Ganga" caption="The ghats of Varanasi" />
       </section>
 
       {/* ---------- 3 · Signature destinations ---------- */}
