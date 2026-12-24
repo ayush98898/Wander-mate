@@ -276,3 +276,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | chiang-mai-doi-suthep-chedi.jpg | https://www.pexels.com/photo/17319023/ |
 | chiang-mai-doi-suthep-naga-stairs.jpg | https://www.pexels.com/photo/32647729/ |
 | chiang-mai-chedi-luang-monks.jpg | https://www.pexels.com/photo/33614599/ |
+| shimla-snow-hillside.jpg | https://www.pexels.com/photo/3574440/ |
+| shimla-sunset-town.jpg | https://www.pexels.com/photo/5414576/ |
+| shimla-hills-sunrise.jpg | https://www.pexels.com/photo/30550231/ |
+| shimla-christ-church.jpg | https://www.pexels.com/photo/5238342/ |

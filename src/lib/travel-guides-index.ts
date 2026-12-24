@@ -19,6 +19,7 @@ import t_leh_ladakh from "@/content/travel-guides/leh-ladakh";
 import t_manali from "@/content/travel-guides/manali";
 import t_munnar from "@/content/travel-guides/munnar";
 import t_rishikesh from "@/content/travel-guides/rishikesh";
+import t_shimla from "@/content/travel-guides/shimla";
 import t_udaipur from "@/content/travel-guides/udaipur";
 
 export const travelGuideFiles: TravelGuide[] = [
@@ -36,5 +37,6 @@ export const travelGuideFiles: TravelGuide[] = [
   t_manali,
   t_munnar,
   t_rishikesh,
+  t_shimla,
   t_udaipur,
 ];
