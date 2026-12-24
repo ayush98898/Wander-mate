@@ -67,7 +67,7 @@ export const journeys: Journey[] = [
   },
   {
     slug: "kashi-premium",
-    name: "Wandermate Premium",
+    name: "WanderMate Premium",
     kind: "Private journey",
     duration: "2 nights, 3 days",
     route: "Varanasi",

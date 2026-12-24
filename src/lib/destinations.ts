@@ -115,7 +115,7 @@ export const destinations: Destination[] = [
       },
       {
         slug: "kashi-premium",
-        name: "Wandermate Premium",
+        name: "WanderMate Premium",
         format: "Private",
         duration: "2N · 3D",
         summary: "Our most popular journey: a boutique heritage stay, a private boat and reserved seats beside the Aarti.",
@@ -1783,11 +1783,12 @@ export function tripHref(t: TripWithPlace) {
 }
 
 /** A hand-picked spread across India and beyond for the home page rail. */
+/** Homepage "Beyond Kashi" rail: journeys we plan privately on request. */
 export const featuredTripSlugs = [
-  "kashi-premium",
+  "taj-at-first-light",
+  "rajputana-in-private",
   "angkor-in-depth",
   "temples-of-kyoto",
-  "kashi-in-four-days",
   "petra-by-night",
   "silk-road-cities",
 ];

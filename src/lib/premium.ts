@@ -1,8 +1,8 @@
-// Wandermate Premium 2N3D — "Varanasi, the eternal experience".
+// WanderMate Premium 2N3D — "Varanasi, the eternal experience".
 // Transcribed from the Premium 2N3D brochure (PDF). Keep in step with it.
 
 export const premium = {
-  name: "Wandermate Premium",
+  name: "WanderMate Premium",
   tagline: "First encounter with Kashi",
   duration: "2 nights · 3 days",
   intro:
@@ -259,7 +259,7 @@ export const inclusions = [
   {
     title: "Little things",
     items: [
-      "Wandermate welcome kit with a handwritten city note",
+      "WanderMate welcome kit with a handwritten city note",
       "A printed, personalised itinerary booklet",
       "A Sanskrit shloka handwritten for you on handmade paper",
     ],

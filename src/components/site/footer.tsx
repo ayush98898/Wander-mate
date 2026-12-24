@@ -84,7 +84,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="wrap flex flex-col gap-2 border-t border-bone/12 py-6 text-bone/45 sm:flex-row sm:justify-between">
+      <div className="wrap flex flex-col gap-2 border-t border-bone/12 pt-6 pb-24 text-bone/45 sm:flex-row sm:justify-between sm:pb-28">
         <p className="label">© {new Date().getFullYear()} WanderMate</p>
         <p className="label flex gap-6">
           <Link href="/privacy" className="hover:text-bone">

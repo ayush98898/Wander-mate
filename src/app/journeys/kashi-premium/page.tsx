@@ -60,7 +60,7 @@ const premiumSchema = [
   ]),
 ];
 
-const enquire = whatsappLink("Namaste WanderMate! I'd like to book Wandermate Premium (2N3D) in Varanasi.");
+const enquire = whatsappLink("Namaste WanderMate! I'd like to book WanderMate Premium (2N3D) in Varanasi.");
 
 const chapters: Chapter[] = [
   { id: "overview", label: "Overview" },
@@ -149,13 +149,13 @@ export default function PremiumPage() {
             <div className="relative aspect-[8/5] overflow-hidden">
               <Image
                 src="/images/premium/group.jpg"
-                alt="A Wandermate group in the lanes of old Varanasi"
+                alt="A WanderMate group in the lanes of old Varanasi"
                 fill
                 sizes="(min-width:1024px) 45vw, 100vw"
                 className="object-cover"
               />
             </div>
-            <p className="mt-4 text-sm text-smoke">A Wandermate group in the old city lanes.</p>
+            <p className="mt-4 text-sm text-smoke">A WanderMate group in the old city lanes.</p>
           </Reveal>
         </div>
 

@@ -97,11 +97,11 @@ export function Header() {
             {open ? "Close" : "Menu"}
           </button>
 
-          <Link href="/" aria-label="WanderMate — home" className="text-[0.95rem] font-normal tracking-[0.42em] uppercase md:text-[1.05rem]">
+          <Link href="/" aria-label="WanderMate — home" className="text-[0.9rem] font-normal tracking-[0.3em] uppercase sm:text-[0.95rem] sm:tracking-[0.42em] md:text-[1.05rem]">
             WanderMate
           </Link>
 
-          <Link href="/plan" className="label ul hidden justify-self-end sm:inline">
+          <Link href="/plan" className="label ul flex min-h-11 items-center justify-self-end">
             Enquire
           </Link>
         </div>
