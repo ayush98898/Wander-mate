@@ -31,10 +31,21 @@
   --animate-marquee-up: marquee-up var(--marquee-duration) linear var(--marquee-loop-count);
   --animate-marquee-down: marquee-down var(--marquee-duration) linear var(--marquee-loop-count);
   --animate-kenburns: kenburns 24s ease-out both;
+  --animate-drift: drift 9s ease-out both;
+  --animate-fillbar: fillbar var(--slide-ms, 7000ms) linear both;
 
   @keyframes kenburns {
     from { transform: scale(1.12); }
     to { transform: scale(1); }
+  }
+  /* Hero photographs: a slow push-in while each slide is on screen */
+  @keyframes drift {
+    from { transform: scale(1.02); }
+    to { transform: scale(1.12); }
+  }
+  @keyframes fillbar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
   }
   @keyframes marquee-left {
     0% { transform: translateX(0%); }
