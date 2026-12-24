@@ -258,3 +258,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | abu-simbel-great-temple-palm.jpg | https://www.pexels.com/photo/32719426/ |
 | abu-simbel-statues-sky.jpg | https://www.pexels.com/photo/30468560/ |
 | abu-simbel-reliefs.jpg | https://www.pexels.com/photo/32719422/ |
+| hampi-boulders-sunset.jpg | https://www.pexels.com/photo/28656073/ |
+| hampi-temple-boulder-hill.jpg | https://www.pexels.com/photo/14721497/ |
+| hampi-stone-chariot.jpg | https://www.pexels.com/photo/19029629/ |
+| hampi-stepped-tank.jpg | https://www.pexels.com/photo/20061273/ |
+| hampi-hemakuta-pavilion.jpg | https://www.pexels.com/photo/18753593/ |

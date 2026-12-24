@@ -23,7 +23,7 @@ Where WanderMate has a destination, use it (`destination`, and `tours` from its 
 | 11 | alleppey | Alleppey (Alappuzha) | Kerala | kerala ✓ 2026-12-23 |
 | 12 | jodhpur | Jodhpur | Rajasthan | rajputana ✓ 2026-12-23 |
 | 13 | jaisalmer | Jaisalmer | Rajasthan | rajputana ✓ 2026-12-23 |
-| 14 | hampi | Hampi | Karnataka | hampi |
+| 14 | hampi | Hampi | Karnataka | hampi ✓ 2026-12-24 |
 | 15 | darjeeling | Darjeeling | West Bengal | |
 | 16 | shimla | Shimla | Himachal Pradesh | |
 | 17 | srinagar | Srinagar | Jammu and Kashmir | |
