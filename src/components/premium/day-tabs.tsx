@@ -69,6 +69,22 @@ export function DayTabs({ days, extra }: { days: Day[]; extra?: Record<string, R
           ) : null}
           <h3 className="display mt-6 text-[1.9rem] leading-[1.08] text-ink md:hidden">{d.title}</h3>
           <p className="mt-3 max-w-2xl text-[0.98rem] leading-relaxed text-smoke md:mt-8 md:text-[1.05rem]">{d.summary}</p>
+          {d.travel || d.overnight ? (
+            <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-[0.9rem]">
+              {d.travel ? (
+                <div className="flex gap-2">
+                  <dt className="label pt-0.5 text-gold">Travel</dt>
+                  <dd className="text-ink">{d.travel}</dd>
+                </div>
+              ) : null}
+              {d.overnight ? (
+                <div className="flex gap-2">
+                  <dt className="label pt-0.5 text-gold">Overnight</dt>
+                  <dd className="text-ink">{d.overnight}</dd>
+                </div>
+              ) : null}
+            </dl>
+          ) : null}
 
           <ol className="relative mt-5 md:mt-8 md:border-t md:border-gold/40">
             {/* the phone timeline's thread */}

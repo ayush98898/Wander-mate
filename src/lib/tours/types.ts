@@ -25,8 +25,14 @@ export function m(time: string | undefined, title: string, ...points: string[]):
 }
 
 /** One day: its title, a short summary, its moments and, where we have one, a photograph from our library. */
-export function day(title: string, summary: string, moments: Moment[], image?: [file: string, alt: string, position?: string]): Omit<Day, "n"> {
-  return { title, summary, moments, image: image ? J(image[0]) : "", alt: image?.[1] ?? "", position: image?.[2] };
+export function day(
+  title: string,
+  summary: string,
+  moments: Moment[],
+  image?: [file: string, alt: string, position?: string],
+  more?: { travel?: string; overnight?: string },
+): Omit<Day, "n"> {
+  return { title, summary, moments, image: image ? J(image[0]) : "", alt: image?.[1] ?? "", position: image?.[2], ...more };
 }
 
 export function stop(place: string, nights: number, line: string, image?: [file: string, alt: string]): TourStop {

@@ -187,7 +187,7 @@ export function TourPage({
           <div className="min-w-0">
             {/* ---------- Itinerary ---------- */}
             <section id="itinerary" className="scroll-mt-14 py-14 md:py-24">
-              <SectionHead align="left" kicker="Sample itinerary · tailored to you" lines={[`${n + 1} days in ${d.name}`]} sub={tour.intro} className="mb-8 md:mb-12" />
+              <SectionHead align="left" kicker={tour.days.some((x) => x.overnight) ? "Day by day · tailored to you" : "Sample itinerary · tailored to you"} lines={[`${n + 1} days in ${d.name}`]} sub={tour.intro} className="mb-8 md:mb-12" />
               <DayTabs days={tour.days} />
             </section>
 

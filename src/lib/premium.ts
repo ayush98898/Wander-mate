@@ -54,7 +54,19 @@ export type Moment = {
   optional?: boolean;
   image?: { src: string; alt: string; position?: string };
 };
-export type Day = { n: number; title: string; summary: string; image: string; alt: string; position?: string; moments: Moment[] };
+export type Day = {
+  n: number;
+  title: string;
+  summary: string;
+  image: string;
+  alt: string;
+  position?: string;
+  moments: Moment[];
+  /** How the day moves, e.g. "Delhi to Agra · about 4 hours by road". */
+  travel?: string;
+  /** Where the night is spent. */
+  overnight?: string;
+};
 
 export const days: Day[] = [
   {
