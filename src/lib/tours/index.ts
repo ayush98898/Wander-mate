@@ -1,11 +1,13 @@
+import { asiaTours } from "@/lib/tours/asia";
 import { indiaNorthTours } from "@/lib/tours/india-north";
 import { indiaSouthEastTours } from "@/lib/tours/india-south-east";
 import { indiaWestTours } from "@/lib/tours/india-west";
 import { rajputanaTours } from "@/lib/tours/rajputana";
 import { tourSlugs } from "@/lib/tours/slugs";
+import { worldTours } from "@/lib/tours/world";
 import type { TourItinerary } from "@/lib/tours/types";
 
-const all: TourItinerary[] = [...rajputanaTours, ...indiaNorthTours, ...indiaWestTours, ...indiaSouthEastTours];
+const all: TourItinerary[] = [...rajputanaTours, ...indiaNorthTours, ...indiaWestTours, ...indiaSouthEastTours, ...asiaTours, ...worldTours];
 
 export const tours: Record<string, TourItinerary> = Object.fromEntries(all.map((t) => [t.slug, t]));
 
