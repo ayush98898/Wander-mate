@@ -81,9 +81,9 @@ const journeys: JourneyItem[] = Object.keys(journeyPhoto)
   }));
 
 const ways = [
-  { title: "Private journeys", line: "Your own guide, car and pace.", href: "/journeys?style=Private", image: "/images/journal/udaipur-jag-mandir.jpg" },
-  { title: "Small-group departures", line: "Fixed dates with a few like-minded travellers.", href: "/journeys?style=Solo+Series", image: "/images/journal/kashi-boatman-sunrise.jpg" },
-  { title: "Festival journeys", line: "Arrive on the days that matter.", href: "/journeys?style=Festival", image: "/images/journal/kashi-aarti-priests.jpg" },
+  { title: "Private journeys", line: "Your own guide, car and pace.", href: "/journeys?style=Private#search", image: "/images/journal/udaipur-jag-mandir.jpg" },
+  { title: "Small-group departures", line: "Fixed dates with a few like-minded travellers.", href: "/journeys?style=Solo+Series#search", image: "/images/journal/kashi-boatman-sunrise.jpg" },
+  { title: "Festival journeys", line: "Arrive on the days that matter.", href: "/journeys?style=Festival#search", image: "/images/journal/kashi-aarti-priests.jpg" },
   { title: "Tailor-made", line: "Your idea, designed end to end.", href: "/plan", image: "/images/journal/kerala-kettuvallam.jpg" },
 ];
 
