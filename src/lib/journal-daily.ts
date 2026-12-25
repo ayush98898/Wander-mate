@@ -16,6 +16,7 @@ import g_amber_fort_jaipur_guide from "@/content/guides/amber-fort-jaipur-guide"
 import g_angkor_wat_sunrise_tickets_guide from "@/content/guides/angkor-wat-sunrise-tickets-guide";
 import g_bayon_ta_prohm_angkor_thom_guide from "@/content/guides/bayon-ta-prohm-angkor-thom-guide";
 import g_best_time_to_visit_varanasi from "@/content/guides/best-time-to-visit-varanasi";
+import g_bhaktapur_durbar_square_nyatapola_guide from "@/content/guides/bhaktapur-durbar-square-nyatapola-guide";
 import g_bhutan_black_necked_crane_festival_2026 from "@/content/guides/bhutan-black-necked-crane-festival-2026";
 import g_bodh_gaya_mahabodhi_temple_guide from "@/content/guides/bodh-gaya-mahabodhi-temple-guide";
 import g_borobudur_temple_climb_tickets_guide from "@/content/guides/borobudur-temple-climb-tickets-guide";
@@ -95,6 +96,7 @@ export const dailyPosts: Post[] = [
   g_angkor_wat_sunrise_tickets_guide,
   g_bayon_ta_prohm_angkor_thom_guide,
   g_best_time_to_visit_varanasi,
+  g_bhaktapur_durbar_square_nyatapola_guide,
   g_bhutan_black_necked_crane_festival_2026,
   g_bodh_gaya_mahabodhi_temple_guide,
   g_borobudur_temple_climb_tickets_guide,

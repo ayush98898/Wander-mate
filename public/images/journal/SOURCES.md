@@ -298,3 +298,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | srinagar-jamia-masjid-night.jpg | https://www.pexels.com/photo/31065104/ |
 | srinagar-shalimar-bagh-pavilion.jpg | https://www.pexels.com/photo/19267288/ |
 | srinagar-hazratbal-dal-lake.jpg | https://www.pexels.com/photo/5776631/ |
+| bhaktapur-durbar-square-palace.jpg | https://www.pexels.com/photo/20694362/ |
+| bhaktapur-durbar-square-pagoda.jpg | https://www.pexels.com/photo/31928619/ |
+| bhaktapur-vatsala-temple.jpg | https://www.pexels.com/photo/4028816/ |
+| bhaktapur-potter-wheel.jpg | https://www.pexels.com/photo/37222842/ |
