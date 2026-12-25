@@ -288,3 +288,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | kashi-sage-steps.jpg | https://www.pexels.com/photo/36429317/ |
 | kashi-ghat-palaces.jpg | https://www.pexels.com/photo/40411831/ |
 | kashi-boat-mist-tall.jpg | https://www.pexels.com/photo/32549463/ |
+| gwalior-fort-man-mandir.jpg | https://www.pexels.com/photo/5949485/ |
+| gwalior-fort-ramparts-aerial.jpg | https://www.pexels.com/photo/4164281/ |
+| gwalior-jain-rock-sculptures.jpg | https://www.pexels.com/photo/5949481/ |
+| gwalior-jain-seated-colossus.jpg | https://www.pexels.com/photo/5949482/ |
