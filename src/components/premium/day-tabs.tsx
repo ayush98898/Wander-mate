@@ -4,7 +4,7 @@ import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 
-import type { Day } from "@/lib/premium";
+import type { Day, Moment as MomentT } from "@/lib/premium";
 import { cn } from "@/lib/utils";
 
 /**
@@ -58,6 +58,7 @@ export function DayTabs({ days, extra }: { days: Day[]; extra?: Record<string, R
             <Image src={d.image} alt={d.alt} fill sizes="(min-width:1024px) 60vw, 100vw" style={{ objectPosition: d.position }} className="object-cover" />
           </div>
           <h3 className="display mt-6 text-[1.9rem] leading-[1.08] text-ink md:hidden">{d.title}</h3>
+          <p className="mt-3 max-w-2xl text-[0.98rem] leading-relaxed text-smoke md:mt-8 md:text-[1.05rem]">{d.summary}</p>
 
           <ol className="relative mt-5 md:mt-8 md:border-t md:border-gold/40">
             {/* the phone timeline's thread */}
@@ -65,39 +66,58 @@ export function DayTabs({ days, extra }: { days: Day[]; extra?: Record<string, R
             {d.moments.map((m) => (
               <li key={m.title} className="relative pl-7 md:border-b md:border-ink/10 md:pl-0">
                 <span aria-hidden className="absolute top-[1.45rem] left-0 size-[11px] rounded-full border border-gold bg-bone md:hidden" />
-                <details className="group">
-                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 md:grid md:min-h-16 md:grid-cols-[8rem_1fr_auto] md:py-4">
-                    <span className="min-w-0 md:contents">
-                      <span className={cn("label block text-gold md:pt-1", !m.time && "max-md:hidden")}>{m.time}</span>
-                      <span className="mt-0.5 block font-display text-[1.3rem] leading-snug text-ink md:mt-0 md:text-[1.5rem]">
-                        {m.title}
-                        {m.optional ? <span className="label ml-3 align-middle text-smoke">Optional</span> : null}
-                      </span>
-                    </span>
-                    <ChevronDown aria-hidden className="size-5 shrink-0 text-gold transition-transform duration-300 group-open:rotate-180" />
-                  </summary>
-                  <div className="pb-6 md:pl-[8rem]">
-                    <ul className="space-y-2 text-[0.95rem] text-smoke">
-                      {m.points.map((pt) => (
-                        <li key={pt} className="grid grid-cols-[1rem_1fr] gap-2 leading-relaxed">
-                          <span aria-hidden className="mt-[0.7em] h-px w-2.5 bg-gold" />
-                          {pt}
-                        </li>
-                      ))}
-                    </ul>
-                    {extra?.[`${d.n}:${m.title}`]}
-                    {m.image ? (
-                      <div className="relative mt-5 aspect-[3/2] max-w-sm overflow-hidden bg-stone/40">
-                        <Image src={m.image.src} alt={m.image.alt} fill sizes="24rem" style={{ objectPosition: m.image.position }} className="object-cover" />
-                      </div>
-                    ) : null}
-                  </div>
-                </details>
+                <Moment m={m} extra={extra?.[`${d.n}:${m.title}`]} />
               </li>
             ))}
           </ol>
         </div>
       ))}
     </div>
+  );
+}
+
+/** One moment of a day: its time, title and first line in view; the rest opens on a tap. */
+function Moment({ m, extra }: { m: MomentT; extra?: ReactNode }) {
+  const more = m.points.slice(1);
+  const hasMore = more.length > 0 || Boolean(m.image) || Boolean(extra);
+  const head = (
+    <span className="min-w-0 md:contents">
+      <span className={cn("label block text-gold md:pt-1.5", !m.time && "max-md:hidden")}>{m.time}</span>
+      <span className="block min-w-0">
+        <span className="mt-0.5 block font-display text-[1.3rem] leading-snug text-ink md:mt-0 md:text-[1.5rem]">
+          {m.title}
+          {m.optional ? <span className="label ml-3 align-middle text-smoke">Optional</span> : null}
+        </span>
+        {m.points[0] ? <span className="mt-1 block text-[0.93rem] leading-relaxed text-smoke">{m.points[0]}</span> : null}
+      </span>
+    </span>
+  );
+  const row = "flex items-start justify-between gap-4 py-4 md:grid md:grid-cols-[8rem_1fr_auto] md:py-5";
+  if (!hasMore) return <div className={cn(row, "pr-9")}>{head}</div>;
+  return (
+    <details className="group">
+      <summary className={cn(row, "cursor-pointer list-none")}>
+        {head}
+        <ChevronDown aria-hidden className="mt-1.5 size-5 shrink-0 text-gold transition-transform duration-300 group-open:rotate-180" />
+      </summary>
+      <div className="pb-6 md:pl-[8rem]">
+        {more.length ? (
+          <ul className="space-y-2 text-[0.93rem] text-smoke">
+            {more.map((pt) => (
+              <li key={pt} className="grid grid-cols-[1rem_1fr] gap-2 leading-relaxed">
+                <span aria-hidden className="mt-[0.7em] h-px w-2.5 bg-gold" />
+                {pt}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {extra}
+        {m.image ? (
+          <div className="relative mt-5 aspect-[3/2] max-w-sm overflow-hidden bg-stone/40">
+            <Image src={m.image.src} alt={m.image.alt} fill sizes="24rem" style={{ objectPosition: m.image.position }} className="object-cover" />
+          </div>
+        ) : null}
+      </div>
+    </details>
   );
 }

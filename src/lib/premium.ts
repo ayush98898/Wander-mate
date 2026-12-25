@@ -54,12 +54,14 @@ export type Moment = {
   optional?: boolean;
   image?: { src: string; alt: string; position?: string };
 };
-export type Day = { n: number; title: string; image: string; alt: string; position?: string; moments: Moment[] };
+export type Day = { n: number; title: string; summary: string; image: string; alt: string; position?: string; moments: Moment[] };
 
 export const days: Day[] = [
   {
     n: 1,
     title: "Arrival, the central old city & Ganga Aarti",
+    summary:
+      "Arrive and settle in at your own pace. In the evening your guide takes you to reserved seats beside the Ganga Aarti, then on a night food walk through Chowk and to darshan at Kaal Bhairav.",
     image: "/images/premium/stock/day1-aarti-priest.jpg",
     alt: "A priest in saffron raises the brass Aarti lamp at Dashashwamedh Ghat",
     position: "50% 30%",
@@ -110,6 +112,8 @@ export const days: Day[] = [
   {
     n: 2,
     title: "Pre-dawn river, north city temples & Manikarnika",
+    summary:
+      "An early start: VIP darshan at Kashi Vishwanath before the crowds, a Banarasi breakfast and your private boat along the ghats. After lunch and a rest, the Madanpura silk weavers, then the temples of south Kashi and the BHU campus.",
     image: "/images/premium/stock/day2-vishwanath.jpg",
     alt: "The golden spire of Kashi Vishwanath",
     position: "50% 35%",
@@ -162,6 +166,8 @@ export const days: Day[] = [
   {
     n: 3,
     title: "Morning ghats, street food & farewell",
+    summary:
+      "First light at Assi Ghat for Subah-e-Banaras, a last walk north along the river, a farewell breakfast at Assi and Lanka, and your private transfer to the airport or station.",
     image: "/images/premium/stock/day3-boats.jpg",
     alt: "Wooden boats moored below the ghats in clear morning light",
     position: "50% 55%",

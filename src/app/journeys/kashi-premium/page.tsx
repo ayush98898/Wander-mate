@@ -11,7 +11,7 @@ import { SectionHead } from "@/components/site/lux/section-head";
 import { Reveal } from "@/components/site/reveal";
 import { Btn } from "@/components/site/ui";
 import { site, whatsappLink } from "@/lib/content";
-import { addOns, boatRoute, days, exclusions, inclusions, premium, reviews, stays } from "@/lib/premium";
+import { addOns, boatRoute, days, dayTrips, exclusions, inclusions, places, premium, reviews, stays } from "@/lib/premium";
 import { abs, breadcrumbs, JsonLd, ORG_ID, pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -57,10 +57,18 @@ const chapters: Chapter[] = [
   { id: "itinerary", label: "Itinerary" },
   { id: "stay", label: "Stay" },
   { id: "included", label: "Included" },
+  { id: "places", label: "Places" },
   { id: "add-ons", label: "Add-ons" },
   { id: "reviews", label: "Reviews" },
   { id: "faq", label: "FAQ" },
 ];
+
+/** A photograph for each group of places. */
+const placePhotos: Record<string, { src: string; alt: string }> = {
+  Temples: { src: "/images/journal/kashi-vishwanath-spire.jpg", alt: "The golden spire of Kashi Vishwanath above the trees" },
+  Ghats: { src: "/images/journal/kashi-ghat-palaces.jpg", alt: "Palaces and steps along the ghats in morning light" },
+  Neighbourhoods: { src: "/images/journal/varanasi-lane.jpg", alt: "A narrow lane of the old city with a painted Ganesha on the wall" },
+};
 
 /** Six things that matter most, each one already part of the journey. */
 const highlights = [
@@ -220,6 +228,39 @@ export default function PremiumPage() {
                   </div>
                 </div>
               </details>
+            </section>
+
+            <section id="places" className="scroll-mt-14 border-t border-ink/10 py-14 md:py-24">
+              <SectionHead align="left" kicker="Places we cover" lines={["Across the sacred circuit"]} className="mb-8 md:mb-12" />
+              <ul className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0">
+                {places.map((p) => (
+                  <li key={p.title} className="w-[78%] shrink-0 snap-start md:w-auto">
+                    <div className="relative aspect-[4/5] overflow-hidden bg-stone/40">
+                      <Image src={placePhotos[p.title]?.src ?? days[0].image} alt={placePhotos[p.title]?.alt ?? ""} fill sizes="(min-width:768px) 22vw, 78vw" className="object-cover" />
+                    </div>
+                    <p className="display mt-4 text-[1.6rem] leading-tight text-ink">{p.title}</p>
+                    <ul className="mt-3 space-y-1.5 border-t border-gold/40 pt-3 text-[0.93rem] text-smoke">
+                      {p.items.map((it) => (
+                        <li key={it}>{it}</li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-12 border-t border-ink/10 pt-8">
+                <p className="label text-gold">Beyond Varanasi · as add-on day trips</p>
+                <ul className="mt-5 grid gap-6 sm:grid-cols-3">
+                  {dayTrips.map((t) => (
+                    <li key={t.name}>
+                      <p className="flex items-baseline gap-2">
+                        <span className="display text-[1.5rem] text-ink">{t.name}</span>
+                        <span className="label text-smoke">{t.km} km</span>
+                      </p>
+                      <p className="mt-1.5 text-[0.9rem] leading-relaxed text-smoke">{t.items.join(" · ")}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </section>
           </div>
 
