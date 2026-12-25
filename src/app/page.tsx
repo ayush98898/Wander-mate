@@ -61,7 +61,7 @@ const indiaPlaces = places(["rajputana", "kerala", "ladakh", "kashi", "agra", "a
 const worldPlaces = places(["kyoto", "jordan", "java-bali", "cambodia", "egypt", "peru"]);
 
 const journeyPhoto: Record<string, string> = {
-  "rajputana-in-private": "/images/journal/jodhpur-mehrangarh-arches.jpg",
+  "rajputana-in-private": "/images/journal/amber-fort-from-maota.jpg",
   "temples-of-kyoto": "/images/journal/kyoto-fushimi-torii-umbrellas.jpg",
   "kashi-premium": "/images/journal/kashi-traveller-boat.jpg",
   "petra-by-night": "/images/journal/petra-by-night.jpg",
