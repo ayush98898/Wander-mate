@@ -302,3 +302,9 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | bhaktapur-durbar-square-pagoda.jpg | https://www.pexels.com/photo/31928619/ |
 | bhaktapur-vatsala-temple.jpg | https://www.pexels.com/photo/4028816/ |
 | bhaktapur-potter-wheel.jpg | https://www.pexels.com/photo/37222842/ |
+| mysore-palace-gardens.jpg | https://www.pexels.com/photo/4134644/ |
+| mysore-palace-evening-light.jpg | https://www.pexels.com/photo/5480518/ |
+| mysore-palace-gate-illuminated.jpg | https://www.pexels.com/photo/39543752/ |
+| mysore-st-philomenas.jpg | https://www.pexels.com/photo/13214813/ |
+| mysore-palace-domes.jpg | https://www.pexels.com/photo/4134646/ |
+| mysore-palace-illuminated-crowd.jpg | https://www.pexels.com/photo/39543736/ |
