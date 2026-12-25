@@ -14,9 +14,11 @@ import { kashiDetail } from "@/lib/tours/detail-kashi";
 import { northDetail } from "@/lib/tours/detail-north";
 import { southEastDetail } from "@/lib/tours/detail-south-east";
 import { westDetail } from "@/lib/tours/detail-west";
+import { routesIndiaDetail } from "@/lib/tours/detail-routes-india";
+import { routesWorldDetail } from "@/lib/tours/detail-routes-world";
 import { worldDetail } from "@/lib/tours/detail-world";
 
-const details: Record<string, TourDetail> = { ...northDetail, ...westDetail, ...southEastDetail, ...kashiDetail, ...asiaDetail, ...worldDetail };
+const details: Record<string, TourDetail> = { ...northDetail, ...westDetail, ...southEastDetail, ...kashiDetail, ...asiaDetail, ...worldDetail, ...routesIndiaDetail, ...routesWorldDetail };
 
 const all: TourItinerary[] = [...rajputanaTours, ...indiaNorthTours, ...indiaWestTours, ...indiaSouthEastTours, ...asiaTours, ...worldTours, ...kashiTours, ...signatureRoutes.map((r) => r.tour)].map((t) => withDetail(t, details[t.slug]));
 
