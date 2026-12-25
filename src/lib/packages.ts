@@ -94,6 +94,8 @@ export type TourPackage = {
   /** Journal stories to read before the trip (post slugs), lead story first. */
   stories?: string[];
   closing: { image: string; alt: string; line: string; position?: string };
+  /** Set when the dates on sale have passed: the page takes registrations of interest instead of bookings. */
+  closed?: string;
 };
 
 export const packages: TourPackage[] = [
@@ -375,7 +377,7 @@ export const packages: TourPackage[] = [
       price: "INR 8,999",
       per: "per person, all-inclusive",
       group: "4–8 travellers",
-      departures: [{ dates: "6–8 November 2026", days: "Fri – Sun", seats: 8 }],
+      departures: [{ dates: "Every weekend", days: "Fri – Sun", seats: 8 }],
       note: "Rooms are twin sharing with a traveller of the same gender. Travelling with a friend? Book two seats and mention it in your message.",
       kicker: "Small group · fixed dates",
     },
@@ -421,6 +423,7 @@ export const packages: TourPackage[] = [
   },
   {
     slug: "dev-deepawali-2026",
+    closed: "Dev Deepawali 2026 has passed. Dates for 2027 are not set yet: register interest and we will write to you first.",
     seo: {
       title: "Dev Deepawali 2026 Varanasi Tour Package | WanderMate",
       description:

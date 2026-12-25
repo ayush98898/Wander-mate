@@ -18,6 +18,8 @@ type Props = {
   title?: string;
   /** The terms under the send buttons. */
   terms?: string;
+  /** The label over the date field. */
+  dateLabel?: string;
   addOns: { name: string; price: string; unit?: string }[];
 };
 
@@ -68,6 +70,7 @@ export function BookSheet({
   stayLabel = "Hotel",
   title = "Book this journey",
   terms = "Availability and your final price within 24 hours. A 50% advance confirms the booking.",
+  dateLabel = "Arrival date",
 }: Props) {
   const [open, setOpen] = useState(false);
   const [sent, setSent] = useState(false);
@@ -136,7 +139,7 @@ export function BookSheet({
   const message = [
     title === "Book this journey" ? `Namaste WanderMate! I'd like to book ${journey} (${duration}).` : `Namaste WanderMate! I'm interested in ${journey} (${duration}).`,
     "",
-    `Arrival: ${nice}`,
+    `${dateLabel}: ${nice}`,
     `Guests: ${adults} adult${adults === 1 ? "" : "s"}${children ? `, ${children} child${children === 1 ? "" : "ren"}` : ""}`,
     `Rooms: ${rooms}`,
     `${stayLabel}: ${hotel}`,
@@ -222,7 +225,7 @@ export function BookSheet({
           >
             <div className="flex-1 space-y-7 overflow-y-auto px-5 py-6 md:px-8">
               <label className="block">
-                <span className="label text-smoke">Arrival date</span>
+                <span className="label text-smoke">{dateLabel}</span>
                 <input ref={first} type="date" min={minDate} value={date} onChange={(e) => setDate(e.target.value)} className={cn(field, err(missing.date))} required />
               </label>
 
@@ -247,26 +250,28 @@ export function BookSheet({
                 </div>
               </fieldset>
 
+              {addOns.length ? (
               <fieldset>
-                <legend className="label text-smoke">Add-ons (optional)</legend>
-                <div className="mt-2 grid gap-2">
-                  {addOns.map((a) => {
-                    const on = extras.includes(a.name);
-                    return (
-                      <label key={a.name} className={cn("flex min-h-12 cursor-pointer items-center gap-3 border px-4 py-2", on ? "border-ink bg-ivory" : "border-ink/15")}>
-                        <input
-                          type="checkbox"
-                          checked={on}
-                          onChange={() => setExtras((x) => (on ? x.filter((n) => n !== a.name) : [...x, a.name]))}
-                          className="accent-[#072268]"
-                        />
-                        <span className="flex-1 text-[0.95rem] text-ink">{a.name}</span>
-                        <span className="text-[0.85rem] whitespace-nowrap text-smoke">{a.price}</span>
-                      </label>
-                    );
-                  })}
-                </div>
-              </fieldset>
+                  <legend className="label text-smoke">Add-ons (optional)</legend>
+                  <div className="mt-2 grid gap-2">
+                    {addOns.map((a) => {
+                      const on = extras.includes(a.name);
+                      return (
+                        <label key={a.name} className={cn("flex min-h-12 cursor-pointer items-center gap-3 border px-4 py-2", on ? "border-ink bg-ivory" : "border-ink/15")}>
+                          <input
+                            type="checkbox"
+                            checked={on}
+                            onChange={() => setExtras((x) => (on ? x.filter((n) => n !== a.name) : [...x, a.name]))}
+                            className="accent-[#072268]"
+                          />
+                          <span className="flex-1 text-[0.95rem] text-ink">{a.name}</span>
+                          <span className="text-[0.85rem] whitespace-nowrap text-smoke">{a.price}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+              ) : null}
 
               <div className="grid gap-4">
                 <label className="block">
