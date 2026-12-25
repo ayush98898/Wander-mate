@@ -42,8 +42,6 @@ const guide: TravelGuide = {
       line: "Founded by **Rao Jodha** in **1459**, rising about 120 metres above the city, with palaces of carved sandstone, period rooms such as the **Phool Mahal** and **Sheesh Mahal**, and galleries of howdahs, palanquins, arms and paintings.",
       time: "Half a day",
       tip: "Audio guide included for foreign visitors",
-      image: "/images/journal/jodhpur-mehrangarh-arches.jpg",
-      imageAlt: "Carved sandstone arches and brackets inside Mehrangarh Fort",
     },
     {
       name: "The blue city and Brahmpuri",
@@ -176,13 +174,6 @@ const guide: TravelGuide = {
     {
       t: "p",
       text: "The approach climbs through a series of gates, among them **Jai Pol** and **Loha Pol**, where the handprints of royal widows are carved by the gateway. Inside, the palaces are built of red sandstone carved as finely as wood, with screened balconies and courtyards. The museum's period rooms include the **Phool Mahal**, a hall of gilt and painted ceilings, and the **Sheesh Mahal**, set with mirror work; the galleries hold royal howdahs and palanquins, arms, textiles and paintings of the Marwar school. On the ramparts, old cannon still point out over the city.",
-    },
-    {
-      t: "img",
-      src: "/images/journal/jodhpur-mehrangarh-arches.jpg",
-      alt: "Looking through richly carved sandstone arches and brackets inside Mehrangarh Fort towards the upper storeys of a palace wing, its warm red stone decorated with bands of carved latticework and blue and white painted tiles under a pale sky",
-      caption: "Carved sandstone arches and latticework inside the palaces of Mehrangarh.",
-      credit: "Pexels",
     },
     {
       t: "tip",
