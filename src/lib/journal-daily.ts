@@ -63,6 +63,7 @@ import g_meteora_monasteries_visiting_guide from "@/content/guides/meteora-monas
 import g_mukteswar_temple_old_bhubaneswar_guide from "@/content/guides/mukteswar-temple-old-bhubaneswar-guide";
 import g_old_delhi_red_fort_jama_masjid_guide from "@/content/guides/old-delhi-red-fort-jama-masjid-guide";
 import g_pashupatinath_boudhanath_kathmandu_guide from "@/content/guides/pashupatinath-boudhanath-kathmandu-guide";
+import g_pattadakal_temples_chalukya_guide from "@/content/guides/pattadakal-temples-chalukya-guide";
 import g_petra_tickets_jordan_pass_guide from "@/content/guides/petra-tickets-jordan-pass-guide";
 import g_prayagraj_sangam_from_varanasi from "@/content/guides/prayagraj-sangam-from-varanasi";
 import g_pushkar_fair_2026_guide from "@/content/guides/pushkar-fair-2026-guide";
@@ -143,6 +144,7 @@ export const dailyPosts: Post[] = [
   g_mukteswar_temple_old_bhubaneswar_guide,
   g_old_delhi_red_fort_jama_masjid_guide,
   g_pashupatinath_boudhanath_kathmandu_guide,
+  g_pattadakal_temples_chalukya_guide,
   g_petra_tickets_jordan_pass_guide,
   g_prayagraj_sangam_from_varanasi,
   g_pushkar_fair_2026_guide,

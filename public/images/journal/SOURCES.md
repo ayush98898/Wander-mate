@@ -308,3 +308,6 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | mysore-st-philomenas.jpg | https://www.pexels.com/photo/13214813/ |
 | mysore-palace-domes.jpg | https://www.pexels.com/photo/4134646/ |
 | mysore-palace-illuminated-crowd.jpg | https://www.pexels.com/photo/39543736/ |
+| pattadakal-temple-group.jpg | https://www.pexels.com/photo/31969416/ |
+| aihole-durga-temple.jpg | https://www.pexels.com/photo/31991710/ |
+| pattadakal-shikhara.jpg | https://www.pexels.com/photo/32216135/ |
