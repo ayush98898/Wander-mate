@@ -9,12 +9,14 @@ import { tourSlugs } from "@/lib/tours/slugs";
 import { worldTours } from "@/lib/tours/world";
 import type { TourItinerary } from "@/lib/tours/types";
 import { withDetail, type TourDetail } from "@/lib/tours/detail";
+import { asiaDetail } from "@/lib/tours/detail-asia";
 import { kashiDetail } from "@/lib/tours/detail-kashi";
 import { northDetail } from "@/lib/tours/detail-north";
 import { southEastDetail } from "@/lib/tours/detail-south-east";
 import { westDetail } from "@/lib/tours/detail-west";
+import { worldDetail } from "@/lib/tours/detail-world";
 
-const details: Record<string, TourDetail> = { ...northDetail, ...westDetail, ...southEastDetail, ...kashiDetail };
+const details: Record<string, TourDetail> = { ...northDetail, ...westDetail, ...southEastDetail, ...kashiDetail, ...asiaDetail, ...worldDetail };
 
 const all: TourItinerary[] = [...rajputanaTours, ...indiaNorthTours, ...indiaWestTours, ...indiaSouthEastTours, ...asiaTours, ...worldTours, ...kashiTours, ...signatureRoutes.map((r) => r.tour)].map((t) => withDetail(t, details[t.slug]));
 
