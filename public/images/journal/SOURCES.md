@@ -311,3 +311,9 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | pattadakal-temple-group.jpg | https://www.pexels.com/photo/31969416/ |
 | aihole-durga-temple.jpg | https://www.pexels.com/photo/31991710/ |
 | pattadakal-shikhara.jpg | https://www.pexels.com/photo/32216135/ |
+| kolkata-victoria-memorial-front.jpg | https://www.pexels.com/photo/12504366/ |
+| kolkata-victoria-memorial-garden.jpg | https://www.pexels.com/photo/21617959/ |
+| kolkata-howrah-bridge-lights.jpg | https://www.pexels.com/photo/28737040/ |
+| kolkata-taxi-esplanade.jpg | https://www.pexels.com/photo/18158843/ |
+| kolkata-street-night.jpg | https://www.pexels.com/photo/13033239/ |
+| kolkata-victoria-memorial-pond.jpg | https://www.pexels.com/photo/19673502/ |

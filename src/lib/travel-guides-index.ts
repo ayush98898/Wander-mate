@@ -15,6 +15,7 @@ import t_hampi from "@/content/travel-guides/hampi";
 import t_jaipur from "@/content/travel-guides/jaipur";
 import t_jaisalmer from "@/content/travel-guides/jaisalmer";
 import t_jodhpur from "@/content/travel-guides/jodhpur";
+import t_kolkata from "@/content/travel-guides/kolkata";
 import t_leh_ladakh from "@/content/travel-guides/leh-ladakh";
 import t_manali from "@/content/travel-guides/manali";
 import t_munnar from "@/content/travel-guides/munnar";
@@ -35,6 +36,7 @@ export const travelGuideFiles: TravelGuide[] = [
   t_jaipur,
   t_jaisalmer,
   t_jodhpur,
+  t_kolkata,
   t_leh_ladakh,
   t_manali,
   t_munnar,

@@ -36,6 +36,7 @@ const lines: Record<string, string> = {
   shimla: "The Ridge, the toy train and the hills around.",
   srinagar: "Dal Lake by shikara, houseboats and Mughal gardens.",
   darjeeling: "Kanchenjunga at sunrise, tea estates and the toy train.",
+  kolkata: "The Hooghly, the Victoria Memorial and the lanes of the north.",
   hampi: "The ruins of Vijayanagara among the boulders.",
   mysore: "The palace lit up, Chamundi Hill and Tipu's Srirangapatna.",
   alleppey: "Houseboats on the backwaters of Kerala.",
