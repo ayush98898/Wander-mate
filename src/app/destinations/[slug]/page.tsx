@@ -11,7 +11,7 @@ import { SplitHeading } from "@/components/site/split-heading";
 import { TripCard } from "@/components/site/trip-card";
 import { Btn } from "@/components/site/ui";
 import { feelings } from "@/lib/content";
-import { allTrips, destinations, getDestination, tripHref } from "@/lib/destinations";
+import { allTrips, destinations, getDestination, statusNote, tripHref } from "@/lib/destinations";
 import { livePosts, readTime } from "@/lib/journal";
 import { getShelf } from "@/lib/store";
 import { abs, breadcrumbs, JsonLd, ORG_ID, pageMeta } from "@/lib/seo";
@@ -39,12 +39,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 const feelingLabel = Object.fromEntries(feelings.map((f) => [f.id, f.label]));
 
-const statusNote: Record<string, string> = {
-  Now: "Running now, with our own team on the ground.",
-  "Opening 2027": "Opening in 2027. Register interest and we'll reach you first.",
-  "Coming later": "On our roadmap. Register interest to help us choose the first dates.",
-  "On request": "Planned privately on request, with trusted local partners.",
-};
 
 export default async function DestinationPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

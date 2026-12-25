@@ -9,8 +9,10 @@ import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/site/reveal";
 import { Reviews } from "@/components/site/reviews";
 import { SplitHeading } from "@/components/site/split-heading";
+import { TripPage } from "@/components/site/trip-page";
 import { Btn } from "@/components/site/ui";
 import { hotels, whatsappLink } from "@/lib/content";
+import { allTrips, tripPages } from "@/lib/destinations";
 import { getJourney, journeys } from "@/lib/journeys";
 import { exclusions, inclusions, itinerary, solo } from "@/lib/solo";
 import { abs, breadcrumbs, JsonLd, ORG_ID, pageMeta, parsePrice } from "@/lib/seo";
@@ -19,13 +21,20 @@ import { abs, breadcrumbs, JsonLd, ORG_ID, pageMeta, parsePrice } from "@/lib/se
 // needs a server function: the Vercel Hobby plan allows only 12 per deployment.
 export const dynamicParams = false;
 
+/** A destination journey with a page of its own (see tripPages), when no journey of that slug exists. */
+const pagedTrip = (slug: string) => (getJourney(slug) ? undefined : allTrips.find((t) => t.slug === slug && !t.href && tripPages.has(t.slug)));
+
 export function generateStaticParams() {
   // kashi-premium has its own page at journeys/kashi-premium.
-  return journeys.filter((j) => !j.external && !j.page && j.slug !== "kashi-premium").map((j) => ({ slug: j.slug }));
+  const own = journeys.filter((j) => !j.external && !j.page && j.slug !== "kashi-premium").map((j) => ({ slug: j.slug }));
+  const trips = [...tripPages].filter((s) => pagedTrip(s)).map((slug) => ({ slug }));
+  return [...own, ...trips];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  const t = pagedTrip(slug);
+  if (t) return pageMeta({ title: `${t.name} · ${t.destination.name}`, description: `${t.summary} A private ${t.duration.replace(/N\b/, " night")} journey, tailored by a WanderMate travel designer.`, path: `/journeys/${t.slug}`, image: t.image });
   const j = getJourney(slug);
   if (!j) return {};
   return pageMeta({ title: `${j.name} · ${j.duration}`, description: j.summary, path: `/journeys/${j.slug}` });
@@ -33,6 +42,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function JourneyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const t = pagedTrip(slug);
+  if (t) return <TripPage trip={t} />;
   const j = getJourney(slug);
   if (!j || j.external) notFound();
 

@@ -1889,7 +1889,22 @@ export const interleavedTrips: TripWithPlace[] = (() => {
   return out;
 })();
 
+/** What we can say about a destination's availability, in one line. */
+export const statusNote: Record<Destination["status"], string> = {
+  Now: "Running now, with our own team on the ground.",
+  "Opening 2027": "Opening in 2027. Register interest and we'll reach you first.",
+  "Coming later": "On our roadmap. Register interest to help us choose the first dates.",
+  "On request": "Planned privately on request, with trusted local partners.",
+};
+
+/**
+ * Journeys with a page of their own at /journeys/<slug>. Being rolled out one at a
+ * time; every other journey still opens on its destination's page.
+ */
+export const tripPages = new Set(["rajputana-in-private"]);
+
 export function tripHref(t: TripWithPlace) {
+  if (!t.href && tripPages.has(t.slug)) return `/journeys/${t.slug}`;
   return t.href ?? `/destinations/${t.destination.slug}#${t.slug}`;
 }
 
