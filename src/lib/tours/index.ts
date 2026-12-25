@@ -1,0 +1,18 @@
+import { indiaNorthTours } from "@/lib/tours/india-north";
+import { indiaSouthEastTours } from "@/lib/tours/india-south-east";
+import { indiaWestTours } from "@/lib/tours/india-west";
+import { rajputanaTours } from "@/lib/tours/rajputana";
+import { tourSlugs } from "@/lib/tours/slugs";
+import type { TourItinerary } from "@/lib/tours/types";
+
+const all: TourItinerary[] = [...rajputanaTours, ...indiaNorthTours, ...indiaWestTours, ...indiaSouthEastTours];
+
+export const tours: Record<string, TourItinerary> = Object.fromEntries(all.map((t) => [t.slug, t]));
+
+// Checked at build time: the light slug list (read by client code through tripHref)
+// must match the itineraries, and every sample runs one day longer than its nights.
+const missing = all.filter((t) => !tourSlugs.has(t.slug)).map((t) => t.slug);
+const extra = [...tourSlugs].filter((s) => !tours[s]);
+if (missing.length || extra.length) throw new Error(`tours/slugs.ts out of step: missing ${missing.join(", ")}; extra ${extra.join(", ")}`);
+const uneven = all.filter((t) => t.days.length !== t.nights + 1).map((t) => `${t.slug} (${t.nights}N, ${t.days.length} days)`);
+if (uneven.length) throw new Error(`Tour days do not match nights: ${uneven.join("; ")}`);

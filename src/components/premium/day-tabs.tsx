@@ -18,6 +18,7 @@ export function DayTabs({ days, extra }: { days: Day[]; extra?: Record<string, R
   const top = useRef<HTMLDivElement>(null);
   const choose = (n: number) => {
     setActive(n);
+    document.getElementById(`tab-day-${n}`)?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
     // When the switch is stuck to the top, bring the new day's start into view.
     const el = top.current;
     if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -27,7 +28,7 @@ export function DayTabs({ days, extra }: { days: Day[]; extra?: Record<string, R
       <div
         role="tablist"
         aria-label="Choose a day"
-        className="under-head-2 sticky z-30 grid grid-cols-3 border border-ink/15 bg-bone md:border-0 md:border-b md:border-ink/15 md:pt-4"
+        className="under-head-2 no-scrollbar sticky z-30 flex overflow-x-auto border border-ink/15 bg-bone md:border-0 md:border-b md:border-ink/15 md:pt-4"
       >
         {days.map((d) => {
           const on = d.n === active;
@@ -41,7 +42,7 @@ export function DayTabs({ days, extra }: { days: Day[]; extra?: Record<string, R
               aria-controls={`day-${d.n}`}
               onClick={() => choose(d.n)}
               className={cn(
-                "relative min-h-12 cursor-pointer transition-colors md:min-h-0 md:px-2 md:pb-4 md:text-left",
+                "relative min-h-12 min-w-[5.25rem] flex-1 shrink-0 cursor-pointer transition-colors md:flex md:min-h-0 md:min-w-[12rem] md:flex-col md:justify-start md:px-2 md:pb-4 md:text-left",
                 on ? "bg-ink text-bone md:bg-transparent md:text-ink" : "text-smoke hover:text-ink",
               )}
             >
@@ -61,9 +62,11 @@ export function DayTabs({ days, extra }: { days: Day[]; extra?: Record<string, R
 
       {days.map((d) => (
         <div key={d.n} id={`day-${d.n}`} role="tabpanel" aria-labelledby={`tab-day-${d.n}`} hidden={d.n !== active} className="pt-6 md:pt-10">
-          <div className="relative -mx-5 aspect-[4/3] overflow-hidden bg-stone/40 md:mx-0 md:aspect-[16/10]">
-            <Image src={d.image} alt={d.alt} fill sizes="(min-width:1024px) 60vw, 100vw" style={{ objectPosition: d.position }} className="object-cover" />
-          </div>
+          {d.image ? (
+            <div className="relative -mx-5 aspect-[4/3] overflow-hidden bg-stone/40 md:mx-0 md:aspect-[16/10]">
+              <Image src={d.image} alt={d.alt} fill sizes="(min-width:1024px) 60vw, 100vw" style={{ objectPosition: d.position }} className="object-cover" />
+            </div>
+          ) : null}
           <h3 className="display mt-6 text-[1.9rem] leading-[1.08] text-ink md:hidden">{d.title}</h3>
           <p className="mt-3 max-w-2xl text-[0.98rem] leading-relaxed text-smoke md:mt-8 md:text-[1.05rem]">{d.summary}</p>
 

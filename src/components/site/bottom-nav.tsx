@@ -19,12 +19,11 @@ const items = [
 export function BottomNav() {
   const pathname = usePathname();
   const active = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-  // Journey pages with their own booking bar take this place on phones.
-  if (pathname === "/journeys/kashi-premium") return null;
 
   return (
     <nav
       aria-label="Quick links"
+      data-tabbar
       className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-bone/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-md md:hidden"
     >
       <ul className="grid h-16 grid-cols-5">

@@ -1,4 +1,5 @@
 import type { FeelingId } from "@/lib/content";
+import { tourSlugs } from "@/lib/tours/slugs";
 
 /*
  * Destination catalogue — from docs/BLUEPRINT.md (sections 4 and 5) plus the
@@ -1890,7 +1891,7 @@ export const interleavedTrips: TripWithPlace[] = (() => {
 })();
 
 export function tripHref(t: TripWithPlace) {
-  return t.href ?? `/destinations/${t.destination.slug}#${t.slug}`;
+  return t.href ?? (tourSlugs.has(t.slug) ? `/journeys/${t.slug}` : `/destinations/${t.destination.slug}#${t.slug}`);
 }
 
 /** A hand-picked spread across India and beyond for the home page rail. */

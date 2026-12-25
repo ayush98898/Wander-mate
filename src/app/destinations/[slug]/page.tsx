@@ -15,6 +15,7 @@ import { allTrips, destinations, getDestination, tripHref } from "@/lib/destinat
 import { livePosts, readTime } from "@/lib/journal";
 import { getShelf } from "@/lib/store";
 import { abs, breadcrumbs, JsonLd, ORG_ID, pageMeta } from "@/lib/seo";
+import { tourSlugs } from "@/lib/tours/slugs";
 
 // Every page is built at deploy time (each new guide is a new deploy), so no route
 // needs a server function: the Vercel Hobby plan allows only 12 per deployment.
@@ -140,8 +141,8 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
                   </ul>
                   <p className="label mt-5 text-smoke">For {t.feelings.map((f) => feelingLabel[f].toLowerCase()).join(" · ")}</p>
                   <div className="mt-8 flex flex-wrap gap-3">
-                    {t.href ? (
-                      <Btn href={t.href}>See the journey</Btn>
+                    {t.href || tourSlugs.has(t.slug) ? (
+                      <Btn href={t.href ?? `/journeys/${t.slug}`}>See the journey</Btn>
                     ) : (
                       <Btn href={`/plan?trip=${t.slug}`}>{live ? "Plan this journey" : "Register interest"}</Btn>
                     )}

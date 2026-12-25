@@ -11,7 +11,10 @@ import { Reviews } from "@/components/site/reviews";
 import { SplitHeading } from "@/components/site/split-heading";
 import { Btn } from "@/components/site/ui";
 import { hotels, whatsappLink } from "@/lib/content";
+import { TourPage } from "@/components/tour/tour-page";
+import { allTrips } from "@/lib/destinations";
 import { getJourney, journeys } from "@/lib/journeys";
+import { tours } from "@/lib/tours";
 import { exclusions, inclusions, itinerary, solo } from "@/lib/solo";
 import { abs, breadcrumbs, JsonLd, ORG_ID, pageMeta, parsePrice } from "@/lib/seo";
 
@@ -21,11 +24,32 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   // kashi-premium has its own page at journeys/kashi-premium.
-  return journeys.filter((j) => !j.external && !j.page && j.slug !== "kashi-premium").map((j) => ({ slug: j.slug }));
+  return [
+    ...journeys.filter((j) => !j.external && !j.page && j.slug !== "kashi-premium").map((j) => ({ slug: j.slug })),
+    ...Object.keys(tours).map((slug) => ({ slug })),
+  ];
+}
+
+/** A trip with a sample itinerary, and the other trips from the same place. */
+function tourFor(slug: string) {
+  const tour = tours[slug];
+  const trip = tour && allTrips.find((t) => t.slug === slug);
+  if (!tour || !trip) return null;
+  return { tour, trip, related: allTrips.filter((t) => t.destination.slug === trip.destination.slug && t.slug !== slug) };
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  const t = tourFor(slug);
+  if (t) {
+    const n = t.tour.nights;
+    return pageMeta({
+      title: `${t.trip.name}: ${n + 1}-day ${t.trip.destination.name} itinerary`,
+      description: `${t.trip.summary} A sample ${n}-night itinerary, tailored to you, with private guides and hand-picked stays.`,
+      path: `/journeys/${slug}`,
+      image: t.trip.image,
+    });
+  }
   const j = getJourney(slug);
   if (!j) return {};
   return pageMeta({ title: `${j.name} · ${j.duration}`, description: j.summary, path: `/journeys/${j.slug}` });
@@ -33,6 +57,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function JourneyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const t = tourFor(slug);
+  if (t) return <TourPage trip={t.trip} tour={t.tour} related={t.related} />;
   const j = getJourney(slug);
   if (!j || j.external) notFound();
 

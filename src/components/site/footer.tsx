@@ -10,7 +10,7 @@ export function Footer() {
     <footer className="relative overflow-hidden bg-ink text-bone">
       <div className="wrap pt-14 md:pt-20">
         <HideOnHome>
-          <div className="flex flex-col items-center border-b border-bone/12 pb-16 text-center md:pb-24">
+          <div data-footer-cta className="flex flex-col items-center border-b border-bone/12 pb-16 text-center md:pb-24">
             <p className="label text-gold">Design your journey</p>
             <span aria-hidden className="mt-4 block h-px w-16 bg-gold" />
             <p className="display mt-6 max-w-3xl text-[2.6rem] leading-[1.04] md:text-[4.4rem]">

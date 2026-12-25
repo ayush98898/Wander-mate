@@ -255,3 +255,11 @@ html.lenis, html.lenis body { height: auto; }
 /* Soft fade as each page arrives */
 .page-in { animation: page-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes page-in { from { opacity: 0.001; } to { opacity: 1; } }
+
+/* A tour page brings its own booking bar and invitation: the site's tab bar,
+   WhatsApp button and footer invitation step aside. */
+body:has([data-bookbar]) [data-tabbar],
+body:has([data-bookbar]) [data-fab],
+body:has([data-bookbar]) [data-footer-cta] {
+  display: none;
+}
