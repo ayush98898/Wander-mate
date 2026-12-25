@@ -19,6 +19,8 @@ const items = [
 export function BottomNav() {
   const pathname = usePathname();
   const active = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  // Journey pages with their own booking bar take this place on phones.
+  if (pathname === "/journeys/kashi-premium") return null;
 
   return (
     <nav

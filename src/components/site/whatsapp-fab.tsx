@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { WhatsAppIcon } from "@/components/site/icons";
@@ -15,6 +16,9 @@ export function WhatsAppFab() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+  // Kashi Premium keeps WhatsApp in its own booking card.
+  const pathname = usePathname();
+  if (pathname === "/journeys/kashi-premium") return null;
 
   return (
     <a
