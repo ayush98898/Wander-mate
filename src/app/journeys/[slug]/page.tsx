@@ -15,6 +15,7 @@ import { TourPage } from "@/components/tour/tour-page";
 import { allTrips, getDestination, type TripWithPlace } from "@/lib/destinations";
 import { getJourney, journeys } from "@/lib/journeys";
 import { tours } from "@/lib/tours";
+import { getRoute, signatureRoutes } from "@/lib/tours/routes";
 import { exclusions, inclusions, itinerary, solo } from "@/lib/solo";
 import { abs, breadcrumbs, JsonLd, ORG_ID, pageMeta, parsePrice } from "@/lib/seo";
 
@@ -50,6 +51,11 @@ function fromJourney(slug: string): TripWithPlace | undefined {
 function tourFor(slug: string) {
   const tour = tours[slug];
   if (!tour) return null;
+  const route = getRoute(slug);
+  if (route) {
+    const related = signatureRoutes.filter((r) => r.meta.region === route.meta.region && r.meta.slug !== slug).map((r) => r.trip);
+    return { tour, trip: route.trip, related, parent: { name: "Signature routes", href: "/journeys#routes", more: "More signature routes" } };
+  }
   const trip = allTrips.find((t) => t.slug === slug) ?? fromJourney(slug);
   if (!trip) return null;
   return { tour, trip, related: allTrips.filter((t) => t.destination.slug === trip.destination.slug && t.slug !== slug) };
@@ -75,7 +81,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function JourneyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const t = tourFor(slug);
-  if (t) return <TourPage trip={t.trip} tour={t.tour} related={t.related} />;
+  if (t) return <TourPage trip={t.trip} tour={t.tour} related={t.related} parent={"parent" in t ? t.parent : undefined} />;
   const j = getJourney(slug);
   if (!j || j.external) notFound();
 

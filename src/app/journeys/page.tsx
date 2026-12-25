@@ -10,6 +10,7 @@ import { PageHero } from "@/components/site/page-hero";
 import { TourFinder, type TourFilters } from "@/components/site/tour-finder";
 import { allTrips, interleavedTrips, tripHref, type TripWithPlace } from "@/lib/destinations";
 import { abs, breadcrumbs, JsonLd, pageMeta } from "@/lib/seo";
+import { signatureRoutes } from "@/lib/tours/routes";
 
 export const metadata: Metadata = pageMeta({
   title: "Luxury Heritage Tours — India & Worldwide",
@@ -110,6 +111,45 @@ export default async function JourneysPage({ searchParams }: { searchParams: Pro
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* ---------- Signature routes: one journey across several places ---------- */}
+      <section id="routes" className="scroll-mt-20 border-t border-ink/10 bg-bone py-16 md:py-28">
+        <div className="wrap">
+          <SectionHead
+            kicker="Signature routes"
+            lines={["The great circuits"]}
+            sub="One journey across several places, built around a theme: the Golden Triangle, the Char Dham, the Buddhist circuit, the Silk Road and more."
+          />
+          {(
+            [
+              ["india", "Across India"],
+              ["beyond", "Across the world"],
+            ] as const
+          ).map(([region, title]) => (
+            <div key={region} className="mt-12 first:mt-0 md:mt-16">
+              <h3 className="label mb-6 text-gold">{title}</h3>
+              <Rail label={`Signature routes ${title.toLowerCase()}`}>
+                {signatureRoutes
+                  .filter((r) => r.meta.region === region)
+                  .map(({ trip: t, meta }) => (
+                    <li key={t.slug} className="w-[72%] shrink-0 snap-start sm:w-[44%] md:w-[30%] lg:w-[23%]">
+                      <PhotoCard
+                        href={`/journeys/${t.slug}`}
+                        image={t.image}
+                        alt={t.name}
+                        kicker={meta.country}
+                        title={t.name}
+                        line={t.summary}
+                        meta={`${t.duration.replace("N", " nights")} · ${meta.theme === "Sacred" ? "Sacred circuit" : meta.theme}`}
+                        sizes="(min-width:1024px) 23vw, (min-width:768px) 30vw, 72vw"
+                      />
+                    </li>
+                  ))}
+              </Rail>
+            </div>
+          ))}
         </div>
       </section>
 

@@ -1,6 +1,7 @@
 import { allTrips, destinations, tripHref } from "@/lib/destinations";
 import { livePosts } from "@/lib/journal";
 import { liveTravelGuides } from "@/lib/travel-guides";
+import { signatureRoutes } from "@/lib/tours/routes";
 
 // Built at deploy time; each new guide or story is a new deploy.
 export const dynamic = "force-static";
@@ -34,6 +35,14 @@ export function GET() {
       href: tripHref(t),
       img: t.image ?? t.destination.image,
       terms: [t.destination.name, t.destination.country, ...t.destination.places, t.summary, t.format === "Solo Series" ? "small group" : t.format, ...t.feelings].join(" "),
+    })),
+    ...signatureRoutes.map(({ trip: t, meta }) => ({
+      k: "j" as const,
+      title: t.name,
+      sub: `Signature route · ${t.duration}`,
+      href: `/journeys/${t.slug}`,
+      img: t.image,
+      terms: [meta.area, meta.country, meta.theme, ...t.destination.places, t.summary, ...t.highlights, "circuit route yatra"].join(" "),
     })),
     {
       k: "g" as const,

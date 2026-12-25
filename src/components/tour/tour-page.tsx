@@ -42,7 +42,18 @@ const months: Record<string, string> = {
 const season = (s: string) => s.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, (x) => months[x]).replace(/\s*–\s*/g, " to ");
 
 /** One tour, on the same design as Kashi Premium: built from the trip and its sample itinerary. */
-export function TourPage({ trip, tour, related }: { trip: TripWithPlace; tour: TourItinerary; related: TripWithPlace[] }) {
+export function TourPage({
+  trip,
+  tour,
+  related,
+  parent,
+}: {
+  trip: TripWithPlace;
+  tour: TourItinerary;
+  related: TripWithPlace[];
+  /** Where the page sits, when it is not under one destination (a signature route). */
+  parent?: { name: string; href: string; more: string };
+}) {
   const d = trip.destination;
   const open = d.status === "Now" || d.status === "On request";
   const cta = open ? "Book now" : "Register interest";
@@ -120,7 +131,7 @@ export function TourPage({ trip, tour, related }: { trip: TripWithPlace; tour: T
     },
     breadcrumbs([
       ["All tours", "/journeys"],
-      [d.name, `/destinations/${d.slug}`],
+      parent ? [parent.name, parent.href] : [d.name, `/destinations/${d.slug}`],
       [trip.name, `/journeys/${trip.slug}`],
     ]),
   ];
@@ -309,8 +320,8 @@ export function TourPage({ trip, tour, related }: { trip: TripWithPlace; tour: T
       {related.length ? (
         <section className="border-t border-ink/10 bg-ivory py-14 md:py-24">
           <div className="wrap">
-            <SectionHead kicker={`More in ${d.name}`} lines={["Other ways to travel"]} className="mb-8 md:mb-14" />
-            <Rail label={`More journeys in ${d.name}`}>
+            <SectionHead kicker={parent?.more ?? `More in ${d.name}`} lines={["Other ways to travel"]} className="mb-8 md:mb-14" />
+            <Rail label={parent?.more ?? `More journeys in ${d.name}`}>
               {related.map((t) => (
                 <li key={t.slug} className="w-[72%] shrink-0 snap-start sm:w-[44%] md:w-[30%] lg:w-[23%]">
                   <PhotoCard href={tripHref(t)} image={t.image ?? d.image} alt={t.name} kicker={formatLabel[t.format]} title={t.name} line={t.summary} />

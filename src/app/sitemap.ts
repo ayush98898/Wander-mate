@@ -7,6 +7,7 @@ import { journeys } from "@/lib/journeys";
 import { packages } from "@/lib/packages";
 import { abs } from "@/lib/seo";
 import { tours } from "@/lib/tours";
+import { routeTrips } from "@/lib/tours/routes";
 import { liveTravelGuides } from "@/lib/travel-guides";
 
 /** Every public page, with its lead photograph so images can be indexed too. */
@@ -36,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...packages.map((p) => page(`/packages/${p.slug}`, 0.9, p.days[0]?.image ?? p.hero.image)),
     ...journeys.filter((j) => !j.external && !j.page).map((j) => page(`/journeys/${j.slug}`, 0.9, j.image)),
     ...allTrips.filter((t) => tours[t.slug] && !t.href).map((t) => page(`/journeys/${t.slug}`, 0.7, t.image ?? t.destination.image)),
+    ...routeTrips.map((t) => page(`/journeys/${t.slug}`, 0.8, t.image)),
     ...destinations.map((d) => page(`/destinations/${d.slug}`, d.status === "Now" ? 0.8 : 0.6, d.image)),
     ...livePosts()
       .filter((p) => p.index !== false)
