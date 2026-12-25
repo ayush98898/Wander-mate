@@ -2,7 +2,7 @@
 
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 
 import type { Day, Moment as MomentT } from "@/lib/premium";
 import { cn } from "@/lib/utils";
@@ -15,12 +15,19 @@ import { cn } from "@/lib/utils";
  */
 export function DayTabs({ days, extra }: { days: Day[]; extra?: Record<string, ReactNode> }) {
   const [active, setActive] = useState(days[0]?.n ?? 1);
+  const top = useRef<HTMLDivElement>(null);
+  const choose = (n: number) => {
+    setActive(n);
+    // When the switch is stuck to the top, bring the new day's start into view.
+    const el = top.current;
+    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   return (
-    <div>
+    <div ref={top} className="scroll-mt-20 md:scroll-mt-36">
       <div
         role="tablist"
         aria-label="Choose a day"
-        className="grid grid-cols-3 border border-ink/15 md:border-0 md:border-b md:border-ink/15"
+        className="under-head-2 sticky z-30 grid grid-cols-3 border border-ink/15 bg-bone md:border-0 md:border-b md:border-ink/15 md:pt-4"
       >
         {days.map((d) => {
           const on = d.n === active;
@@ -32,14 +39,14 @@ export function DayTabs({ days, extra }: { days: Day[]; extra?: Record<string, R
               id={`tab-day-${d.n}`}
               aria-selected={on}
               aria-controls={`day-${d.n}`}
-              onClick={() => setActive(d.n)}
+              onClick={() => choose(d.n)}
               className={cn(
-                "relative min-h-12 cursor-pointer transition-colors md:min-h-0 md:px-2 md:pb-5 md:text-left",
+                "relative min-h-12 cursor-pointer transition-colors md:min-h-0 md:px-2 md:pb-4 md:text-left",
                 on ? "bg-ink text-bone md:bg-transparent md:text-ink" : "text-smoke hover:text-ink",
               )}
             >
               <span className={cn("label block", on && "md:text-gold")}>Day {d.n}</span>
-              <span className="mt-2 hidden font-display text-[1.25rem] leading-snug md:block lg:text-[1.4rem]">{d.title}</span>
+              <span className="mt-1.5 hidden font-display text-[1.15rem] leading-snug md:line-clamp-2 lg:text-[1.25rem]">{d.title}</span>
               <span
                 aria-hidden
                 className={cn(

@@ -149,7 +149,7 @@ export default function PremiumPage() {
         </div>
       </section>
 
-      <div className="hidden md:block">
+      <div className="hidden md:contents">
         <ChapterNav chapters={chapters} cta={{ href: plan, label: "Plan this journey" }} />
       </div>
 

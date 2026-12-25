@@ -198,6 +198,23 @@ html[data-head="hidden"] .under-head {
   top: 0;
 }
 
+/* A second bar under a sticky .under-head bar of 3.5rem (phones have no first bar). */
+.under-head-2 {
+  top: 4rem;
+  transition: top 0.5s var(--ease-expo);
+}
+html[data-head="hidden"] .under-head-2 {
+  top: 0;
+}
+@media (min-width: 48rem) {
+  .under-head-2 {
+    top: 8.5rem;
+  }
+  html[data-head="hidden"] .under-head-2 {
+    top: 3.5rem;
+  }
+}
+
 /* ---------- Luxury polish ---------- */
 
 /* Wordmark intro: the letters settle, then the curtain lifts. CSS only, so the page is

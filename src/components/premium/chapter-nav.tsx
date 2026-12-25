@@ -26,7 +26,7 @@ export function ChapterNav({ chapters, cta }: { chapters: Chapter[]; cta: { href
   }, [chapters]);
 
   return (
-    <nav aria-label="On this page" className="sticky top-0 z-40 border-b border-ink/10 bg-bone/95 backdrop-blur-sm">
+    <nav aria-label="On this page" className="under-head sticky z-40 border-b border-ink/10 bg-bone/95 backdrop-blur-sm">
       <div className="wrap flex h-14 items-center justify-between gap-6">
         <ol className="no-scrollbar -mx-1 flex min-w-0 items-center gap-1 overflow-x-auto">
           {chapters.map((c) => (
