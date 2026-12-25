@@ -6,13 +6,13 @@ export const premium = {
   tagline: "First encounter with Kashi",
   duration: "2 nights · 3 days",
   intro:
-    "Our most popular choice: a deeper, more personalised journey through Varanasi's spiritual and cultural layers. You stay in a boutique heritage property, travel in semi-private arrangements, and get access to experiences not available in standard tours.",
+    "Our most popular choice: a deeper, more personalised journey through Varanasi's spiritual and cultural layers. You stay in a boutique heritage property, explore with your own guide and a private boat, and get access to experiences not available in standard tours.",
   facts: [
     { k: "Length", v: "2 nights, 3 days" },
     { k: "Stay", v: "Boutique heritage hotel" },
     { k: "On the river", v: "Private wooden boat" },
     { k: "Food", v: "Three food walks" },
-    { k: "With you", v: "A Kashi companion" },
+    { k: "With you", v: "Your own Kashi guide" },
   ],
 };
 
@@ -70,7 +70,7 @@ export const days: Day[] = [
           "Private AC pickup from the airport or railway station, with a greeting from your driver and bottled water",
           "Check-in at a premium property or boutique hotel",
           "Welcome kit: welcome drink, a handwritten city note and a printed itinerary booklet",
-          "A briefing with your Kashi companion about the days ahead",
+          "A briefing with your Kashi guide about the days ahead",
         ],
       },
       {
@@ -82,7 +82,7 @@ export const days: Day[] = [
         title: "The Ganga Aarti, premium riverside",
         image: { src: "/images/premium/stock/aarti-flame.jpg", alt: "The tiered Aarti flame raised into the night", position: "50% 25%" },
         points: [
-          "Head to the ghats with your local companion",
+          "Head to the ghats with your guide",
           "Disembark at Dashashwamedh Ghat and take reserved premium seats right next to the main ceremony",
           "Float traditional diyas on the river and share kulhad chai as the crowds disperse",
         ],
@@ -180,14 +180,14 @@ export const days: Day[] = [
         title: "Farewell breakfast — Assi & Lanka",
         points: [
           "Kachori sabzi, jalebi, kulhad chai and lassi — the definitive Banarasi morning",
-          "Final stories and reflections about the city from your companion",
+          "Final stories and reflections about the city from your guide",
         ],
       },
       {
         title: "Checkout & departure",
         points: [
           "Private AC transfer to the airport or railway station",
-          "A parting handwritten note from your Kashi companion, and a surprise gift",
+          "A parting handwritten note from your Kashi guide, and a surprise gift",
         ],
       },
     ],
@@ -254,7 +254,7 @@ export const inclusions = [
   },
   {
     title: "Support",
-    items: ["A personal Kashi companion throughout", "24/7 WhatsApp support for your whole stay"],
+    items: ["A personal Kashi guide throughout", "24/7 WhatsApp support for your whole stay"],
   },
   {
     title: "Little things",

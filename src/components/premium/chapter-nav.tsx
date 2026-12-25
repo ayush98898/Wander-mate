@@ -36,7 +36,7 @@ export function ChapterNav({ chapters, cta }: { chapters: Chapter[]; cta: { href
                 aria-current={active === c.id ? "true" : undefined}
                 className={cn(
                   "label inline-flex min-h-11 items-center px-3 transition-colors",
-                  active === c.id ? "text-ochre" : "text-smoke hover:text-ink",
+                  active === c.id ? "text-gold" : "text-smoke hover:text-ink",
                 )}
               >
                 {c.label}
@@ -46,14 +46,13 @@ export function ChapterNav({ chapters, cta }: { chapters: Chapter[]; cta: { href
         </ol>
         <a
           href={cta.href}
-          target="_blank"
-          rel="noreferrer"
-          className="label hidden min-h-10 shrink-0 items-center bg-ochre px-5 text-bone transition-colors hover:bg-ink md:inline-flex"
+          {...(cta.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+          className="label hidden min-h-10 shrink-0 items-center bg-ink px-5 text-bone transition-colors hover:bg-gold md:inline-flex"
         >
           {cta.label}
         </a>
       </div>
-      <motion.div aria-hidden style={{ scaleX: progress }} className="h-0.5 origin-left bg-ochre" />
+      <motion.div aria-hidden style={{ scaleX: progress }} className="h-0.5 origin-left bg-gold" />
     </nav>
   );
 }

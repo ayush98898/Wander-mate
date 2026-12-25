@@ -76,7 +76,7 @@ export const journeys: Journey[] = [
     summary:
       "Hassle-free travel with premium hospitality — premium stays, a private boat at sunrise and front-row seats at the Aarti.",
     highlights: [
-      "3-star premium hotels such as Dev Residency",
+      "Boutique heritage stays such as Hotel Elegance Inn",
       "Private sunrise boat and premium Aarti seating",
       "Expert guide, food walk and silk walk",
       "Private AC vehicle throughout",
