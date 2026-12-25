@@ -12,7 +12,7 @@ import { SplitHeading } from "@/components/site/split-heading";
 import { Btn } from "@/components/site/ui";
 import { hotels, whatsappLink } from "@/lib/content";
 import { TourPage } from "@/components/tour/tour-page";
-import { allTrips } from "@/lib/destinations";
+import { allTrips, getDestination, type TripWithPlace } from "@/lib/destinations";
 import { getJourney, journeys } from "@/lib/journeys";
 import { tours } from "@/lib/tours";
 import { exclusions, inclusions, itinerary, solo } from "@/lib/solo";
@@ -24,17 +24,34 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   // kashi-premium has its own page at journeys/kashi-premium.
-  return [
-    ...journeys.filter((j) => !j.external && !j.page && j.slug !== "kashi-premium").map((j) => ({ slug: j.slug })),
-    ...Object.keys(tours).map((slug) => ({ slug })),
-  ];
+  const slugs = new Set([...journeys.filter((j) => !j.external && !j.page && j.slug !== "kashi-premium").map((j) => j.slug), ...Object.keys(tours)]);
+  return [...slugs].map((slug) => ({ slug }));
+}
+
+/** A Varanasi journey listed only in journeys.ts, read as a trip of Kashi. */
+function fromJourney(slug: string): TripWithPlace | undefined {
+  const j = getJourney(slug);
+  const kashi = getDestination("kashi");
+  if (!j || !kashi) return undefined;
+  return {
+    slug: j.slug,
+    name: j.name,
+    format: /circuit/i.test(j.kind) ? "Circuit" : "Private",
+    duration: j.duration,
+    summary: j.summary,
+    highlights: j.highlights,
+    feelings: j.feelings,
+    image: j.image,
+    destination: kashi,
+  };
 }
 
 /** A trip with a sample itinerary, and the other trips from the same place. */
 function tourFor(slug: string) {
   const tour = tours[slug];
-  const trip = tour && allTrips.find((t) => t.slug === slug);
-  if (!tour || !trip) return null;
+  if (!tour) return null;
+  const trip = allTrips.find((t) => t.slug === slug) ?? fromJourney(slug);
+  if (!trip) return null;
   return { tour, trip, related: allTrips.filter((t) => t.destination.slug === trip.destination.slug && t.slug !== slug) };
 }
 
