@@ -179,15 +179,15 @@ export const approach = [
   },
   {
     title: "Designed around you",
-    body: "Custom planning, curated stays near the ghats and Kashi Vishwanath, and the right guide for your interests. Never a fixed coach tour.",
+    body: "Custom planning, handpicked stays and the right guide for your interests, wherever you travel. Never a fixed coach tour.",
   },
   {
-    title: "Local roots on the ground",
-    body: "Expert guides, private chauffeurs and trusted local partners — with support from pickup to the farewell chai.",
+    title: "Local experts on the ground",
+    body: "Expert guides, private chauffeurs and trusted local partners, with support from your arrival to your farewell.",
   },
   {
     title: "Memories that last",
-    body: "Optional photography and film, and a handwritten note from your companion to take home.",
+    body: "Optional photography and film, and a handwritten note from your travel designer to take home.",
   },
 ];
 
@@ -234,7 +234,7 @@ export const team = [
     role: "Co-founder",
     image: "/images/team-ayush.jpg",
     position: "50% 30%",
-    bio: "An IIT Delhi alumnus with a meticulous eye for premium aesthetics, Ayush architects the digital and visual experience — the booking systems, concierge tools and storytelling that let travellers experience the soul of Varanasi with zero friction.",
+    bio: "An IIT Delhi alumnus with a meticulous eye for premium aesthetics, Ayush architects the digital and visual experience — the booking systems, concierge tools and storytelling that let travellers experience every journey with zero friction.",
   },
   {
     name: "Ritesh Singh",
@@ -245,7 +245,7 @@ export const team = [
   },
   {
     name: "Santosh",
-    role: "Varanasi expert · Guide",
+    role: "Expert guide · Varanasi",
     image: "/images/team-santosh.jpg",
     position: "50% 70%",
     bio: "Santosh brings the ancient stories of Varanasi to life. His local knowledge and access let guests experience the raw, spiritual beauty of Banaras far beyond the tourist trail.",
