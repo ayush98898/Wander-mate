@@ -292,3 +292,9 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | gwalior-fort-ramparts-aerial.jpg | https://www.pexels.com/photo/4164281/ |
 | gwalior-jain-rock-sculptures.jpg | https://www.pexels.com/photo/5949481/ |
 | gwalior-jain-seated-colossus.jpg | https://www.pexels.com/photo/5949482/ |
+| srinagar-dal-lake-shikara.jpg | https://www.pexels.com/photo/12750077/ |
+| srinagar-houseboat.jpg | https://www.pexels.com/photo/11522584/ |
+| srinagar-shikara-zabarwan.jpg | https://www.pexels.com/photo/30158933/ |
+| srinagar-jamia-masjid-night.jpg | https://www.pexels.com/photo/31065104/ |
+| srinagar-shalimar-bagh-pavilion.jpg | https://www.pexels.com/photo/19267288/ |
+| srinagar-hazratbal-dal-lake.jpg | https://www.pexels.com/photo/5776631/ |
