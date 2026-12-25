@@ -2,6 +2,7 @@ import { BedDouble, Car, Check, Landmark, Minus, Sailboat, UserRound, UtensilsCr
 import type { Metadata } from "next";
 import Image from "next/image";
 
+import { BookSheet } from "@/components/premium/book-sheet";
 import { BookingBar } from "@/components/premium/booking-bar";
 import { ChapterNav, type Chapter } from "@/components/premium/chapter-nav";
 import { DayTabs } from "@/components/premium/day-tabs";
@@ -50,6 +51,8 @@ const premiumSchema = [
 
 const enquire = whatsappLink("Namaste WanderMate! I'd like to book WanderMate Premium (2N3D) in Varanasi.");
 const plan = "/plan?journey=kashi-premium";
+/** Opens the booking form (see BookSheet). */
+const BOOK_HREF = "#book";
 const PRICE = "Tailored on request";
 const SEASON = "October to March";
 
@@ -121,8 +124,8 @@ export default function PremiumPage() {
           <h1 className="display mt-6 text-[3rem] leading-[1] md:max-w-3xl md:text-[6.2rem] md:leading-[0.95]">Varanasi, the eternal experience</h1>
           <p className="mx-auto mt-5 max-w-md text-[0.98rem] leading-relaxed text-bone/80 md:mx-0 md:text-lg">A guide of your own, a private boat and a seat beside the Aarti.</p>
           <div className="mt-9 hidden max-w-md grid-cols-2 gap-3 md:grid">
-            <Btn href={plan} variant="light">
-              Plan this journey
+            <Btn href={BOOK_HREF} variant="light">
+              Book now
             </Btn>
             <Btn href={enquire} variant="line-light">
               WhatsApp us
@@ -150,7 +153,7 @@ export default function PremiumPage() {
       </section>
 
       <div className="hidden md:contents">
-        <ChapterNav chapters={chapters} cta={{ href: plan, label: "Plan this journey" }} />
+        <ChapterNav chapters={chapters} cta={{ href: BOOK_HREF, label: "Book now" }} />
       </div>
 
       {/* ---------- Itinerary, stay and inclusions, beside a booking card on desktop ---------- */}
@@ -278,12 +281,15 @@ export default function PremiumPage() {
                 ))}
               </dl>
               <div className="mt-6 grid gap-3">
-                <Btn href={plan}>Plan this journey</Btn>
+                <Btn href={BOOK_HREF}>Book now</Btn>
                 <Btn href={enquire} variant="line">
                   WhatsApp us
                 </Btn>
               </div>
-              <p className="mt-5 text-[0.85rem] leading-relaxed text-smoke">A tailored itinerary and quote within 24 hours.</p>
+              <p className="mt-5 text-[0.85rem] leading-relaxed text-smoke">Availability and your final price within 24 hours.</p>
+              <a href={plan} className="label mt-4 inline-flex min-h-11 items-center border-b border-gold text-ink">
+                Or tailor it with a travel designer
+              </a>
             </div>
           </aside>
         </div>
@@ -327,9 +333,9 @@ export default function PremiumPage() {
             <p className="label text-gold">Good to know</p>
             <span aria-hidden className="mt-4 block h-px w-12 bg-gold" />
             <h2 className="display mt-5 text-[2.2rem] leading-[1.04] text-ink md:text-[3.4rem]">Ready when you are</h2>
-            <p className="mt-4 max-w-sm leading-relaxed text-smoke">A tailored itinerary and quote within 24 hours.</p>
+            <p className="mt-4 max-w-sm leading-relaxed text-smoke">Book in a minute. Availability and your final price within 24 hours; a 50% advance confirms.</p>
             <div className="mt-7 hidden max-w-xs gap-3 md:grid">
-              <Btn href={plan}>Plan this journey</Btn>
+              <Btn href={BOOK_HREF}>Book now</Btn>
               <Btn href={enquire} variant="line">
                 WhatsApp {site.phoneDisplay}
               </Btn>
@@ -349,7 +355,8 @@ export default function PremiumPage() {
         </div>
       </section>
 
-      <BookingBar name={premium.duration} note={PRICE} plan={plan} whatsapp={enquire} />
+      <BookingBar name={premium.duration} note={PRICE} book={BOOK_HREF} whatsapp={enquire} />
+      <BookSheet journey={premium.name} duration="2 nights, 3 days in Varanasi" hotels={stays.map((x) => x.name)} addOns={addOns} />
     </>
   );
 }
