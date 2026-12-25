@@ -43,6 +43,8 @@ export type PlannerInitial = {
   where?: string;
   /** A specific journey the traveller came from. */
   trip?: string;
+  /** A destination experience, by name, chosen on the experiences page. */
+  moment?: string;
 };
 
 export function Planner({ initial = {} }: { initial?: PlannerInitial }) {
@@ -60,7 +62,7 @@ export function Planner({ initial = {} }: { initial?: PlannerInitial }) {
   const [party, setParty] = useState<(typeof parties)[number]>("A couple");
   const [people, setPeople] = useState(2);
   const [feels, setFeels] = useState<FeelingId[]>(initial.feeling ? [initial.feeling] : []);
-  const [moments, setMoments] = useState<string[]>(startExperience ? [startExperience.title] : []);
+  const [moments, setMoments] = useState<string[]>(startExperience ? [startExperience.title] : initial.moment ? [initial.moment] : []);
   const [style, setStyle] = useState<(typeof styles)[number]["id"]>(initial.style ?? "private");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

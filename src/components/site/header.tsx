@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 const primary = [
   { href: "/destinations", label: "Destinations" },
   { href: "/journeys", label: "Tours" },
+  { href: "/experiences", label: "Experiences" },
   { href: "/travel-guides", label: "Travel guides" },
   { href: "/journal", label: "Journal" },
   { href: "/about", label: "About" },

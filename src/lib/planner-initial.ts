@@ -12,7 +12,7 @@ const fromJourney: Record<string, PlannerInitial> = {
   "kashi-ayodhya": { where: "Kashi", trip: "Kashi & Ayodhya", feeling: "devotion" },
 };
 
-/** Planner defaults from the URL: ?journey= ?trip= ?destination= ?feeling= ?nights= ?experience= */
+/** Planner defaults from the URL: ?journey= ?trip= ?destination= ?feeling= ?nights= ?experience= ?moment= */
 export function plannerInitialFrom(get: (key: string) => string | null | undefined): PlannerInitial {
   const initial: PlannerInitial = {};
 
@@ -30,6 +30,9 @@ export function plannerInitialFrom(get: (key: string) => string | null | undefin
 
   const n = Number(get("nights"));
   if (Number.isInteger(n) && n >= 1 && n <= 14) initial.nights = n;
+
+  const moment = get("moment");
+  if (moment && moment.length < 80) initial.moment = moment;
 
   const exp = get("experience");
   if (experiences.some((e) => e.slug === exp)) initial.experience = exp ?? undefined;
