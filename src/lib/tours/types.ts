@@ -40,11 +40,19 @@ export function stop(place: string, nights: number, line: string, image?: [file:
 }
 
 export function tour(slug: string, intro: string, route: TourStop[], days: Omit<Day, "n">[]): TourItinerary {
+  // The night of each day, read from the route in order (stops of 0 nights are day visits).
+  const nightsAt = route.flatMap((st) => Array.from({ length: st.nights }, () => st.place));
   return {
     slug,
     intro,
     route,
-    nights: route.reduce((a, s) => a + s.nights, 0),
-    days: days.map((d, i) => ({ ...d, n: i + 1 })),
+    nights: nightsAt.length,
+    days: days.map((d, i) => {
+      const overnight = d.overnight ?? nightsAt[i];
+      const before = i > 0 ? (days[i - 1].overnight ?? nightsAt[i - 1]) : undefined;
+      // A move between places, when the day has no travel line of its own.
+      const travel = d.travel ?? (before && overnight && before !== overnight ? `${before} to ${overnight}` : undefined);
+      return { ...d, n: i + 1, overnight, travel };
+    }),
   };
 }
