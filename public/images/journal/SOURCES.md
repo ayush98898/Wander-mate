@@ -362,3 +362,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | mumbai-taj-palace-dusk.jpg | https://www.pexels.com/photo/29396983/ |
 | mumbai-sea-link.jpg | https://www.pexels.com/photo/32972956/ |
 | mumbai-marine-drive-night.jpg | https://www.pexels.com/photo/33948766/ |
+| khiva-kalta-minor-sunset.jpg | https://www.pexels.com/photo/19473659/ |
+| khiva-palace-courtyard-tiles.jpg | https://www.pexels.com/photo/19473612/ |
+| khiva-madrasa-golden-hour.jpg | https://www.pexels.com/photo/19473649/ |
+| khiva-walls-night.jpg | https://www.pexels.com/photo/19473600/ |
