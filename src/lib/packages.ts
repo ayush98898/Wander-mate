@@ -410,7 +410,7 @@ export const packages: TourPackage[] = [
       },
       {
         q: "When is the next departure?",
-        a: "6–8 November 2026, Friday to Sunday. Reserve a seat on WhatsApp and we confirm it with you directly.",
+        a: "It runs every weekend, Friday to Sunday. Message us on WhatsApp for seats on the next one and we confirm it with you directly.",
         icon: "waves",
       },
     ],
@@ -589,7 +589,7 @@ export const packages: TourPackage[] = [
       },
       {
         q: "What is the difference between Premium and Luxury?",
-        a: "Premium (₹39,999) has a 3-star hotel, a private sedan, a WanderMate guide and the festival-night dinner. Luxury (₹59,999) has a 5-star hotel, a luxury vehicle or SUV, a dedicated personal guide and fine dining at Ramnagar Fort. Both include Akashganga and the cruise. Luxury is now sold out for 2026; Premium seats are still open.",
+        a: "Premium (₹39,999) has a 3-star hotel, a private sedan, a WanderMate guide and the festival-night dinner. Luxury (₹59,999) has a 5-star hotel, a luxury vehicle or SUV, a dedicated personal guide and fine dining at Ramnagar Fort. Both include Akashganga and the cruise. Dev Deepawali 2026 has passed; 2027 dates and prices are not set yet.",
         icon: "wallet",
       },
       {

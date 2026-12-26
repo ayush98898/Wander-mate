@@ -34,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/about", 0.5, "/images/group.jpg"),
     page("/plan", 0.6, "/images/river-clouds.jpg"),
     page("/privacy", 0.2, undefined, "yearly"),
+    page("/terms", 0.2, undefined, "yearly"),
     ...packages.map((p) => page(`/packages/${p.slug}`, 0.9, p.days[0]?.image ?? p.hero.image)),
     ...journeys.filter((j) => !j.external && !j.page).map((j) => page(`/journeys/${j.slug}`, 0.9, j.image)),
     ...allTrips.filter((t) => tours[t.slug] && !t.href).map((t) => page(`/journeys/${t.slug}`, 0.7, t.image ?? t.destination.image)),

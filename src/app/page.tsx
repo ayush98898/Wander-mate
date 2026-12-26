@@ -359,7 +359,7 @@ export default function Home() {
       {/* ---------- 9 · Guest stories ---------- */}
       <section className="bg-ivory py-16 md:py-28">
         <div className="wrap">
-          <SectionHead kicker="Guest stories" lines={[<Fragment key="l9">{site.rating.score} out of 5, from {site.rating.count} guests</Fragment>]} />
+          <SectionHead kicker="Guest stories" lines={[<Fragment key="l9">In our guests’ words</Fragment>]} />
           <ul className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-3 md:gap-12 md:overflow-visible md:px-0">
             {testimonials.slice(0, 3).map((t, i) => (
               <li key={t.name} className="w-[85%] shrink-0 snap-start md:w-auto">

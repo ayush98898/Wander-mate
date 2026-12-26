@@ -8,6 +8,7 @@ import { MoreLink, SectionHead, Statement } from "@/components/site/lux/section-
 import { brandFacts, brandFaqs } from "@/lib/brand";
 import { approach, site, team } from "@/lib/content";
 import { allTrips, destinations } from "@/lib/destinations";
+import { routeTrips } from "@/lib/tours/routes";
 import { livePosts } from "@/lib/journal";
 import { liveTravelGuides } from "@/lib/travel-guides";
 import { abs, breadcrumbs, JsonLd, ORG_ID, pageMeta } from "@/lib/seo";
@@ -23,7 +24,7 @@ export default function AboutPage() {
   const guides = 1 + liveTravelGuides().length + livePosts().filter((p) => p.category === "Guides").length;
   const glance: [number, string, string][] = [
     [destinations.length, "Destinations", "/destinations"],
-    [allTrips.length, "Journeys", "/journeys"],
+    [allTrips.length + routeTrips.length, "Journeys", "/journeys"],
     [guides, "Travel guides", "/travel-guides"],
     [livePosts().filter((p) => p.category !== "Guides").length, "Journal stories", "/journal"],
   ];

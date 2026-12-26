@@ -18,7 +18,7 @@ export default function PlanPage() {
     <section className="bg-ivory pt-32 pb-20 md:pt-40 md:pb-28">
       <div className="wrap">
         <div className="mx-auto mb-12 flex max-w-3xl flex-col items-center text-center md:mb-16">
-          <p className="label text-gold">Plan your journey · 5 short steps</p>
+          <p className="label text-gold">Plan your journey · 6 short steps</p>
           <span aria-hidden className="mt-4 block h-px w-16 bg-gold" />
           <h1 className="display mt-6 text-[2.9rem] leading-[1.02] text-ink md:text-[5rem]">Begin with a conversation</h1>
           <p className="mt-5 max-w-lg text-[0.98rem] leading-relaxed text-smoke md:text-lg">

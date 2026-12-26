@@ -13,7 +13,6 @@ export const site = {
   address: "First Floor, B27/92-13, Durgakund Road, Jawahar Nagar Colony, Bhelupur, Varanasi, Uttar Pradesh 221005, India",
   instagram: "https://www.instagram.com/wandermate.in",
   instagramHandle: "@wandermate.in",
-  rating: { score: 4.9, count: 121 },
   coordinates: "25.3176° N · 82.9739° E",
 };
 
@@ -201,7 +200,7 @@ export const testimonials = [
     quote:
       "They didn't treat me like just another traveller — they treated me like family. Their professionalism, kindness and personal touch turned a beautiful pilgrimage into an unforgettable memory.",
     name: "Shivani Mishra",
-    place: "Kerala",
+    place: "Jaipur",
   },
   {
     quote:
@@ -211,8 +210,8 @@ export const testimonials = [
   },
   {
     quote:
-      "Helped out in everything from temple visits to the food walk to good eating joints and shopping. Very friendly and kind — he's like a younger brother now.",
-    name: "Mr. Vihaan",
+      "Amazing hospitality. Helped out with everything from temple visits to the food walk, good eating joints and shopping. He's like a younger brother now.",
+    name: "Navdeep",
     place: "Delhi",
   },
   {

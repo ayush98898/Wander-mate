@@ -107,6 +107,9 @@ export function Footer() {
           <Link href="/privacy" className="hover:text-bone">
             Privacy
           </Link>
+          <Link href="/terms" className="hover:text-bone">
+            Booking terms
+          </Link>
           <span>Designed by Ayush Singh</span>
         </p>
       </div>

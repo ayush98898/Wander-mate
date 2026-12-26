@@ -153,7 +153,7 @@ export const journeys: Journey[] = [
     slug: "dev-deepawali-2026",
     page: "/packages/dev-deepawali-2026",
     name: "Dev Deepawali 2026",
-    kind: "Festival · bookings open",
+    kind: "Festival · 2027 dates to come",
     duration: "2 nights · 3 days",
     price: "INR 39,999",
     priceNote: "per person, all-inclusive",
