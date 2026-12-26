@@ -353,3 +353,6 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | victoria-falls.jpg | https://www.pexels.com/photo/27878405/ |
 | iceland-skogafoss.jpg | https://www.pexels.com/photo/21207310/ |
 | iceland-jokulsarlon.jpg | https://www.pexels.com/photo/7727848/ |
+| ranthambore-tiger-track.jpg | https://www.pexels.com/photo/34050616/ |
+| ranthambore-tiger-grass.jpg | https://www.pexels.com/photo/32588289/ |
+| ranthambore-fort-temple-ruins.jpg | https://www.pexels.com/photo/16007596/ |
