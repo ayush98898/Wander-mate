@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+/* WanderMate v2 — see design-system/wandermate/MASTER.md */
+
+@theme {
+  /* Brand: WanderMate navy (#072268), white, ivory and a thin antique gold.
+     The "ochre" and "river" names are kept for existing classes: ochre is now
+     a deep gold for actions and accents, ochre-lit a pale gold for use on navy. */
+  --color-ink: #072268;
+  --color-ink-2: #23336b;
+  --color-bone: #ffffff;
+  --color-paper: #faf7f2; /* warm off-white panel ground */
+  --color-stone: #d6d9e2;
+  --color-smoke: #5b6380;
+  --color-ochre: #85683a; /* deep antique gold — accents and links on light grounds (4.9:1 on white) */
+  --color-ochre-lit: #d9c49b; /* pale gold — accents on navy */
+  --color-river: #072268; /* was a royal blue band; now the brand navy */
+  --color-gold: #a8874f; /* thin luxury accent: rules, numerals, small labels */
+  --color-ivory: #f7f4ee; /* warm section ground */
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jost), "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jost), "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-deva: var(--font-tiro), serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee-left: marquee-left var(--marquee-duration) linear var(--marquee-loop-count);
+  --animate-marquee-right: marquee-right var(--marquee-duration) linear var(--marquee-loop-count);
+  --animate-marquee-left-rtl: marquee-left-rtl var(--marquee-duration) linear var(--marquee-loop-count);
+  --animate-marquee-right-rtl: marquee-right-rtl var(--marquee-duration) linear var(--marquee-loop-count);
+  --animate-marquee-up: marquee-up var(--marquee-duration) linear var(--marquee-loop-count);
+  --animate-marquee-down: marquee-down var(--marquee-duration) linear var(--marquee-loop-count);
+  --animate-kenburns: kenburns 24s ease-out both;
+  --animate-drift: drift 9s ease-out both;
+  --animate-fillbar: fillbar var(--slide-ms, 7000ms) linear both;
+
+  @keyframes kenburns {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+  }
+  /* Hero photographs: a slow push-in while each slide is on screen */
+  @keyframes drift {
+    from { transform: scale(1.02); }
+    to { transform: scale(1.12); }
+  }
+  @keyframes fillbar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes marquee-left {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(calc(-100% - var(--marquee-gap))); }
+  }
+  @keyframes marquee-right {
+    0% { transform: translateX(calc(-100% - var(--marquee-gap))); }
+    100% { transform: translateX(0%); }
+  }
+  @keyframes marquee-left-rtl {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(calc(100% + var(--marquee-gap))); }
+  }
+  @keyframes marquee-right-rtl {
+    0% { transform: translateX(calc(100% + var(--marquee-gap))); }
+    100% { transform: translateX(0%); }
+  }
+  @keyframes marquee-up {
+    0% { transform: translateY(0%); }
+    100% { transform: translateY(calc(-100% - var(--marquee-gap))); }
+  }
+  @keyframes marquee-down {
+    0% { transform: translateY(calc(-100% - var(--marquee-gap))); }
+    100% { transform: translateY(0%); }
+  }
+}
+
+/* shadcn-style aliases used by the 21st.dev components */
+@theme inline {
+  --color-background: var(--color-bone);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-paper);
+  --color-muted-foreground: var(--color-smoke);
+  --color-ring: var(--color-ochre);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-bone);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-feature-settings: "kern";
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-bone);
+  }
+  :focus-visible {
+    outline: 1.5px solid currentColor;
+    outline-offset: 4px;
+  }
+  button,
+  [role="button"],
+  a {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 96rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .wrap { padding-inline: 2.5rem; }
+  }
+
+  /* Small tracked caps — the only "label" voice on the site */
+  .label {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  .hairline {
+    border-color: color-mix(in oklab, currentColor 14%, transparent);
+  }
+
+  /* Underline that draws in from the left */
+  .ul {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.5s var(--ease-expo);
+  }
+  .ul:hover,
+  .ul:focus-visible,
+  .group:hover .ul {
+    background-size: 100% 1px;
+  }
+
+  /* SplitText lines get clipped so words rise from below */
+  .split-line {
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+}
+
+/* Hide horizontal scrollbars on the journey rail (still scrollable) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* A bar that sticks just under the site header, and slides up when the header hides. */
+.under-head {
+  top: 4rem;
+  transition: top 0.5s var(--ease-expo);
+}
+@media (min-width: 48rem) {
+  .under-head {
+    top: 5rem;
+  }
+}
+html[data-head="hidden"] .under-head {
+  top: 0;
+}
+
+/* A second bar under a sticky .under-head bar of 3.5rem (phones have no first bar). */
+.under-head-2 {
+  top: 4rem;
+  transition: top 0.5s var(--ease-expo);
+}
+html[data-head="hidden"] .under-head-2 {
+  top: 0;
+}
+@media (min-width: 48rem) {
+  .under-head-2 {
+    top: 8.5rem;
+  }
+  html[data-head="hidden"] .under-head-2 {
+    top: 3.5rem;
+  }
+}
+
+/* ---------- Luxury polish ---------- */
+
+/* Wordmark intro: the letters settle, then the curtain lifts. CSS only, so the page is
+   readable underneath and nothing waits on JavaScript. */
+.intro {
+  animation: intro-lift 0.9s cubic-bezier(0.76, 0, 0.24, 1) 1.15s forwards;
+}
+.intro-mark {
+  animation: intro-mark 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+@keyframes intro-mark {
+  from { opacity: 0; letter-spacing: 0.9em; }
+  to { opacity: 1; letter-spacing: 0.5em; }
+}
+@keyframes intro-lift {
+  to { transform: translateY(-100%); visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+}
+
+/* Fine film grain over photographs */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Lenis smooth scrolling */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Soft fade as each page arrives */
+.page-in { animation: page-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes page-in { from { opacity: 0.001; } to { opacity: 1; } }
+
+/* A tour page brings its own booking bar and invitation: the site's tab bar,
+   WhatsApp button and footer invitation step aside. */
+body:has([data-bookbar]) [data-tabbar],
+body:has([data-bookbar]) [data-fab],
+body:has([data-bookbar]) [data-footer-cta] {
+  display: none;
+}
