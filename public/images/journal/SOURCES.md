@@ -356,3 +356,9 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | ranthambore-tiger-track.jpg | https://www.pexels.com/photo/34050616/ |
 | ranthambore-tiger-grass.jpg | https://www.pexels.com/photo/32588289/ |
 | ranthambore-fort-temple-ruins.jpg | https://www.pexels.com/photo/16007596/ |
+| mumbai-gateway-of-india.jpg | https://www.pexels.com/photo/6522109/ |
+| mumbai-csmt-night.jpg | https://www.pexels.com/photo/18205681/ |
+| mumbai-marine-drive.jpg | https://www.pexels.com/photo/35709783/ |
+| mumbai-taj-palace-dusk.jpg | https://www.pexels.com/photo/29396983/ |
+| mumbai-sea-link.jpg | https://www.pexels.com/photo/32972956/ |
+| mumbai-marine-drive-night.jpg | https://www.pexels.com/photo/33948766/ |
