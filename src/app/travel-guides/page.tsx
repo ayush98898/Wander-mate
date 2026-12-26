@@ -38,6 +38,7 @@ const lines: Record<string, string> = {
   darjeeling: "Kanchenjunga at sunrise, tea estates and the toy train.",
   kolkata: "The Hooghly, the Victoria Memorial and the lanes of the north.",
   mumbai: "The Gateway, Elephanta and Marine Drive at sunset.",
+  prayagraj: "A boat to the Sangam, Akbar's fort and the Magh Mela.",
   hampi: "The ruins of Vijayanagara among the boulders.",
   mysore: "The palace lit up, Chamundi Hill and Tipu's Srirangapatna.",
   pondicherry: "The French Quarter, the Promenade and Auroville.",
@@ -56,7 +57,7 @@ const covers: Record<string, string> = {
 
 /** Complete guides to India, by region. */
 const indiaRegions: { id: string; name: string; line: string; slugs: string[] }[] = [
-  { id: "north-india", name: "North India", line: "Mughal cities and the holy Ganga", slugs: ["varanasi", "agra", "delhi", "amritsar"] },
+  { id: "north-india", name: "North India", line: "Mughal cities and the holy Ganga", slugs: ["varanasi", "prayagraj", "agra", "delhi", "amritsar"] },
   { id: "rajasthan", name: "Rajasthan", line: "Forts, lakes and the desert", slugs: ["jaipur", "udaipur", "jodhpur", "jaisalmer"] },
   { id: "himalaya", name: "The Himalaya", line: "Monasteries, hill towns and high valleys", slugs: ["leh-ladakh", "srinagar", "rishikesh", "manali", "shimla", "darjeeling"] },
   { id: "south-coast", name: "South India and the coast", line: "Backwaters, tea hills, ruins and beaches", slugs: ["hampi", "mysore", "pondicherry", "alleppey", "munnar", "goa"] },

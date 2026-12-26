@@ -22,6 +22,7 @@ import t_mumbai from "@/content/travel-guides/mumbai";
 import t_munnar from "@/content/travel-guides/munnar";
 import t_mysore from "@/content/travel-guides/mysore";
 import t_pondicherry from "@/content/travel-guides/pondicherry";
+import t_prayagraj from "@/content/travel-guides/prayagraj";
 import t_rishikesh from "@/content/travel-guides/rishikesh";
 import t_shimla from "@/content/travel-guides/shimla";
 import t_srinagar from "@/content/travel-guides/srinagar";
@@ -45,6 +46,7 @@ export const travelGuideFiles: TravelGuide[] = [
   t_munnar,
   t_mysore,
   t_pondicherry,
+  t_prayagraj,
   t_rishikesh,
   t_shimla,
   t_srinagar,

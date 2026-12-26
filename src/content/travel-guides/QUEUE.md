@@ -35,7 +35,7 @@ Where WanderMate has a destination, use it (`destination`, and `tours` from its 
 | 23 | mumbai | Mumbai | Maharashtra | ✓ 2026-12-26 |
 | 24 | haridwar | Haridwar | Uttarakhand | rishikesh |
 | 25 | ayodhya | Ayodhya | Uttar Pradesh | |
-| 26 | prayagraj | Prayagraj | Uttar Pradesh | |
+| 26 | prayagraj | Prayagraj | Uttar Pradesh | ✓ 2026-12-26 |
 | 27 | bodh-gaya | Bodh Gaya | Bihar | bodh-gaya |
 | 28 | puri | Puri | Odisha | odisha |
 | 29 | mathura-vrindavan | Mathura and Vrindavan | Uttar Pradesh | braj |

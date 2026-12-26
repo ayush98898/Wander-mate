@@ -366,3 +366,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | khiva-palace-courtyard-tiles.jpg | https://www.pexels.com/photo/19473612/ |
 | khiva-madrasa-golden-hour.jpg | https://www.pexels.com/photo/19473649/ |
 | khiva-walls-night.jpg | https://www.pexels.com/photo/19473600/ |
+| prayagraj-sangam-kumbh-aerial.jpg | https://www.pexels.com/photo/30218194/ |
+| prayagraj-fort-yamuna.jpg | https://www.pexels.com/photo/30481508/ |
+| prayagraj-khusro-bagh.jpg | https://www.pexels.com/photo/30481515/ |
+| prayagraj-sangam-gulls.jpg | https://www.pexels.com/photo/30481505/ |
