@@ -317,3 +317,6 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | kolkata-taxi-esplanade.jpg | https://www.pexels.com/photo/18158843/ |
 | kolkata-street-night.jpg | https://www.pexels.com/photo/13033239/ |
 | kolkata-victoria-memorial-pond.jpg | https://www.pexels.com/photo/19673502/ |
+| jerash-oval-plaza.jpg | https://www.pexels.com/photo/5104085/ |
+| jerash-cardo-colonnade.jpg | https://www.pexels.com/photo/18717601/ |
+| jerash-roman-theatre.jpg | https://www.pexels.com/photo/5104079/ |
