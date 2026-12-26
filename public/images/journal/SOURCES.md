@@ -320,3 +320,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | jerash-oval-plaza.jpg | https://www.pexels.com/photo/5104085/ |
 | jerash-cardo-colonnade.jpg | https://www.pexels.com/photo/18717601/ |
 | jerash-roman-theatre.jpg | https://www.pexels.com/photo/5104079/ |
+| pondicherry-yellow-colonial-street.jpg | https://www.pexels.com/photo/1799730/ |
+| pondicherry-seafront-hotel.jpg | https://www.pexels.com/photo/21005729/ |
+| pondicherry-white-town-arcade.jpg | https://www.pexels.com/photo/33836391/ |
+| auroville-matrimandir-discs.jpg | https://www.pexels.com/photo/3974244/ |
+| pondicherry-dupleix-statue.jpg | https://www.pexels.com/photo/12094125/ |

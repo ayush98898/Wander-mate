@@ -39,6 +39,7 @@ const lines: Record<string, string> = {
   kolkata: "The Hooghly, the Victoria Memorial and the lanes of the north.",
   hampi: "The ruins of Vijayanagara among the boulders.",
   mysore: "The palace lit up, Chamundi Hill and Tipu's Srirangapatna.",
+  pondicherry: "The French Quarter, the Promenade and Auroville.",
   alleppey: "Houseboats on the backwaters of Kerala.",
   munnar: "Tea hills, mist and the high grasslands.",
   goa: "Old Goa's churches, Fontainhas and quiet beaches.",
@@ -57,7 +58,7 @@ const indiaRegions: { id: string; name: string; line: string; slugs: string[] }[
   { id: "north-india", name: "North India", line: "Mughal cities and the holy Ganga", slugs: ["varanasi", "agra", "delhi", "amritsar"] },
   { id: "rajasthan", name: "Rajasthan", line: "Forts, lakes and the desert", slugs: ["jaipur", "udaipur", "jodhpur", "jaisalmer"] },
   { id: "himalaya", name: "The Himalaya", line: "Monasteries, hill towns and high valleys", slugs: ["leh-ladakh", "srinagar", "rishikesh", "manali", "shimla", "darjeeling"] },
-  { id: "south-coast", name: "South India and the coast", line: "Backwaters, tea hills, ruins and beaches", slugs: ["hampi", "mysore", "alleppey", "munnar", "goa"] },
+  { id: "south-coast", name: "South India and the coast", line: "Backwaters, tea hills, ruins and beaches", slugs: ["hampi", "mysore", "pondicherry", "alleppey", "munnar", "goa"] },
 ];
 
 /** Guides to the world, from the Journal, by region of the place they cover. */

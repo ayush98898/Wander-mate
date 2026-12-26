@@ -30,7 +30,7 @@ Where WanderMate has a destination, use it (`destination`, and `tours` from its 
 | 18 | mysore | Mysuru (Mysore) | Karnataka | ✓ 2026-12-25 |
 | 19 | khajuraho | Khajuraho | Madhya Pradesh | khajuraho |
 | 20 | kolkata | Kolkata | West Bengal | kolkata ✓ 2026-12-25 |
-| 21 | pondicherry | Puducherry (Pondicherry) | Puducherry | |
+| 21 | pondicherry | Puducherry (Pondicherry) | Puducherry | ✓ 2026-12-26 |
 | 22 | madurai | Madurai | Tamil Nadu | temple-country |
 | 23 | mumbai | Mumbai | Maharashtra | |
 | 24 | haridwar | Haridwar | Uttarakhand | rishikesh |
