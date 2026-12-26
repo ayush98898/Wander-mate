@@ -26,6 +26,10 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
           shown on their page. Where a package&rsquo;s own terms differ from these, the package&rsquo;s terms apply.
         </p>
         <p>
+          WanderMate is the trading name of {site.legalName}, a limited liability partnership registered in India. GSTIN {site.gstin}.
+          Registered place of business: {site.registeredAddress}.
+        </p>
+        <p>
           Before you pay anything, we send you a written itinerary and quote. It lists what is included and excluded, the price, the payment
           dates and the cancellation charges for your trip. That written quote, together with these terms, is our agreement.
         </p>
@@ -149,7 +153,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
               {site.phoneDisplay}
             </a>
           </li>
-          <li>Post: WanderMate, {site.address}</li>
+          <li>Post: {site.legalName}, {site.registeredAddress}</li>
         </ul>
         <p>
           These terms are governed by the laws of India. See also our <Link href="/privacy">privacy policy</Link>.

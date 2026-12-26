@@ -11,6 +11,10 @@ export const site = {
   phoneDisplay: "+91 92143 13559",
   email: "info@wandermate.in",
   address: "First Floor, B27/92-13, Durgakund Road, Jawahar Nagar Colony, Bhelupur, Varanasi, Uttar Pradesh 221005, India",
+  // From the GST registration certificate (Form GST REG-06, issued 06/10/2026).
+  legalName: "WanderMate Journeys LLP",
+  gstin: "09AAFFW6659L1ZB",
+  registeredAddress: "1st Floor, 23, Meera Nagar Colony, Chitaipur, Kanchanpur, Varanasi, Uttar Pradesh 221106, India",
   instagram: "https://www.instagram.com/wandermate.in",
   instagramHandle: "@wandermate.in",
   coordinates: "25.3176° N · 82.9739° E",

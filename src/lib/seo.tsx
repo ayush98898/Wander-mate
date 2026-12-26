@@ -88,6 +88,8 @@ export function organization() {
     "@type": "TravelAgency",
     "@id": ORG_ID,
     name: site.name,
+    legalName: site.legalName,
+    taxID: site.gstin,
     alternateName: ["Wander Mate", "wandermate.in"],
     url: abs("/"),
     logo: abs("/images/logo-mark.png"),
