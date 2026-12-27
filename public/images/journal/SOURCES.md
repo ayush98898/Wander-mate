@@ -383,3 +383,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | kyoto-kinkakuji-reflection.jpg | https://www.pexels.com/photo/3625108/ |
 | kyoto-kinkakuji-autumn.jpg | https://www.pexels.com/photo/35264136/ |
 | kyoto-ryoanji-rock-garden.jpg | https://www.pexels.com/photo/40674507/ |
+| pushkar-lake-hills.jpg | https://www.pexels.com/photo/19160125/ |
+| pushkar-ghat-steps.jpg | https://www.pexels.com/photo/19160123/ |
+| pushkar-ghat-chhatris.jpg | https://www.pexels.com/photo/19160127/ |
+| pushkar-ghat-pier.jpg | https://www.pexels.com/photo/19160128/ |
+| pushkar-sadhu.jpg | https://www.pexels.com/photo/19160131/ |

@@ -30,6 +30,7 @@ const lines: Record<string, string> = {
   udaipur: "Lake Pichola, its palaces and sunsets on the water.",
   jodhpur: "Mehrangarh above the blue city.",
   jaisalmer: "The golden fort, carved havelis and the Thar dunes.",
+  pushkar: "The holy lake, its ghats and the Brahma temple.",
   "leh-ladakh": "Monasteries, high passes and Pangong Tso.",
   rishikesh: "Yoga, the Ganga Aarti and the bridges over the river.",
   manali: "Old Manali, the Beas valley and the snows above.",
@@ -59,7 +60,7 @@ const covers: Record<string, string> = {
 /** Complete guides to India, by region. */
 const indiaRegions: { id: string; name: string; line: string; slugs: string[] }[] = [
   { id: "north-india", name: "North India", line: "Mughal cities and the holy Ganga", slugs: ["varanasi", "prayagraj", "bodh-gaya", "agra", "delhi", "amritsar"] },
-  { id: "rajasthan", name: "Rajasthan", line: "Forts, lakes and the desert", slugs: ["jaipur", "udaipur", "jodhpur", "jaisalmer"] },
+  { id: "rajasthan", name: "Rajasthan", line: "Forts, lakes and the desert", slugs: ["jaipur", "udaipur", "jodhpur", "jaisalmer", "pushkar"] },
   { id: "himalaya", name: "The Himalaya", line: "Monasteries, hill towns and high valleys", slugs: ["leh-ladakh", "srinagar", "rishikesh", "manali", "shimla", "darjeeling"] },
   { id: "south-coast", name: "South India and the coast", line: "Backwaters, tea hills, ruins and beaches", slugs: ["hampi", "mysore", "pondicherry", "alleppey", "munnar", "goa"] },
 ];

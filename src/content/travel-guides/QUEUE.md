@@ -39,7 +39,7 @@ Where WanderMate has a destination, use it (`destination`, and `tours` from its 
 | 27 | bodh-gaya | Bodh Gaya | Bihar | bodh-gaya ✓ 2026-12-27 |
 | 28 | puri | Puri | Odisha | odisha |
 | 29 | mathura-vrindavan | Mathura and Vrindavan | Uttar Pradesh | braj |
-| 30 | pushkar | Pushkar | Rajasthan | rajputana |
+| 30 | pushkar | Pushkar | Rajasthan | rajputana ✓ 2026-12-27 |
 | 31 | gangtok | Gangtok | Sikkim | |
 | 32 | ooty | Ooty (Udhagamandalam) | Tamil Nadu | |
 | 33 | coorg | Coorg (Kodagu) | Karnataka | |

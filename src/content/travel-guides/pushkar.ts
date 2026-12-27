@@ -1,0 +1,253 @@
+import type { TravelGuide } from "@/lib/travel-guides";
+
+const guide: TravelGuide = {
+  slug: "pushkar",
+  name: "Pushkar",
+  state: "Rajasthan",
+  published: "2026-12-27",
+  updated: "2026-12-27",
+  seo: {
+    title: "Pushkar Travel Guide: Lake, Ghats, Fair, Best Time",
+    description:
+      "Pushkar travel guide: best time, how many days, the sacred lake and its ghats, the Brahma temple, Savitri hill at sunset, the camel fair, food and etiquette.",
+    keywords: ["Pushkar travel guide", "places to visit in Pushkar", "Pushkar Brahma temple", "Pushkar lake ghats", "best time to visit Pushkar"],
+  },
+  answer:
+    "Pushkar in Rajasthan is a holy town around a sacred lake, ringed by bathing ghats and home to one of India's very few temples of Brahma. Spend two days: the ghats at dawn, the Brahma temple, sunset from Savitri hill and the evening aarti. October to March is best; the camel fair falls in November. Ajmer is about 11 km away and Jaipur about 145 km.",
+  image: "/images/journal/pushkar-lake-hills.jpg",
+  imageAlt:
+    "Pushkar Lake seen from a rooftop, its still grey water edged by white and cream ghats and houses, a small island temple in the lake, and the conical Aravalli hills, one crowned by the Savitri temple, rising behind in a soft haze",
+  imagePosition: "50% 45%",
+  glance: [
+    { k: "State", v: "Rajasthan, Ajmer district" },
+    { k: "Best time", v: "October to March" },
+    { k: "Days needed", v: "Two" },
+    { k: "Airports", v: "Kishangarh, roughly 45 km; Jaipur, about 145 km" },
+    { k: "Railway", v: "Ajmer Junction, about 15 km; a small Pushkar station" },
+    { k: "From Jaipur", v: "About 145 km, three hours by road" },
+    { k: "Great fair", v: "Pushkar Fair, around Kartik Purnima in October or November" },
+  ],
+  highlights: [
+    "**Dawn on the ghats**, pilgrims bathing as the bells ring",
+    "**The red spire of the Brahma temple**, one of very few in India",
+    "**Sunset from Savitri hill**, the lake glowing below",
+    "**The evening aarti** at Varaha and Brahma ghats",
+    "**Malpua and lassi** in the main bazaar",
+    "**The camel fair** in November, if your timing allows",
+  ],
+  topPlaces: [
+    {
+      name: "Pushkar Lake and the ghats",
+      kind: "Sacred lake",
+      line: "The holy lake, said to have formed where a lotus fell from Brahma's hand, ringed by around **52 ghats** of stone steps, temples and old havelis.",
+      time: "Half a day, at dawn and dusk",
+      tip: "Remove your shoes on the ghats",
+      image: "/images/journal/pushkar-ghat-steps.jpg",
+      imageAlt: "Stone steps of a ghat on Pushkar Lake with pilgrims and old houses above",
+    },
+    {
+      name: "Jagatpita Brahma Temple",
+      kind: "Temple",
+      line: "One of the very few temples in India dedicated to **Brahma**, the creator, with a red spire and a silver-plated entrance; the present building is usually dated to the 14th century.",
+      time: "45 minutes",
+      tip: "No cameras or leather inside",
+    },
+    {
+      name: "Savitri Temple",
+      kind: "Hilltop temple · viewpoint",
+      line: "The temple of Brahma's consort on **Ratnagiri** hill, reached by a steep climb or a ropeway, with the best sunset view over the lake and the desert.",
+      time: "2 hours",
+      tip: "Go up an hour before sunset",
+    },
+    {
+      name: "Varaha Ghat and the evening aarti",
+      kind: "Ghat · ritual",
+      line: "The ghat where the great evening aarti is held, with lamps, bells and chanting over the water as night falls.",
+      time: "1 hour",
+      image: "/images/journal/pushkar-ghat-chhatris.jpg",
+      imageAlt: "A ghat on Pushkar Lake with domed chhatris and arcaded pavilions above wide steps",
+    },
+    {
+      name: "Gau Ghat",
+      kind: "Ghat",
+      line: "The busiest of the ghats, also called **Gandhi Ghat**, where some of Mahatma Gandhi's ashes were immersed in the lake.",
+      time: "30 minutes",
+      image: "/images/journal/pushkar-ghat-pier.jpg",
+      imageAlt: "A stone pier reaching into Pushkar Lake with pilgrims bathing and hills beyond",
+    },
+    {
+      name: "Varaha Temple",
+      kind: "Temple",
+      line: "An old temple to Vishnu in his boar form, usually dated to the 12th century and rebuilt since, near the ghat of the same name.",
+      time: "30 minutes",
+    },
+    {
+      name: "Old and New Rangji Temples",
+      kind: "Temples",
+      line: "Temples to Vishnu in the south Indian style, the old one near the bazaar from around the 1840s, with gopuram-like gateways unusual in Rajasthan.",
+      time: "30 minutes",
+    },
+    {
+      name: "Gayatri Temple",
+      kind: "Hilltop temple · viewpoint",
+      line: "A smaller hilltop temple on the east side of the lake, a quieter climb for sunrise.",
+      time: "1 to 2 hours",
+    },
+    {
+      name: "The main bazaar",
+      kind: "Market",
+      line: "The long lane behind the ghats, full of sweet shops, textiles, silver jewellery, leather and incense.",
+      time: "1 to 2 hours",
+    },
+    {
+      name: "Ajmer and the Dargah Sharif",
+      kind: "Day trip · shrine",
+      line: "Over the Nag Pahar hills, about **11 km** away, the great Sufi shrine of **Khwaja Moinuddin Chishti**, one of the holiest Muslim sites in India.",
+      time: "Half a day",
+    },
+  ],
+  questions: [
+    { q: "What is the best time to visit Pushkar?", a: "October to March, when the days are warm and the nights cool. November brings the Pushkar Fair and the full-moon bathing of Kartik Purnima. April to June is very hot, and the monsoon from July to September is humid, though the lake is fullest afterwards." },
+    { q: "How many days do you need in Pushkar?", a: "Two days is enough for the ghats at dawn and dusk, the Brahma temple, sunset from Savitri hill, the evening aarti and the bazaar. Add a morning for Ajmer, or stay longer simply to slow down, as many travellers do." },
+    { q: "How do I reach Pushkar?", a: "Ajmer Junction, about 15 km away, has trains from Delhi, Jaipur and Mumbai, and taxis and buses run on to Pushkar over the hills. Kishangarh airport is roughly 45 km away and Jaipur airport about 145 km. By road, Pushkar is about three hours from Jaipur." },
+    { q: "What are the top places to visit in Pushkar?", a: "Pushkar Lake and its ghats, the Brahma temple, Savitri temple on its hill, the evening aarti at Varaha Ghat, Gau Ghat, the Varaha and Rangji temples, Gayatri temple, the main bazaar, and the Dargah Sharif at Ajmer as a short trip." },
+    { q: "Is there an entry fee for the Brahma temple?", a: "No; entry to the temples and ghats is free. The Savitri temple ropeway charges a fare, which has varied in recent years, so check at the lower station. Cameras and leather goods are usually not allowed inside the Brahma temple." },
+    { q: "Where should I stay in Pushkar?", a: "Small hotels and guest houses line the lanes around the lake, many with rooftop views. During the fair, tented camps open on the edge of town and prices rise sharply, so book well ahead." },
+    { q: "What should I eat in Pushkar?", a: "Pushkar is a vegetarian town. Try malpua, rich fried pancakes soaked in syrup, kachori, dal baati, lassi from the bazaar, and the cafés' falafel and pancakes, which cater to long-staying travellers." },
+    { q: "What are the rules and etiquette in Pushkar?", a: "Meat, eggs and alcohol are banned in the town. Remove your shoes on the ghats, dress modestly, and never photograph people bathing. Politely refuse flowers offered at the ghats unless you want a puja and have agreed any donation first." },
+    { q: "Why is there a Brahma temple in Pushkar?", a: "Legend says that Brahma performed a great sacrifice here, and that a curse by his consort Savitri meant he would be worshipped in few other places. Pushkar's temple is therefore one of the very few in India where Brahma is the main deity." },
+  ],
+  body: [
+    {
+      t: "p",
+      text: "Before sunrise, the bells start ringing across the water. One by one the pilgrims come down the steps of the ghats, wrapped in shawls against the winter cold, to bathe in the still grey lake. Priests sit under umbrellas with brass trays of flowers and vermilion, pigeons explode from the steps, and a cow wanders along the waterline. Above the town, the conical hills of the Aravallis catch the first light, one crowned with a tiny white temple.",
+    },
+    {
+      t: "p",
+      text: "**Pushkar** is one of the holiest towns in Hindu India, a place of pilgrimage around a sacred lake on the edge of the Thar desert, in the Ajmer district of **Rajasthan**. It has some 500 temples, around 52 ghats and one of the very few temples in the world dedicated to **Brahma**. It is also, for its size, one of the best-loved places in India for travellers, who come for the calm, the views and the famous **camel fair**. This guide covers its history, how to see it well, a two-day plan, tickets, food and when to go.",
+    },
+    { t: "h", text: "The lake of the lotus" },
+    {
+      t: "p",
+      text: "According to legend, **Brahma** dropped a lotus flower on the earth, and where its petals fell, lakes appeared; the greatest became Pushkar. He performed a great sacrifice on its shore, and when his consort **Savitri** was late, he married another, **Gayatri**, in her place. Savitri, in her anger, cursed him to be worshipped almost nowhere else, which is why Pushkar's temple is so rare. Pilgrims have come here for over a thousand years, and the lake is counted among the most sacred in India. Many of its temples were damaged in the Mughal period and rebuilt by Rajput and Maratha patrons in the 18th and 19th centuries, giving the town its present look of whitewashed ghats, domed pavilions and narrow lanes.",
+    },
+    {
+      t: "quote",
+      text: "Pushkar is small enough to walk around in an hour, and peaceful enough to keep you for a week.",
+    },
+    { t: "h", text: "Seeing Pushkar well" },
+    {
+      t: "p",
+      text: "The rhythm of Pushkar is set by the lake. Walk down to the ghats at dawn, when the pilgrims bathe and the light is soft, and come back at dusk for the **aarti**, the lamp ceremony, at Varaha or Brahma ghat. In between, visit the Brahma temple in the morning, before the crowds, and spend the heat of the day in the bazaar or on a rooftop café. Climb to the **Savitri temple** an hour before sunset, on foot or by ropeway, for the view of the whole lake and town turning gold, with the desert stretching away to the west. Walk slowly round the lake one evening, ghat by ghat; the circuit is only a few kilometres.",
+    },
+    {
+      t: "img",
+      src: "/images/journal/pushkar-ghat-steps.jpg",
+      alt: "Wide stone steps of a ghat on Pushkar Lake with pilgrims sitting and walking beside the water, and old cream and white houses and temples crowded above under a blue sky",
+      caption: "The steps of a ghat on Pushkar Lake, with old houses and temples above.",
+      credit: "Pexels",
+    },
+    {
+      t: "tip",
+      kind: "avoid",
+      title: "Refuse the flowers",
+      text: "On the ghats, men may offer you flowers for a blessing and then lead you through a puja for which they demand a large donation. If you do not want this, politely decline before the flowers reach your hand. If you do, agree the donation first.",
+    },
+    { t: "h3", text: "Savitri hill at sunset" },
+    {
+      t: "p",
+      text: "The climb to the **Savitri temple** on Ratnagiri hill takes around 45 minutes to an hour up a long flight of steps; the ropeway does it in a few minutes. At the top, the small temple to Brahma's first consort looks down on the whole of Pushkar: the lake like a mirror in its ring of white ghats, the domes and spires of the temples, the green fields of roses and the sand hills beyond. Go up an hour before sunset, carry water, and stay until the lights come on around the lake.",
+    },
+    { t: "h3", text: "The evening aarti" },
+    {
+      t: "p",
+      text: "As dusk falls, priests at **Varaha Ghat** and **Brahma Ghat** perform the aarti, waving great multi-tiered brass lamps over the water to the sound of bells, drums and conch shells, while pilgrims float small leaf boats of flowers and candles onto the lake. It is a smaller, more intimate ceremony than the great aartis of the Ganga, and you can usually find a place to sit on the steps if you arrive a little early.",
+    },
+    { t: "h3", text: "Ajmer and the Dargah" },
+    {
+      t: "p",
+      text: "Over the hills, **Ajmer** is home to the **Dargah Sharif**, the tomb of the Sufi saint **Khwaja Moinuddin Chishti**, who died in the 13th century, visited by pilgrims of every faith. Cover your head, leave your shoes at the gate, and go in the evening to hear the qawwali singers. Nearby, the ruined **Adhai Din Ka Jhonpra** mosque, built on the remains of earlier temple and college buildings, shows some of the finest early Islamic carving in India.",
+    },
+    { t: "h", text: "Pushkar in two days" },
+    {
+      t: "table",
+      caption: "A two-day plan",
+      head: ["Day", "Morning", "Afternoon and evening"],
+      rows: [
+        ["Day 1", "Dawn on the ghats; the Brahma temple", "The bazaar; sunset from Savitri hill; aarti at Varaha Ghat"],
+        ["Day 2", "Sunrise from Gayatri temple; Varaha and Rangji temples", "Ajmer and the Dargah Sharif; a last walk round the lake"],
+      ],
+    },
+    { t: "h", text: "Tickets and timings" },
+    {
+      t: "table",
+      caption: "Timings and entry at the main sights",
+      head: ["Sight", "Timings, roughly", "Entry"],
+      rows: [
+        ["Brahma temple", "Early morning to about 9 pm, closed in the early afternoon", "Free"],
+        ["Savitri temple", "About 5 am to noon and 4 pm to 9 pm", "Free; ropeway fare extra"],
+        ["Savitri ropeway", "About 7.30 am to 7.30 pm", "Fare, varies"],
+        ["Ghats", "Always open", "Free"],
+      ],
+    },
+    {
+      t: "p",
+      text: "Timings at Pushkar's temples vary by season and festival, and reported ropeway fares differ widely, so check locally. Leave cameras, phones and leather items at the cloakroom of the Brahma temple if asked.",
+    },
+    {
+      t: "tip",
+      kind: "know",
+      title: "A vegetarian, alcohol-free town",
+      text: "Meat, eggs and alcohol are not allowed in Pushkar. Dress modestly, take off your shoes before stepping onto the ghats, and do not photograph people bathing; ask first before taking pictures of priests or sadhus.",
+    },
+    {
+      t: "img",
+      src: "/images/journal/pushkar-sadhu.jpg",
+      alt: "A sadhu with a long white beard and a painted forehead sitting in a doorway in Pushkar, wearing saffron robes and a saffron headscarf, a rosary of beads around his neck",
+      caption: "A sadhu in a doorway near the ghats of Pushkar.",
+      credit: "Pexels",
+    },
+    { t: "h", text: "Food, shopping and crafts" },
+    {
+      t: "p",
+      text: "Pushkar's sweet shops are famous for **malpua**, rich fried pancakes soaked in sugar syrup, eaten hot in the morning, and the bazaar has stalls of **kachori**, **dal baati** and thick **lassi**. Years of long-staying travellers have also filled the rooftops with cafés serving everything from falafel to wood-fired pizza. The main bazaar is good for block-printed and mirror-work textiles, silver jewellery, leather sandals, incense and rose products from the fields around the town; bargain politely.",
+    },
+    { t: "h", text: "When to go" },
+    {
+      t: "table",
+      caption: "Pushkar through the year",
+      head: ["Months", "Weather", "Festivals"],
+      rows: [
+        ["October to November", "Warm days, cool nights", "Pushkar Fair and Kartik Purnima"],
+        ["December to February", "Cool; cold nights", "Quiet; lovely light"],
+        ["March", "Warm", "Holi, celebrated exuberantly"],
+        ["April to June", "Very hot", "Few visitors"],
+        ["July to September", "Monsoon", "The lake fills"],
+      ],
+    },
+    {
+      t: "p",
+      text: "The **Pushkar Fair** grows over the days before **Kartik Purnima**, the full moon of the month of Kartik, when tens of thousands bathe in the lake; the camel and livestock trading is busiest in the first days. In 2027 it is expected in **November**; confirm the dates with Rajasthan Tourism before you book. Read our [Pushkar Fair guide](/journal/pushkar-fair-2026-guide) for how to see it well.",
+    },
+    { t: "h", text: "Pushkar with WanderMate" },
+    {
+      t: "p",
+      text: "We plan private journeys to [Rajasthan](/destinations/rajputana) on request, and Pushkar fits naturally between Jaipur and Udaipur or Jodhpur; [tell us what you have in mind](/plan). See our [Jaipur travel guide](/travel-guides/jaipur), our [Jodhpur travel guide](/travel-guides/jodhpur) and our [Udaipur travel guide](/travel-guides/udaipur) for the cities either side.",
+    },
+  ],
+  faqs: [
+    { q: "Is Pushkar worth visiting?", a: "Yes. Its sacred lake, ghats and rare Brahma temple make it one of the most atmospheric small towns in Rajasthan, and it is an easy stop between Jaipur and Udaipur or Jodhpur." },
+    { q: "When is the Pushkar Camel Fair in 2027?", a: "It is expected in November 2027, ending on Kartik Purnima. Confirm the dates with Rajasthan Tourism before you book, as they follow the lunar calendar." },
+    { q: "How far is Pushkar from Ajmer?", a: "About 11 km by road over the Nag Pahar hills, around half an hour by taxi or bus." },
+  ],
+  sources: [
+    { name: "Rajasthan Tourism: Pushkar", url: "https://www.tourism.rajasthan.gov.in/pushkar.html" },
+    { name: "Incredible India: Pushkar Camel Fair", url: "https://www.incredibleindia.gov.in/en/festivals-and-events/pushkar-camel-fair" },
+    { name: "Wikivoyage: Pushkar", url: "https://en.wikivoyage.org/wiki/Pushkar" },
+    { name: "Lonely Planet: Pushkar attractions", url: "https://www.lonelyplanet.com/india/rajasthan/pushkar/attractions" },
+  ],
+  destination: "rajputana",
+  journal: ["pushkar-fair-2026-guide", "amber-fort-jaipur-guide"],
+};
+
+export default guide;
