@@ -388,3 +388,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | pushkar-ghat-chhatris.jpg | https://www.pexels.com/photo/19160127/ |
 | pushkar-ghat-pier.jpg | https://www.pexels.com/photo/19160128/ |
 | pushkar-sadhu.jpg | https://www.pexels.com/photo/19160131/ |
+| florence-duomo-skyline-sunset.jpg | https://www.pexels.com/photo/30735885/ |
+| florence-dome-from-campanile.jpg | https://www.pexels.com/photo/15595693/ |
+| florence-dome-close.jpg | https://www.pexels.com/photo/806212/ |
+| florence-piazzale-michelangelo-view.jpg | https://www.pexels.com/photo/11459052/ |
