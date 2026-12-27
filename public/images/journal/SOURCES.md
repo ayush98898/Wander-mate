@@ -379,3 +379,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | bodh-gaya-great-buddha-trees.jpg | https://www.pexels.com/photo/13894274/ |
 | rajgir-vultures-peak.jpg | https://www.pexels.com/photo/6480367/ |
 | nalanda-ruins-gardens.jpg | https://www.pexels.com/photo/6480368/ |
+| kyoto-kinkakuji-snow.jpg | https://www.pexels.com/photo/707677/ |
+| kyoto-kinkakuji-reflection.jpg | https://www.pexels.com/photo/3625108/ |
+| kyoto-kinkakuji-autumn.jpg | https://www.pexels.com/photo/35264136/ |
+| kyoto-ryoanji-rock-garden.jpg | https://www.pexels.com/photo/40674507/ |
