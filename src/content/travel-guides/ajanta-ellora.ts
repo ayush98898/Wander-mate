@@ -1,0 +1,248 @@
+import type { TravelGuide } from "@/lib/travel-guides";
+
+const guide: TravelGuide = {
+  slug: "ajanta-ellora",
+  name: "Ajanta and Ellora",
+  altNames: ["Ajanta Caves", "Ellora Caves", "Verul"],
+  state: "Maharashtra",
+  published: "2026-12-27",
+  updated: "2026-12-27",
+  seo: {
+    title: "Ajanta and Ellora Travel Guide: Caves, Days, Best Time",
+    description:
+      "Ajanta and Ellora travel guide: best time, how many days, the Kailasa temple, Ajanta's painted caves, closing days, tickets, getting there and a two-day plan.",
+    keywords: ["Ajanta and Ellora travel guide", "places to visit in Ajanta and Ellora", "Kailasa temple Ellora", "Ajanta caves paintings", "Chhatrapati Sambhajinagar"],
+  },
+  answer:
+    "Ajanta and Ellora are rock-cut cave sites near Chhatrapati Sambhajinagar (Aurangabad) in Maharashtra, both UNESCO sites since 1983. Ellora, about 30 km from the city, has 34 caves including the Kailasa temple; Ajanta, about 100 km away, has around 30 Buddhist caves with India's finest ancient murals. Allow two days, one for each. October to March is best.",
+  image: "/images/journal/ajanta-ellora-kailasa-towers.jpg",
+  imageAlt:
+    "The carved towers, balconies and elephant friezes of the Kailasa temple at Ellora, a whole temple cut out of dark basalt, with visitors climbing its steps and the walls of the rock pit around it under a cloudy evening sky",
+  imagePosition: "50% 45%",
+  glance: [
+    { k: "State", v: "Maharashtra" },
+    { k: "Best time", v: "October to March" },
+    { k: "Days needed", v: "Two, one for each site" },
+    { k: "Airport", v: "Chhatrapati Sambhajinagar, about 30 to 35 km from Ellora" },
+    { k: "Railway", v: "Chhatrapati Sambhajinagar for Ellora; Jalgaon, about 60 km, for Ajanta" },
+    { k: "Closed", v: "Ajanta on Mondays, Ellora on Tuesdays" },
+    { k: "UNESCO", v: "Ajanta Caves and Ellora Caves, both 1983" },
+  ],
+  highlights: [
+    "**The Kailasa temple** at Ellora, carved downward out of a hill",
+    "**The rim of the Kailasa pit**, looking down on the whole temple",
+    "**The painted bodhisattvas** of Ajanta's Caves 1 and 2",
+    "**The great chaitya halls** of Ajanta, with stupas carved from the rock",
+    "**The Jain caves** at Ellora in the quiet of the late afternoon",
+    "**The horseshoe gorge** of the Waghora river at Ajanta",
+  ],
+  topPlaces: [
+    {
+      name: "Kailasa temple, Ellora Cave 16",
+      kind: "Rock-cut temple · UNESCO",
+      line: "A complete temple to Shiva carved from a single mass of basalt, cut downward from the hilltop, usually attributed to the Rashtrakuta king **Krishna I** in the **8th century**.",
+      time: "2 hours",
+      tip: "Save it for the late-afternoon light",
+      image: "/images/journal/ajanta-ellora-kailasa-pit.jpg",
+      imageAlt: "The Kailasa temple at Ellora standing in its pit cut into the hillside",
+    },
+    {
+      name: "Ajanta Caves 1 and 2",
+      kind: "Painted monasteries · UNESCO",
+      line: "The richest of Ajanta's painted caves, with murals of the Buddha's lives and the great bodhisattva **Padmapani**, from the 5th century CE.",
+      time: "1 hour",
+      tip: "No flash photography",
+    },
+    {
+      name: "Ajanta Caves 16, 17, 19 and 26",
+      kind: "Painted caves and chaitya halls",
+      line: "More fine murals in 16 and 17, and the great carved prayer halls of 19 and 26, with stupas and Buddhas cut from the living rock.",
+      time: "2 hours",
+      image: "/images/journal/ajanta-ellora-ajanta-chaitya.jpg",
+      imageAlt: "A dark carved chaitya hall at Ajanta with columns and a stupa with a Buddha figure",
+    },
+    {
+      name: "Ajanta Cave 10 and the early halls",
+      kind: "Early Buddhist chaitya",
+      line: "Among the oldest caves at the site, cut from about the **2nd century BCE**, with a plain stupa at the end of a pillared hall.",
+      time: "30 minutes",
+      image: "/images/journal/ajanta-ellora-ajanta-stupa-hall.jpg",
+      imageAlt: "An early Buddhist cave hall at Ajanta with a rock-cut stupa between lines of pillars",
+    },
+    {
+      name: "Ellora Buddhist caves 1 to 12",
+      kind: "Buddhist monasteries",
+      line: "The oldest group at Ellora, with the great Vishvakarma chaitya hall, Cave 10, and the three-storey monasteries of Caves 11 and 12.",
+      time: "1 to 2 hours",
+    },
+    {
+      name: "Ellora Hindu caves 14, 15, 21 and 29",
+      kind: "Hindu cave temples",
+      line: "Superb reliefs of Shiva and Vishnu, from the dancing Shiva of Cave 15 to the great pillared hall of Cave 29, the Dhumar Lena.",
+      time: "1 to 2 hours",
+    },
+    {
+      name: "Ellora Jain caves 30 to 34",
+      kind: "Jain cave temples",
+      line: "A short drive from the main group, with delicate carving and the small Indra Sabha, a two-storey temple cut from the rock.",
+      time: "1 hour",
+    },
+    {
+      name: "Grishneshwar Jyotirlinga",
+      kind: "Temple",
+      line: "One of the twelve Jyotirlinga shrines of Shiva, a red stone temple a short walk from the Ellora caves.",
+      time: "45 minutes",
+    },
+    {
+      name: "Daulatabad Fort",
+      kind: "Hill fort",
+      line: "A great fortress on a conical hill on the Ellora road, with moats, dark tunnels and a long climb to the top.",
+      time: "2 hours",
+    },
+    {
+      name: "Bibi Ka Maqbara",
+      kind: "Mughal tomb",
+      line: "The tomb of Aurangzeb's wife Dilras Banu Begum in Chhatrapati Sambhajinagar, built in the 17th century in the manner of the Taj Mahal.",
+      time: "1 hour",
+    },
+  ],
+  questions: [
+    { q: "What is the best time to visit Ajanta and Ellora?", a: "October to March, when it is cool and dry. Just after the monsoon, in September and October, the hills are green and the Ajanta gorge has waterfalls. April to June is very hot; the caves are cooler, but the walk between them is not." },
+    { q: "How many days do you need for Ajanta and Ellora?", a: "Two full days: one for Ellora, with Grishneshwar and Daulatabad Fort, and one for Ajanta, which is a longer drive. Add a third for Chhatrapati Sambhajinagar's own sights or a slower pace." },
+    { q: "How do I reach Ajanta and Ellora?", a: "Fly or take the train to Chhatrapati Sambhajinagar, the old Aurangabad, which has flights from Delhi, Mumbai and other cities. Ellora is about 30 km and 45 minutes away, Ajanta about 100 km and two and a half hours. Jalgaon, about 60 km from Ajanta, is the nearest railway station on the main lines from Mumbai and north India." },
+    { q: "What are the top places to visit at Ajanta and Ellora?", a: "At Ellora, the Kailasa temple, the Buddhist caves 1 to 12, the Hindu caves 14, 15, 21 and 29 and the Jain caves. At Ajanta, the painted Caves 1, 2, 16 and 17, the chaitya halls 10, 19 and 26. Nearby, Grishneshwar, Daulatabad Fort and Bibi Ka Maqbara." },
+    { q: "What are the tickets and closing days?", a: "Ajanta is closed on Mondays and Ellora on Tuesdays. Entry is recently about ₹40 for Indian citizens and ₹600 for foreign visitors at each site, with a small discount online; check the ASI site before you go, as fees and hours change." },
+    { q: "Where should I stay?", a: "Most travellers stay in Chhatrapati Sambhajinagar, which has the widest choice of hotels and makes an easy base for Ellora. For Ajanta, there are a few hotels near the Fardapur T-point, or you can stay in Jalgaon." },
+    { q: "What should I eat?", a: "Try the region's naan qalia, a spiced mutton stew with bread, and Maharashtrian thalis with bhakri, varan and pickles. Carry water and snacks at Ajanta, where the choice is limited." },
+    { q: "Can you photograph the Ajanta paintings?", a: "Photography without flash is generally allowed, but flash and tripods are not, as they damage the murals. Some caves are kept dim and have limited entry to protect the paintings." },
+    { q: "Why is the Kailasa temple so famous?", a: "Because it was not built but carved: the sculptors cut downward from the top of a basalt hill, removing, by common estimates, some 200,000 tonnes of rock or more, to leave a free-standing temple with halls, towers and life-size elephants." },
+  ],
+  body: [
+    {
+      t: "p",
+      text: "Climb the path above Ellora's **Cave 16** and look down, and the scale of it takes your breath away. Below you, in a pit cut into the hillside, stands a whole temple: towers, halls, bridges, a gateway and life-size stone elephants, all carved from a single mass of dark basalt. Nothing was built here. The sculptors started at the top of the hill and carved downward for decades, removing the rock around the temple until it stood free.",
+    },
+    {
+      t: "p",
+      text: "**Ajanta** and **Ellora**, in the Deccan hills of **Maharashtra**, are the two greatest rock-cut sites in India and both UNESCO World Heritage Sites since **1983**. Ellora, about 30 km from Chhatrapati Sambhajinagar, has **34 caves** of Buddhist, Hindu and Jain faiths, cut over several centuries. Ajanta, about 100 km away, has around **30** Buddhist caves in a horseshoe gorge, painted with the finest ancient murals to survive in India. This guide covers their history, how to see them well, a two-day plan, tickets, food and when to go.",
+    },
+    { t: "h", text: "Fifteen centuries in the rock" },
+    {
+      t: "p",
+      text: "The earliest caves at **Ajanta** were cut from about the **2nd century BCE**, as simple prayer halls and monasteries for Buddhist monks. A second, far richer phase came in the **5th century CE** under the **Vakataka** king **Harishena**, when most of the painted caves were made, before work stopped around 480. The caves were abandoned and overgrown until 1819, when a British officer hunting a tiger came upon them. **Ellora** was carved a little later, from about the 6th to the 10th century: Buddhist caves first, then Hindu temples, crowned by the **Kailasa temple** usually attributed to the Rashtrakuta king **Krishna I** in the 8th century, and finally the Jain caves. Unlike Ajanta, it was never lost, and it has drawn pilgrims for over a thousand years.",
+    },
+    {
+      t: "quote",
+      text: "At Ellora the sculptors began with a mountain and took away everything that was not a temple.",
+    },
+    { t: "h", text: "Seeing the caves well" },
+    {
+      t: "p",
+      text: "Give each site a full day, and check the closing days first: **Ajanta closes on Mondays** and **Ellora on Tuesdays**. At Ellora, start early with the Buddhist caves at the southern end, move north through the Hindu caves, and leave **Kailasa** for the late afternoon, when the light is warm and falls across the carving. Climb the path up the side of the pit to look down on the whole temple. At Ajanta, cars stop at the **Fardapur T-point**, and shuttle buses take you on to the caves; walk them in order along the gorge, and allow time in the painted caves, whose murals reveal themselves slowly as your eyes adjust to the dim light.",
+    },
+    {
+      t: "img",
+      src: "/images/journal/ajanta-ellora-kailasa-cloister.jpg",
+      alt: "The long colonnaded cloister cut into the rock wall around the Kailasa temple at Ellora, a row of square pillars receding into shadow with sunlight falling on the floor of the courtyard",
+      caption: "The cloister cut into the walls of the Kailasa pit at Ellora.",
+      credit: "Pexels",
+    },
+    {
+      t: "tip",
+      kind: "know",
+      title: "Look after the paintings",
+      text: "Flash photography and tripods are not allowed at Ajanta, and some painted caves admit only a few visitors at a time. Speak quietly, do not touch the walls, and be patient: the guards control the numbers to keep humidity and light low for murals that have survived for fifteen centuries.",
+    },
+    { t: "h3", text: "The Kailasa temple up close" },
+    {
+      t: "p",
+      text: "Walk in through the gateway and the temple surrounds you. Two great stone elephants and two free-standing pillars, or **dhvajastambhas**, stand in the courtyard; a bridge links the gateway to the **Nandi** shrine and the main hall, which rests on a plinth carved with a frieze of elephants and lions that seem to carry the whole building on their backs. Look for the great relief of **Ravana shaking Mount Kailasa**, the home of Shiva, on the south side, and walk the cloisters cut into the walls of the pit, lined with carved panels of gods and goddesses.",
+    },
+    { t: "h3", text: "The paintings of Ajanta" },
+    {
+      t: "p",
+      text: "Ajanta's murals were painted on a layer of mud plaster mixed with plant fibre and covered in lime, in colours made from minerals and plants. They show scenes from the **Jataka tales**, the stories of the Buddha's former lives, crowded with princes, dancers, elephants, merchants and monks, a picture of court and city life in 5th-century India. The most famous is the graceful bodhisattva **Padmapani**, holding a blue lotus, beside the shrine of Cave 1. Give your eyes a few minutes in the dimness; the faces and colours slowly emerge from the walls.",
+    },
+    { t: "h", text: "Two days at Ajanta and Ellora" },
+    {
+      t: "table",
+      caption: "A two-day plan from Chhatrapati Sambhajinagar",
+      head: ["Day", "Morning", "Afternoon and evening"],
+      rows: [
+        ["Day 1: Ellora (not a Tuesday)", "Buddhist caves 1 to 12; Hindu caves 14, 15, 21 and 29", "Grishneshwar; the Jain caves; Kailasa in the late light; Daulatabad Fort on the way back"],
+        ["Day 2: Ajanta (not a Monday)", "Leave early; Caves 1 and 2, then the gorge in order", "Caves 16, 17, 19 and 26; the viewpoint across the river; Bibi Ka Maqbara at dusk"],
+      ],
+    },
+    { t: "h", text: "Tickets and timings" },
+    {
+      t: "table",
+      caption: "Tickets and timings, roughly",
+      head: ["Site", "Closed", "Hours", "Entry"],
+      rows: [
+        ["Ellora Caves", "Tuesdays", "Early morning to about 5.30 to 6 pm", "About ₹40 Indian, ₹600 foreign"],
+        ["Ajanta Caves", "Mondays", "About 9 am to 5.30 pm", "About ₹40 Indian, ₹600 foreign"],
+        ["Daulatabad Fort", "Varies", "Daytime", "Small ASI fee"],
+        ["Bibi Ka Maqbara", "No", "Daytime to evening", "Small ASI fee"],
+      ],
+    },
+    {
+      t: "p",
+      text: "Fees and hours are set by the Archaeological Survey of India and change from time to time, so check before you go; online tickets are usually slightly cheaper. At Ajanta, the shuttle bus from the T-point to the caves has its own small fare.",
+    },
+    {
+      t: "img",
+      src: "/images/journal/ajanta-ellora-ajanta-buddha-shrine.jpg",
+      alt: "A shrine at the back of a cave at Ajanta, a seated Buddha carved in a niche framed by richly carved pillars and doorways, dimly lit in the darkness of the rock",
+      caption: "A Buddha shrine at the back of one of Ajanta's monastery caves.",
+      credit: "Pexels",
+    },
+    {
+      t: "tip",
+      kind: "avoid",
+      title: "Don't do both in one day",
+      text: "Some tours try to fit Ajanta and Ellora into a single day from the city. With 130 km of driving between them, you will see little of either. Take two days, and never plan Ajanta on a Monday or Ellora on a Tuesday.",
+    },
+    { t: "h", text: "Food, shopping and crafts" },
+    {
+      t: "p",
+      text: "Chhatrapati Sambhajinagar has a rich Deccani table: try **naan qalia**, a mutton stew eaten with bread, **tahri** and kebabs in the old city, and Maharashtrian thalis with bhakri and pickles elsewhere. The city is known for two crafts: **Himroo**, a woven cotton and silk fabric with patterns that recall Persian brocade, and **Paithani** silk saris, woven in nearby Paithan and Yeola with peacock and lotus borders. There are workshops and showrooms in the city where you can watch the weavers at work.",
+    },
+    { t: "h", text: "When to go" },
+    {
+      t: "table",
+      caption: "Ajanta and Ellora through the year",
+      head: ["Months", "Weather", "Notes"],
+      rows: [
+        ["July to September", "Monsoon; green hills", "Waterfalls in the Ajanta gorge; paths can be slippery"],
+        ["October to November", "Warm and clear", "Diwali; an excellent time"],
+        ["December to February", "Cool and dry", "The busiest season; Ellora-Ajanta festival in some years"],
+        ["March to June", "Hot", "Start early and rest at midday"],
+      ],
+    },
+    {
+      t: "p",
+      text: "The cool months are the most comfortable, but the weeks just after the monsoon are perhaps the loveliest, when the hills are green and the Waghora river runs below the Ajanta caves. Maharashtra Tourism has held a festival of music and dance at the caves in some winters; check the dates if you want to time your visit for it.",
+    },
+    { t: "h", text: "Ajanta and Ellora with WanderMate" },
+    {
+      t: "p",
+      text: "We plan private journeys to [Ajanta and Ellora](/destinations/ajanta-ellora) on request. [Caves of the Deccan](/journeys/caves-of-the-deccan) gives a full day to each site, [Ellora and Grishneshwar](/journeys/ellora-and-grishneshwar) adds darshan at the Jyotirlinga, and [Domes of the Deccan](/journeys/domes-of-the-deccan) goes on to Bidar and Bijapur. [Tell us what you have in mind](/plan). Read our [Ajanta and Ellora caves guide](/journal/ajanta-ellora-caves-guide) for the caves worth your time, and our [Mumbai travel guide](/travel-guides/mumbai) if you are coming from the coast.",
+    },
+  ],
+  faqs: [
+    { q: "Which is better, Ajanta or Ellora?", a: "They are different. Ellora has the overwhelming Kailasa temple and caves of three faiths; Ajanta has the finest ancient paintings in India. If you can, see both, on separate days." },
+    { q: "Which days are Ajanta and Ellora closed?", a: "Ajanta is closed on Mondays and Ellora on Tuesdays." },
+    { q: "How far apart are Ajanta and Ellora?", a: "About 100 km and around two and a half to three hours by road; Ellora is about 30 km from Chhatrapati Sambhajinagar and Ajanta about 100 km." },
+  ],
+  sources: [
+    { name: "UNESCO: Ajanta Caves", url: "https://whc.unesco.org/en/list/242/" },
+    { name: "UNESCO: Ellora Caves", url: "https://whc.unesco.org/en/list/243/" },
+    { name: "Incredible India: Ajanta Caves", url: "https://www.incredibleindia.gov.in/en/maharashtra/chhatrapati-sambhaji-nagar/ajanta-caves" },
+    { name: "Incredible India: Bibi Ka Maqbara", url: "https://www.incredibleindia.gov.in/en/maharashtra/chhatrapati-sambhaji-nagar/bibi-ka-maqbara" },
+  ],
+  destination: "ajanta-ellora",
+  tours: ["caves-of-the-deccan", "ellora-and-grishneshwar", "domes-of-the-deccan"],
+  journal: ["ajanta-ellora-caves-guide"],
+};
+
+export default guide;

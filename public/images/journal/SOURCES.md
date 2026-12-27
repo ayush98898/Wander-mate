@@ -392,3 +392,9 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | florence-dome-from-campanile.jpg | https://www.pexels.com/photo/15595693/ |
 | florence-dome-close.jpg | https://www.pexels.com/photo/806212/ |
 | florence-piazzale-michelangelo-view.jpg | https://www.pexels.com/photo/11459052/ |
+| ajanta-ellora-kailasa-towers.jpg | https://www.pexels.com/photo/9455194/ |
+| ajanta-ellora-kailasa-pit.jpg | https://www.pexels.com/photo/9455189/ |
+| ajanta-ellora-kailasa-cloister.jpg | https://www.pexels.com/photo/9455188/ |
+| ajanta-ellora-ajanta-stupa-hall.jpg | https://www.pexels.com/photo/31928535/ |
+| ajanta-ellora-ajanta-buddha-shrine.jpg | https://www.pexels.com/photo/32491217/ |
+| ajanta-ellora-ajanta-chaitya.jpg | https://www.pexels.com/photo/34318486/ |

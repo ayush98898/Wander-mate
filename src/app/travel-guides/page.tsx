@@ -39,6 +39,7 @@ const lines: Record<string, string> = {
   darjeeling: "Kanchenjunga at sunrise, tea estates and the toy train.",
   kolkata: "The Hooghly, the Victoria Memorial and the lanes of the north.",
   mumbai: "The Gateway, Elephanta and Marine Drive at sunset.",
+  "ajanta-ellora": "The Kailasa temple and the painted caves of Ajanta.",
   prayagraj: "A boat to the Sangam, Akbar's fort and the Magh Mela.",
   "bodh-gaya": "The Mahabodhi Temple, the Bodhi Tree and the road to Nalanda.",
   hampi: "The ruins of Vijayanagara among the boulders.",
