@@ -374,3 +374,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | nubra-hunder-bactrian-camels.jpg | https://www.pexels.com/photo/17935005/ |
 | nubra-snow-road-above-leh.jpg | https://www.pexels.com/photo/17033846/ |
 | nubra-valley-dunes-mountains.jpg | https://www.pexels.com/photo/17033865/ |
+| bodh-gaya-mahabodhi-gardens.jpg | https://www.pexels.com/photo/6480365/ |
+| bodh-gaya-muchalinda-pond.jpg | https://www.pexels.com/photo/6480364/ |
+| bodh-gaya-great-buddha-trees.jpg | https://www.pexels.com/photo/13894274/ |
+| rajgir-vultures-peak.jpg | https://www.pexels.com/photo/6480367/ |
+| nalanda-ruins-gardens.jpg | https://www.pexels.com/photo/6480368/ |
