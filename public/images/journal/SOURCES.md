@@ -370,3 +370,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | prayagraj-fort-yamuna.jpg | https://www.pexels.com/photo/30481508/ |
 | prayagraj-khusro-bagh.jpg | https://www.pexels.com/photo/30481515/ |
 | prayagraj-sangam-gulls.jpg | https://www.pexels.com/photo/30481505/ |
+| nubra-diskit-maitreya-valley.jpg | https://www.pexels.com/photo/17934993/ |
+| nubra-hunder-bactrian-camels.jpg | https://www.pexels.com/photo/17935005/ |
+| nubra-snow-road-above-leh.jpg | https://www.pexels.com/photo/17033846/ |
+| nubra-valley-dunes-mountains.jpg | https://www.pexels.com/photo/17033865/ |
