@@ -402,3 +402,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | rishikesh-yoga-riverside-rock.jpg | https://www.pexels.com/photo/20035455/ |
 | rishikesh-yoga-goddess-statue.jpg | https://www.pexels.com/photo/20035462/ |
 | rishikesh-ganga-tera-manzil.jpg | https://www.pexels.com/photo/15896015/ |
+| andaman-lalaji-bay-aerial.jpg | https://www.pexels.com/photo/37949751/ |
+| andaman-lalaji-bay-jetty.jpg | https://www.pexels.com/photo/37949752/ |
+| andaman-mangrove-creek-jetty.jpg | https://www.pexels.com/photo/37949758/ |
+| andaman-cellular-jail-arcade.jpg | https://www.pexels.com/photo/19756138/ |
+| andaman-island-reef-aerial.jpg | https://www.pexels.com/photo/14313849/ |

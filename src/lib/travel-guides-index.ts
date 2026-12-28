@@ -9,6 +9,7 @@ import t_agra from "@/content/travel-guides/agra";
 import t_ajanta_ellora from "@/content/travel-guides/ajanta-ellora";
 import t_alleppey from "@/content/travel-guides/alleppey";
 import t_amritsar from "@/content/travel-guides/amritsar";
+import t_andaman from "@/content/travel-guides/andaman";
 import t_bodh_gaya from "@/content/travel-guides/bodh-gaya";
 import t_darjeeling from "@/content/travel-guides/darjeeling";
 import t_delhi from "@/content/travel-guides/delhi";
@@ -36,6 +37,7 @@ export const travelGuideFiles: TravelGuide[] = [
   t_ajanta_ellora,
   t_alleppey,
   t_amritsar,
+  t_andaman,
   t_bodh_gaya,
   t_darjeeling,
   t_delhi,

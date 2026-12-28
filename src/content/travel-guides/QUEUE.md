@@ -45,7 +45,7 @@ Where WanderMate has a destination, use it (`destination`, and `tours` from its 
 | 33 | coorg | Coorg (Kodagu) | Karnataka | |
 | 34 | kochi | Kochi | Kerala | kerala |
 | 35 | ajanta-ellora | Ajanta and Ellora | Maharashtra | ajanta-ellora ✓ 2026-12-27 |
-| 36 | andaman | Andaman Islands | Andaman and Nicobar Islands | |
+| 36 | andaman | Andaman Islands | Andaman and Nicobar Islands | ✓ 2026-12-28 |
 | 37 | shillong | Shillong and Cherrapunji | Meghalaya | |
 | 38 | kaziranga | Kaziranga | Assam | |
 | 39 | ranthambore | Ranthambore | Rajasthan | |
