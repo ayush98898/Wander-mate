@@ -49,6 +49,7 @@ const lines: Record<string, string> = {
   munnar: "Tea hills, mist and the high grasslands.",
   goa: "Old Goa's churches, Fontainhas and quiet beaches.",
   andaman: "Havelock's beaches, coral reefs and the Cellular Jail.",
+  shillong: "Living root bridges, waterfalls and the Khasi hills.",
 };
 
 /** Stronger covers for a few guides, used on this page only. */

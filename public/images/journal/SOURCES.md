@@ -411,3 +411,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | delphi-athenian-treasury.jpg | https://www.pexels.com/photo/32888467/ |
 | delphi-temple-apollo-mountains.jpg | https://www.pexels.com/photo/20571920/ |
 | delphi-temple-apollo-columns.jpg | https://www.pexels.com/photo/20571919/ |
+| shillong-nohkalikai-falls.jpg | https://www.pexels.com/photo/12233686/ |
+| shillong-nohkalikai-mist.jpg | https://www.pexels.com/photo/29613184/ |
+| shillong-living-root-bridge.jpg | https://www.pexels.com/photo/30123385/ |
+| shillong-wei-sawdong-falls.jpg | https://www.pexels.com/photo/10410759/ |
+| shillong-cherrapunjee-waterfall.jpg | https://www.pexels.com/photo/2743287/ |
