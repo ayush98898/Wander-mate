@@ -75,6 +75,7 @@ import g_pushkar_fair_2026_guide from "@/content/guides/pushkar-fair-2026-guide"
 import g_rann_utsav_2026_white_rann_kutch_guide from "@/content/guides/rann-utsav-2026-white-rann-kutch-guide";
 import g_ranthambore_tiger_safari_guide from "@/content/guides/ranthambore-tiger-safari-guide";
 import g_rishikesh_haridwar_ganga_aarti_guide from "@/content/guides/rishikesh-haridwar-ganga-aarti-guide";
+import g_rishikesh_yoga_festival_ashram_guide from "@/content/guides/rishikesh-yoga-festival-ashram-guide";
 import g_samarkand_travel_guide from "@/content/guides/samarkand-travel-guide";
 import g_sarnath_from_varanasi from "@/content/guides/sarnath-from-varanasi";
 import g_sigiriya_guide from "@/content/guides/sigiriya-guide";
@@ -162,6 +163,7 @@ export const dailyPosts: Post[] = [
   g_rann_utsav_2026_white_rann_kutch_guide,
   g_ranthambore_tiger_safari_guide,
   g_rishikesh_haridwar_ganga_aarti_guide,
+  g_rishikesh_yoga_festival_ashram_guide,
   g_samarkand_travel_guide,
   g_sarnath_from_varanasi,
   g_sigiriya_guide,

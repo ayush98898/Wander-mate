@@ -398,3 +398,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | ajanta-ellora-ajanta-stupa-hall.jpg | https://www.pexels.com/photo/31928535/ |
 | ajanta-ellora-ajanta-buddha-shrine.jpg | https://www.pexels.com/photo/32491217/ |
 | ajanta-ellora-ajanta-chaitya.jpg | https://www.pexels.com/photo/34318486/ |
+| rishikesh-yoga-ghat-tera-manzil.jpg | https://www.pexels.com/photo/20035467/ |
+| rishikesh-yoga-riverside-rock.jpg | https://www.pexels.com/photo/20035455/ |
+| rishikesh-yoga-goddess-statue.jpg | https://www.pexels.com/photo/20035462/ |
+| rishikesh-ganga-tera-manzil.jpg | https://www.pexels.com/photo/15896015/ |
