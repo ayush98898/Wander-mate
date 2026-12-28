@@ -26,6 +26,7 @@ import g_buying_banarasi_silk_saree_varanasi from "@/content/guides/buying-banar
 import g_cappadocia_balloons_goreme_rock_churches_guide from "@/content/guides/cappadocia-balloons-goreme-rock-churches-guide";
 import g_chhath_puja_varanasi_2026 from "@/content/guides/chhath-puja-varanasi-2026";
 import g_chiang_mai_temples_doi_suthep_guide from "@/content/guides/chiang-mai-temples-doi-suthep-guide";
+import g_chittorgarh_fort_vijay_stambh_guide from "@/content/guides/chittorgarh-fort-vijay-stambh-guide";
 import g_colosseum_tickets_rome_guide from "@/content/guides/colosseum-tickets-rome-guide";
 import g_cusco_travel_guide from "@/content/guides/cusco-travel-guide";
 import g_delphi_oracle_sanctuary_apollo_guide from "@/content/guides/delphi-oracle-sanctuary-apollo-guide";
@@ -115,6 +116,7 @@ export const dailyPosts: Post[] = [
   g_cappadocia_balloons_goreme_rock_churches_guide,
   g_chhath_puja_varanasi_2026,
   g_chiang_mai_temples_doi_suthep_guide,
+  g_chittorgarh_fort_vijay_stambh_guide,
   g_colosseum_tickets_rome_guide,
   g_cusco_travel_guide,
   g_delphi_oracle_sanctuary_apollo_guide,

@@ -416,3 +416,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | shillong-living-root-bridge.jpg | https://www.pexels.com/photo/30123385/ |
 | shillong-wei-sawdong-falls.jpg | https://www.pexels.com/photo/10410759/ |
 | shillong-cherrapunjee-waterfall.jpg | https://www.pexels.com/photo/2743287/ |
+| chittorgarh-kumbha-palace-towers.jpg | https://www.pexels.com/photo/29433249/ |
+| chittorgarh-ramparts-view.jpg | https://www.pexels.com/photo/29433245/ |
+| chittorgarh-padmini-palace.jpg | https://www.pexels.com/photo/3339903/ |
+| chittorgarh-kumbha-palace-ruins.jpg | https://www.pexels.com/photo/15056930/ |
