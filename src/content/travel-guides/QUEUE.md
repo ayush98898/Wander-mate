@@ -48,7 +48,7 @@ Where WanderMate has a destination, use it (`destination`, and `tours` from its 
 | 36 | andaman | Andaman Islands | Andaman and Nicobar Islands | ✓ 2026-12-28 |
 | 37 | shillong | Shillong and Cherrapunji | Meghalaya | ✓ 2026-12-28 |
 | 38 | kaziranga | Kaziranga | Assam | |
-| 39 | ranthambore | Ranthambore | Rajasthan | |
+| 39 | ranthambore | Ranthambore | Rajasthan | ✓ 2026-12-28 |
 | 40 | mount-abu | Mount Abu | Rajasthan | |
 | 41 | nainital | Nainital | Uttarakhand | |
 | 42 | mussoorie | Mussoorie | Uttarakhand | |

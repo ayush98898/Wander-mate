@@ -420,3 +420,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | chittorgarh-ramparts-view.jpg | https://www.pexels.com/photo/29433245/ |
 | chittorgarh-padmini-palace.jpg | https://www.pexels.com/photo/3339903/ |
 | chittorgarh-kumbha-palace-ruins.jpg | https://www.pexels.com/photo/15056930/ |
+| ranthambore-tiger-crossing.jpg | https://www.pexels.com/photo/30889521/ |
+| ranthambore-tiger-gypsy.jpg | https://www.pexels.com/photo/34050614/ |
+| ranthambore-tigress-resting.jpg | https://www.pexels.com/photo/30889518/ |
+| ranthambore-fort-walls.jpg | https://www.pexels.com/photo/16007589/ |
+| ranthambore-lakes-from-fort.jpg | https://www.pexels.com/photo/16007601/ |
