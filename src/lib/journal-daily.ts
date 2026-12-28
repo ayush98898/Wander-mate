@@ -28,6 +28,7 @@ import g_chhath_puja_varanasi_2026 from "@/content/guides/chhath-puja-varanasi-2
 import g_chiang_mai_temples_doi_suthep_guide from "@/content/guides/chiang-mai-temples-doi-suthep-guide";
 import g_colosseum_tickets_rome_guide from "@/content/guides/colosseum-tickets-rome-guide";
 import g_cusco_travel_guide from "@/content/guides/cusco-travel-guide";
+import g_delphi_oracle_sanctuary_apollo_guide from "@/content/guides/delphi-oracle-sanctuary-apollo-guide";
 import g_dev_deepawali_2026_varanasi_guide from "@/content/guides/dev-deepawali-2026-varanasi-guide";
 import g_diwali_in_varanasi_2026 from "@/content/guides/diwali-in-varanasi-2026";
 import g_durga_puja_kolkata_2026_guide from "@/content/guides/durga-puja-kolkata-2026-guide";
@@ -116,6 +117,7 @@ export const dailyPosts: Post[] = [
   g_chiang_mai_temples_doi_suthep_guide,
   g_colosseum_tickets_rome_guide,
   g_cusco_travel_guide,
+  g_delphi_oracle_sanctuary_apollo_guide,
   g_dev_deepawali_2026_varanasi_guide,
   g_diwali_in_varanasi_2026,
   g_durga_puja_kolkata_2026_guide,

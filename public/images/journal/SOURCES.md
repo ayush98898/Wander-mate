@@ -407,3 +407,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | andaman-mangrove-creek-jetty.jpg | https://www.pexels.com/photo/37949758/ |
 | andaman-cellular-jail-arcade.jpg | https://www.pexels.com/photo/19756138/ |
 | andaman-island-reef-aerial.jpg | https://www.pexels.com/photo/14313849/ |
+| delphi-theatre-sanctuary.jpg | https://www.pexels.com/photo/5792820/ |
+| delphi-athenian-treasury.jpg | https://www.pexels.com/photo/32888467/ |
+| delphi-temple-apollo-mountains.jpg | https://www.pexels.com/photo/20571920/ |
+| delphi-temple-apollo-columns.jpg | https://www.pexels.com/photo/20571919/ |
