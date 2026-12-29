@@ -447,3 +447,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | suleymaniye-interior-dome.jpg | https://www.pexels.com/photo/17081905/ |
 | suleymaniye-from-golden-horn.jpg | https://www.pexels.com/photo/13901512/ |
 | suleymaniye-dome-ceiling.jpg | https://www.pexels.com/photo/19201513/ |
+| thanjavur-ganesha-mural.jpg | https://www.pexels.com/photo/13295837/ |
+| thanjavur-vimana-nandi-mandapa.jpg | https://www.pexels.com/photo/12752172/ |
+| thanjavur-rajarajan-gopuram.jpg | https://www.pexels.com/photo/12752173/ |
+| thanjavur-temple-courtyard.jpg | https://www.pexels.com/photo/12752175/ |
+| thanjavur-cloister-mural.jpg | https://www.pexels.com/photo/13295839/ |

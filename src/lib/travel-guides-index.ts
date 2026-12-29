@@ -34,6 +34,7 @@ import t_rishikesh from "@/content/travel-guides/rishikesh";
 import t_shillong from "@/content/travel-guides/shillong";
 import t_shimla from "@/content/travel-guides/shimla";
 import t_srinagar from "@/content/travel-guides/srinagar";
+import t_thanjavur from "@/content/travel-guides/thanjavur";
 import t_udaipur from "@/content/travel-guides/udaipur";
 
 export const travelGuideFiles: TravelGuide[] = [
@@ -66,5 +67,6 @@ export const travelGuideFiles: TravelGuide[] = [
   t_shillong,
   t_shimla,
   t_srinagar,
+  t_thanjavur,
   t_udaipur,
 ];
