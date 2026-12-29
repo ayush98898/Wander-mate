@@ -115,6 +115,18 @@ export const destinations: Destination[] = [
         image: "/images/dev-deepawali/aarti.jpg",
       },
       {
+        slug: "signature-kashi-2027",
+        name: "Signature Kashi",
+        format: "Festival",
+        duration: "3N · 4D",
+        price: "INR 99,999",
+        summary: "11–14 February 2027, for 12 guests: Vasant Panchami, a private concert on the Ganga, Sarnath and Ramnagar Fort.",
+        highlights: ["Saraswati puja on Vasant Panchami", "Music on the Ganga on your own boat", "Rudrabhishek, Sarnath and Ramnagar Fort"],
+        feelings: ["awe", "indulgence"],
+        href: "/packages/signature-kashi-2027",
+        image: "/images/journal/kashi-golden-hour-ghats.jpg",
+      },
+      {
         slug: "kashi-premium",
         name: "WanderMate Premium",
         format: "Private",

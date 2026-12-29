@@ -164,6 +164,21 @@ export const journeys: Journey[] = [
       "23–25 November 2026: Akashganga at Ramnagar Fort, a 4-hour private cruise past all 84 lit ghats, and dinner at the fort.",
     highlights: ["Akashganga festival pass", "4-hour private Ganga cruise", "Premium or Luxury stays"],
   },
+  {
+    slug: "signature-kashi-2027",
+    page: "/packages/signature-kashi-2027",
+    name: "Signature Kashi",
+    kind: "Festival · 12 guests only",
+    duration: "3 nights · 4 days",
+    price: "INR 99,999",
+    priceNote: "per person + 5% GST",
+    route: "Varanasi",
+    image: "/images/journal/kashi-golden-hour-ghats.jpg",
+    feelings: ["awe", "indulgence"],
+    summary:
+      "11–14 February 2027: Vasant Panchami on the Ganga, a private concert on your own boat, Rudrabhishek, Sarnath and Ramnagar Fort, for 12 guests.",
+    highlights: ["Saraswati puja on Vasant Panchami", "Music on the Ganga with a Kashi scholar", "Only 12 guests"],
+  },
 ];
 
 export function getJourney(slug: string) {
