@@ -799,7 +799,7 @@ export const packages: TourPackage[] = [
         line: "One hotel for the whole group, with daily breakfast. A single room is available for ₹20,000 more.",
         features: ["3 nights", "Twin sharing", "Daily breakfast", "Single room on request"],
         hotels: [],
-        image: "/images/journal/kashi-ghat-palaces.jpg",
+        image: "/images/hotels/aks-palace/temple-view-room.jpg",
       },
     ],
     booking: {
