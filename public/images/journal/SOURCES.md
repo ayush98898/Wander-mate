@@ -434,3 +434,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | nainital-mallital-lakeside.jpg | https://www.pexels.com/photo/7715806/ |
 | nainital-sailing.jpg | https://www.pexels.com/photo/7715810/ |
 | nainital-viewpoint.jpg | https://www.pexels.com/photo/7715813/ |
+| mathura-ghat-pilgrims.jpg | https://www.pexels.com/photo/29676702/ |
+| mathura-yamuna-riverfront.jpg | https://www.pexels.com/photo/29676704/ |
+| mathura-yamuna-boatman.jpg | https://www.pexels.com/photo/29676709/ |
+| vrindavan-prem-mandir.jpg | https://www.pexels.com/photo/11969919/ |

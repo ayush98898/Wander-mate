@@ -66,6 +66,7 @@ import g_machu_picchu_tickets_circuits_guide from "@/content/guides/machu-picchu
 import g_mahabalipuram_shore_temple_arjunas_penance_guide from "@/content/guides/mahabalipuram-shore-temple-arjunas-penance-guide";
 import g_manikarnika_ghat_what_to_know from "@/content/guides/manikarnika-ghat-what-to-know";
 import g_marrakech_to_merzouga_sahara_guide from "@/content/guides/marrakech-to-merzouga-sahara-guide";
+import g_mathura_vishram_ghat_yamuna_aarti_guide from "@/content/guides/mathura-vishram-ghat-yamuna-aarti-guide";
 import g_meteora_monasteries_visiting_guide from "@/content/guides/meteora-monasteries-visiting-guide";
 import g_mukteswar_temple_old_bhubaneswar_guide from "@/content/guides/mukteswar-temple-old-bhubaneswar-guide";
 import g_nubra_valley_khardung_la_diskit_hunder_guide from "@/content/guides/nubra-valley-khardung-la-diskit-hunder-guide";
@@ -157,6 +158,7 @@ export const dailyPosts: Post[] = [
   g_mahabalipuram_shore_temple_arjunas_penance_guide,
   g_manikarnika_ghat_what_to_know,
   g_marrakech_to_merzouga_sahara_guide,
+  g_mathura_vishram_ghat_yamuna_aarti_guide,
   g_meteora_monasteries_visiting_guide,
   g_mukteswar_temple_old_bhubaneswar_guide,
   g_nubra_valley_khardung_la_diskit_hunder_guide,
