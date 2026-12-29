@@ -425,3 +425,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | ranthambore-tigress-resting.jpg | https://www.pexels.com/photo/30889518/ |
 | ranthambore-fort-walls.jpg | https://www.pexels.com/photo/16007589/ |
 | ranthambore-lakes-from-fort.jpg | https://www.pexels.com/photo/16007601/ |
+| titicaca-uros-village.jpg | https://www.pexels.com/photo/19032103/ |
+| titicaca-uros-reed-house.jpg | https://www.pexels.com/photo/7473162/ |
+| titicaca-puno-from-above.jpg | https://www.pexels.com/photo/30756985/ |
+| titicaca-taquile-arch.jpg | https://www.pexels.com/photo/8410377/ |
