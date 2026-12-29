@@ -83,6 +83,7 @@ import g_rishikesh_yoga_festival_ashram_guide from "@/content/guides/rishikesh-y
 import g_samarkand_travel_guide from "@/content/guides/samarkand-travel-guide";
 import g_sarnath_from_varanasi from "@/content/guides/sarnath-from-varanasi";
 import g_sigiriya_guide from "@/content/guides/sigiriya-guide";
+import g_suleymaniye_mosque_sinan_istanbul_guide from "@/content/guides/suleymaniye-mosque-sinan-istanbul-guide";
 import g_taj_mahal_tickets_timings_guide from "@/content/guides/taj-mahal-tickets-timings-guide";
 import g_thanjavur_brihadeeswarar_temple_guide from "@/content/guides/thanjavur-brihadeeswarar-temple-guide";
 import g_theyyam_season_north_kerala_guide from "@/content/guides/theyyam-season-north-kerala-guide";
@@ -175,6 +176,7 @@ export const dailyPosts: Post[] = [
   g_samarkand_travel_guide,
   g_sarnath_from_varanasi,
   g_sigiriya_guide,
+  g_suleymaniye_mosque_sinan_istanbul_guide,
   g_taj_mahal_tickets_timings_guide,
   g_thanjavur_brihadeeswarar_temple_guide,
   g_theyyam_season_north_kerala_guide,
