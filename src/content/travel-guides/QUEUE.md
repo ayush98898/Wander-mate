@@ -50,7 +50,7 @@ Where WanderMate has a destination, use it (`destination`, and `tours` from its 
 | 38 | kaziranga | Kaziranga | Assam | |
 | 39 | ranthambore | Ranthambore | Rajasthan | ✓ 2026-12-28 |
 | 40 | mount-abu | Mount Abu | Rajasthan | |
-| 41 | nainital | Nainital | Uttarakhand | |
+| 41 | nainital | Nainital | Uttarakhand | ✓ 2026-12-29 |
 | 42 | mussoorie | Mussoorie | Uttarakhand | |
 | 43 | jim-corbett | Jim Corbett National Park | Uttarakhand | |
 | 44 | kanyakumari | Kanyakumari | Tamil Nadu | |

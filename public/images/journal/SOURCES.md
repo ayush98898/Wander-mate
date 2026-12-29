@@ -429,3 +429,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | titicaca-uros-reed-house.jpg | https://www.pexels.com/photo/7473162/ |
 | titicaca-puno-from-above.jpg | https://www.pexels.com/photo/30756985/ |
 | titicaca-taquile-arch.jpg | https://www.pexels.com/photo/8410377/ |
+| nainital-himalaya-sunset.jpg | https://www.pexels.com/photo/7715809/ |
+| nainital-lake-from-above.jpg | https://www.pexels.com/photo/7715798/ |
+| nainital-mallital-lakeside.jpg | https://www.pexels.com/photo/7715806/ |
+| nainital-sailing.jpg | https://www.pexels.com/photo/7715810/ |
+| nainital-viewpoint.jpg | https://www.pexels.com/photo/7715813/ |
