@@ -438,3 +438,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | mathura-yamuna-riverfront.jpg | https://www.pexels.com/photo/29676704/ |
 | mathura-yamuna-boatman.jpg | https://www.pexels.com/photo/29676709/ |
 | vrindavan-prem-mandir.jpg | https://www.pexels.com/photo/11969919/ |
+| jim-corbett-river-chital.jpg | https://www.pexels.com/photo/3985643/ |
+| jim-corbett-two-tigers.jpg | https://www.pexels.com/photo/3985635/ |
+| jim-corbett-tiger-grass.jpg | https://www.pexels.com/photo/3985646/ |
+| jim-corbett-tiger-crossing.jpg | https://www.pexels.com/photo/5107273/ |
+| jim-corbett-tiger-road.jpg | https://www.pexels.com/photo/5107270/ |

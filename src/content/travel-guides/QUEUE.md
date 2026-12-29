@@ -52,7 +52,7 @@ Where WanderMate has a destination, use it (`destination`, and `tours` from its 
 | 40 | mount-abu | Mount Abu | Rajasthan | |
 | 41 | nainital | Nainital | Uttarakhand | ✓ 2026-12-29 |
 | 42 | mussoorie | Mussoorie | Uttarakhand | |
-| 43 | jim-corbett | Jim Corbett National Park | Uttarakhand | |
+| 43 | jim-corbett | Jim Corbett National Park | Uttarakhand | ✓ 2026-12-29 |
 | 44 | kanyakumari | Kanyakumari | Tamil Nadu | |
 | 45 | rameswaram | Rameswaram | Tamil Nadu | temple-country |
 | 46 | thanjavur | Thanjavur | Tamil Nadu | temple-country |

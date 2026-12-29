@@ -52,6 +52,7 @@ const lines: Record<string, string> = {
   shillong: "Living root bridges, waterfalls and the Khasi hills.",
   ranthambore: "Tiger safaris below a thousand-year-old fort.",
   nainital: "Naini Lake, the Mall and views of the snow peaks.",
+  "jim-corbett": "India's first national park, for tigers and elephants.",
 };
 
 /** Stronger covers for a few guides, used on this page only. */
@@ -66,7 +67,7 @@ const covers: Record<string, string> = {
 const indiaRegions: { id: string; name: string; line: string; slugs: string[] }[] = [
   { id: "north-india", name: "North India", line: "Mughal cities and the holy Ganga", slugs: ["varanasi", "prayagraj", "bodh-gaya", "agra", "delhi", "amritsar"] },
   { id: "rajasthan", name: "Rajasthan", line: "Forts, lakes and the desert", slugs: ["jaipur", "udaipur", "jodhpur", "jaisalmer", "pushkar", "ranthambore"] },
-  { id: "himalaya", name: "The Himalaya", line: "Monasteries, hill towns and high valleys", slugs: ["leh-ladakh", "srinagar", "rishikesh", "manali", "shimla", "nainital", "darjeeling"] },
+  { id: "himalaya", name: "The Himalaya", line: "Monasteries, hill towns and high valleys", slugs: ["leh-ladakh", "srinagar", "rishikesh", "manali", "shimla", "nainital", "jim-corbett", "darjeeling"] },
   { id: "south-coast", name: "South India and the coast", line: "Backwaters, tea hills, ruins and beaches", slugs: ["hampi", "mysore", "pondicherry", "alleppey", "munnar", "goa", "andaman"] },
 ];
 
