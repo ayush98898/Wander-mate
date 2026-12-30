@@ -124,7 +124,7 @@ export const destinations: Destination[] = [
         highlights: ["Saraswati puja on Vasant Panchami", "Music on the Ganga on your own boat", "Rudrabhishek, Sarnath and Ramnagar Fort"],
         feelings: ["awe", "indulgence"],
         href: "/packages/signature-kashi-2027",
-        image: "/images/journal/kashi-golden-hour-ghats.jpg",
+        image: "/images/signature-kashi/ghats-from-the-river.jpg",
       },
       {
         slug: "kashi-premium",

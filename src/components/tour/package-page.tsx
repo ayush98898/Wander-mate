@@ -139,6 +139,26 @@ export function PackageTourPage({ p, shelf, stories }: { p: TourPackage; shelf?:
               </section>
             ) : null}
 
+            {/* ---------- Gallery ---------- */}
+            {p.gallery?.length ? (
+              <section id="gallery" className="scroll-mt-14 border-t border-ink/10 py-14 md:py-24">
+                <SectionHead align="left" kicker="Gallery" lines={["From our journeys in Kashi"]} className="mb-8 md:mb-12" />
+                <ul className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0">
+                  {p.gallery.map((g, i, all) => {
+                    // The first photo is large; when the rest leave a gap in the last row, the last one widens to fill it.
+                    const wide = i > 0 && i === all.length - 1 && (all.length - 1) % 3 === 1;
+                    return (
+                    <li key={g.src} className={`w-[78%] shrink-0 snap-start md:w-auto ${i === 0 ? "md:col-span-2 md:row-span-2" : wide ? "md:col-span-2" : ""}`}>
+                      <div className={`relative overflow-hidden bg-stone/40 ${i === 0 ? "aspect-[4/3] md:aspect-auto md:h-full" : wide ? "aspect-[4/3] md:aspect-[8/3]" : "aspect-[4/3]"}`}>
+                        <Image src={g.src} alt={g.alt} fill sizes={i === 0 ? "(min-width:768px) 45vw, 78vw" : "(min-width:768px) 22vw, 78vw"} className="object-cover" />
+                      </div>
+                    </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ) : null}
+
             {/* ---------- Stay ---------- */}
             <section id="stay" className="scroll-mt-14 border-t border-ink/10 py-14 md:py-24">
               <SectionHead

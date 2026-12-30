@@ -173,7 +173,7 @@ export const journeys: Journey[] = [
     price: "INR 39,999",
     priceNote: "per person + 5% GST",
     route: "Varanasi",
-    image: "/images/journal/kashi-golden-hour-ghats.jpg",
+    image: "/images/signature-kashi/ghats-from-the-river.jpg",
     feelings: ["awe", "indulgence"],
     summary:
       "11–14 February 2027: Vasant Panchami on the Ganga, a private concert on your own boat, Rudrabhishek, Sarnath and Ramnagar Fort, for 12 guests.",

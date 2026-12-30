@@ -91,6 +91,8 @@ export type TourPackage = {
   shop?: string;
   /** Booking terms, word for word, shown folded under the FAQs. */
   terms?: { title: string; content: string }[];
+  /** Photographs from our own journeys, shown as a gallery after the highlights. */
+  gallery?: { src: string; alt: string }[];
   /** Journal stories to read before the trip (post slugs), lead story first. */
   stories?: string[];
   closing: { image: string; alt: string; line: string; position?: string };
@@ -679,7 +681,7 @@ export const packages: TourPackage[] = [
     name: "Signature Kashi",
     length: "3 nights · 4 days",
     tagline: "Four days on the Ganga for just 12 guests, as spring arrives in Kashi on Vasant Panchami and Valentine's weekend.",
-    hero: { image: "/images/journal/kashi-golden-hour-ghats.jpg", alt: "The ghats of Varanasi in golden evening light" },
+    hero: { image: "/images/signature-kashi/ghats-from-the-river.jpg", alt: "The ghats and temples of Varanasi seen from the Ganga" },
     stats: [
       { value: "39,999", label: "INR per person + 5% GST", icon: "wallet" },
       { value: "11–14", label: "February 2027", icon: "calendar" },
@@ -693,8 +695,8 @@ export const packages: TourPackage[] = [
         italic: "in Kashi.",
         line: "A Saraswati puja on the day of the goddess of learning and music, then front-row seats at the evening Ganga Aarti.",
         items: ["Saraswati puja", "Front-row Ganga Aarti", "Diyas floated on the river", "Welcome dinner"],
-        image: "/images/journal/kashi-aarti-priests.jpg",
-        alt: "Priests perform the Ganga Aarti on the ghats of Varanasi",
+        image: "/images/signature-kashi/guests-in-yellow.jpg",
+        alt: "WanderMate guests in yellow and saffron on the steps of an old Varanasi house",
       },
       {
         kicker: "Day 2 · Music on the Ganga",
@@ -702,8 +704,8 @@ export const packages: TourPackage[] = [
         italic: "on your own boat.",
         line: "A private 90-minute classical concert of sitar, sarangi or tabla on the river, with a Kashi scholar on the river's stories, then dinner.",
         items: ["Private 90-minute concert", "Sitar, sarangi or tabla", "A Kashi scholar on board", "Dinner after"],
-        image: "/images/journal/kashi-mist-boat.jpg",
-        alt: "A wooden boat on the Ganga in the soft light of Varanasi",
+        image: "/images/signature-kashi/concert-on-the-boat.jpg",
+        alt: "Guests listen to sitar and tabla played on a boat on the Ganga",
       },
     ],
     days: [
@@ -711,8 +713,8 @@ export const packages: TourPackage[] = [
         n: 1,
         title: "The Arrival",
         line: "Thursday 11 February · Vasant Panchami, the day spring arrives in Kashi.",
-        image: "/images/journal/aarti-torches-dashashwamedh.jpg",
-        imageAlt: "Brass lamps raised at the evening Aarti at Dashashwamedh Ghat",
+        image: "/images/signature-kashi/ghat-steps-shrine.jpg",
+        imageAlt: "A red shrine lit up on the painted steps of a ghat at dusk",
         stops: [
           { title: "Airport pickup", note: "Your host meets you at Varanasi airport, and a Toyota Innova Crysta with a chauffeur takes you into the city, about an hour's drive. Four guests to a car.", icon: "car" },
           { title: "Check-in & welcome kit", note: "Settle into your hotel. In your room: a welcome kit with a handwritten note on the city and your printed itinerary booklet.", icon: "hotel" },
@@ -726,8 +728,8 @@ export const packages: TourPackage[] = [
         n: 2,
         title: "The River at Dawn",
         line: "Friday 12 February · the river at first light, the great temple, the old lanes and an evening of music.",
-        image: "/images/sunrise-boats.jpg",
-        imageAlt: "Boats on the Ganga at sunrise",
+        image: "/images/signature-kashi/sunrise-boat-gulls.jpg",
+        imageAlt: "A boat on the Ganga at sunrise, with gulls in the air",
         stops: [
           { title: "Sunrise boat ride", note: "Out on the water before the sun, as the city wakes: bathers, priests, washermen and the palaces of the ghats turning gold. Tea on board.", icon: "boat" },
           { title: "Kashi Vishwanath darshan", note: "Darshan at the temple of Shiva, one of the twelve Jyotirlingas, with assistance through the queue. Phones, bags and leather goods go into lockers before you enter.", icon: "temple" },
@@ -741,8 +743,8 @@ export const packages: TourPackage[] = [
         n: 3,
         title: "The Royal Day",
         line: "Saturday 13 February · a sacred ritual, the Buddha's first sermon and the Maharaja's fort.",
-        image: "/images/journal/dhamek-stupa.jpg",
-        imageAlt: "The Dhamek Stupa at Sarnath",
+        image: "/images/signature-kashi/sarnath-dhamek-stupa.jpg",
+        imageAlt: "The Dhamek Stupa at Sarnath under a neem tree",
         stops: [
           { title: "Rudrabhishek", note: "A ritual bathing of the Shiva linga with milk, honey and Ganga water, led by a pandit, with Vedic chants for the wellbeing of your family. All puja materials are provided.", icon: "flame" },
           { title: "Sarnath", note: "About 10 km from the city, where the Buddha gave his first sermon. A historian guides you round the Dhamek Stupa, the ruins of the old monasteries and the museum with its Ashoka lion capital.", icon: "stupa" },
@@ -754,8 +756,8 @@ export const packages: TourPackage[] = [
         n: 4,
         title: "The Farewell",
         line: "Sunday 14 February · Assi at first light, a last breakfast, and home.",
-        image: "/images/journal/morning-ritual-ghat.jpg",
-        imageAlt: "A morning ritual on the ghats of Varanasi",
+        image: "/images/signature-kashi/assi-ghat-from-river.jpg",
+        imageAlt: "Assi Ghat and its temple seen from the river",
         stops: [
           { title: "Subah-e-Banaras at Assi Ghat", note: "Kashi's morning ceremony at the southern end of the ghats: a sunrise aarti, Vedic chanting, classical music and yoga by the river, with a yoga and chanting teacher.", icon: "music" },
           { title: "Farewell breakfast", note: "A Banarasi breakfast at Assi and Lanka, at the old favourites of the university quarter.", icon: "cup" },
@@ -872,11 +874,18 @@ export const packages: TourPackage[] = [
           "Refunds are paid to the method you paid with, within 14 working days. GST is refunded according to GST rules. We strongly recommend travel insurance that covers cancellation.",
       },
     ],
+    gallery: [
+      { src: "/images/signature-kashi/sitar-and-tabla.jpg", alt: "A sitar player and a tabla player on a boat on the Ganga" },
+      { src: "/images/signature-kashi/guests-celebrating.jpg", alt: "WanderMate guests jump for joy outside an old haveli in Varanasi" },
+      { src: "/images/signature-kashi/lane-to-the-river.jpg", alt: "A lane in the old city opening onto boats on the Ganga" },
+      { src: "/images/signature-kashi/sitar-and-tabla-guests.jpg", alt: "A guest films the sitar and tabla on the river" },
+      { src: "/images/signature-kashi/temple-spires.jpg", alt: "Carved temple spires and a dome above the ghats of Varanasi" },
+    ],
     shop: "kashi",
     stories: ["the-ganga-aarti-explained", "kashi-city-of-light"],
     closing: {
-      image: "/images/golden-boats.jpg",
-      alt: "Boats on the Ganga in a golden morning haze",
+      image: "/images/signature-kashi/ratneshwar-temple.jpg",
+      alt: "The leaning Ratneshwar temple by the Ganga in Varanasi",
       line: "Four days on the Ganga. Only 12 guests.",
     },
   },
