@@ -681,10 +681,10 @@ export const packages: TourPackage[] = [
     tagline: "Four days on the Ganga for just 12 guests, as spring arrives in Kashi on Vasant Panchami and Valentine's weekend.",
     hero: { image: "/images/journal/kashi-golden-hour-ghats.jpg", alt: "The ghats of Varanasi in golden evening light" },
     stats: [
-      { value: "99,999", label: "INR per person + 5% GST", icon: "wallet" },
+      { value: "34,999", label: "INR from, per person + 5% GST", icon: "wallet" },
       { value: "11–14", label: "February 2027", icon: "calendar" },
       { value: "12", label: "guests only", icon: "users" },
-      { value: "3", label: "nights at The Hotel AKs Palace", icon: "moon" },
+      { value: "3", label: "nights, AKS Palace or Radisson", icon: "moon" },
     ],
     features: [
       {
@@ -710,60 +710,62 @@ export const packages: TourPackage[] = [
       {
         n: 1,
         title: "The Arrival",
-        line: "Thursday 11 February · Vasant Panchami on the river.",
+        line: "Thursday 11 February · Vasant Panchami, the day spring arrives in Kashi.",
         image: "/images/journal/aarti-torches-dashashwamedh.jpg",
         imageAlt: "Brass lamps raised at the evening Aarti at Dashashwamedh Ghat",
         stops: [
-          { title: "Airport pickup & check-in", note: "In a Toyota Innova Crysta with a chauffeur, to The Hotel AKs Palace.", icon: "car" },
-          { title: "Saraswati puja", note: "The puja of Vasant Panchami, the day spring arrives in Kashi.", icon: "temple" },
-          { title: "The evening Ganga Aarti", note: "Front-row seats.", icon: "flame" },
-          { title: "Diyas on the river", note: "Float your own lamps on the Ganga.", icon: "sparkle" },
-          { title: "Welcome dinner", note: "The first evening together.", icon: "cup" },
+          { title: "Airport pickup", note: "Your host meets you at Varanasi airport, and a Toyota Innova Crysta with a chauffeur takes you into the city, about an hour's drive. Four guests to a car.", icon: "car" },
+          { title: "Check-in & welcome kit", note: "Settle into your hotel. In your room: a welcome kit with a handwritten note on the city and your printed itinerary booklet.", icon: "hotel" },
+          { title: "Saraswati puja", note: "Vasant Panchami honours Saraswati, goddess of learning, music and the arts. Yellow is the colour of the day, for the mustard fields in flower. A pandit leads the puja and explains each offering as it is made.", icon: "temple" },
+          { title: "The evening Ganga Aarti", note: "Front-row seats on the ghats as the priests raise their brass lamps to the river, with conch, bells and chanting. The ceremony lasts about 45 minutes.", icon: "flame" },
+          { title: "Diyas on the river", note: "After the Aarti, float your own leaf-boat lamps of marigold and ghee on the Ganga and make a wish.", icon: "sparkle" },
+          { title: "Welcome dinner", note: "The first evening together: dinner with your hosts and the rest of the group, and a walk through the days ahead.", icon: "cup" },
         ],
       },
       {
         n: 2,
         title: "The River at Dawn",
-        line: "Friday 12 February · the river, the temple, the lanes and an evening of music.",
+        line: "Friday 12 February · the river at first light, the great temple, the old lanes and an evening of music.",
         image: "/images/sunrise-boats.jpg",
         imageAlt: "Boats on the Ganga at sunrise",
         stops: [
-          { title: "Sunrise boat ride", note: "The ghats as the city wakes.", icon: "boat" },
-          { title: "Kashi Vishwanath darshan", note: "With assistance.", icon: "temple" },
-          { title: "The old-city lanes", note: "With a storyteller guide, and a visit to a Banarasi silk weaver's home studio.", icon: "craft" },
-          { title: "Music on the Ganga", note: "A private 90-minute classical concert (sitar, sarangi or tabla) on your own boat, with a Kashi scholar on the river's stories.", icon: "music" },
-          { title: "Dinner", note: "After the concert.", icon: "cup" },
+          { title: "Sunrise boat ride", note: "Out on the water before the sun, as the city wakes: bathers, priests, washermen and the palaces of the ghats turning gold. Tea on board.", icon: "boat" },
+          { title: "Kashi Vishwanath darshan", note: "Darshan at the temple of Shiva, one of the twelve Jyotirlingas, with assistance through the queue. Phones, bags and leather goods go into lockers before you enter.", icon: "temple" },
+          { title: "The old-city lanes", note: "A storyteller guide leads you through the galis behind the ghats: shrines in the walls, sweet shops, old havelis and the stories behind them.", icon: "walk" },
+          { title: "A silk weaver's home studio", note: "Watch a Banarasi sari take shape on a handloom, thread by thread, in a weaving family's own home, and hear how a single piece can take weeks.", icon: "craft" },
+          { title: "Music on the Ganga", note: "A private 90-minute classical concert of sitar, sarangi or tabla on your own boat as the light goes, with a Kashi scholar telling the river's stories between pieces.", icon: "music" },
+          { title: "Dinner", note: "Dinner after the concert, back on land.", icon: "cup" },
         ],
       },
       {
         n: 3,
         title: "The Royal Day",
-        line: "Saturday 13 February · a ritual, the Buddha's first sermon and the Maharaja's fort.",
+        line: "Saturday 13 February · a sacred ritual, the Buddha's first sermon and the Maharaja's fort.",
         image: "/images/journal/dhamek-stupa.jpg",
         imageAlt: "The Dhamek Stupa at Sarnath",
         stops: [
-          { title: "Rudrabhishek", note: "With a pandit.", icon: "flame" },
-          { title: "Sarnath", note: "With a historian guide.", icon: "stupa" },
-          { title: "Sunset at Ramnagar Fort", note: "The fort of the Kashi Naresh on the far bank.", icon: "fort" },
-          { title: "Rooftop farewell gala dinner", note: "The last night together.", icon: "sparkle" },
+          { title: "Rudrabhishek", note: "A ritual bathing of the Shiva linga with milk, honey and Ganga water, led by a pandit, with Vedic chants for the wellbeing of your family. All puja materials are provided.", icon: "flame" },
+          { title: "Sarnath", note: "About 10 km from the city, where the Buddha gave his first sermon. A historian guides you round the Dhamek Stupa, the ruins of the old monasteries and the museum with its Ashoka lion capital.", icon: "stupa" },
+          { title: "Sunset at Ramnagar Fort", note: "Across the river, the 18th-century fort of the Maharajas of Kashi, still their home. Its museum holds vintage cars, palanquins and arms; the ramparts look over the Ganga at sunset.", icon: "fort" },
+          { title: "Rooftop farewell gala dinner", note: "The last night together, on a rooftop above the city.", icon: "sparkle" },
         ],
       },
       {
         n: 4,
         title: "The Farewell",
-        line: "Sunday 14 February · Assi at first light, and home.",
+        line: "Sunday 14 February · Assi at first light, a last breakfast, and home.",
         image: "/images/journal/morning-ritual-ghat.jpg",
         imageAlt: "A morning ritual on the ghats of Varanasi",
         stops: [
-          { title: "Subah-e-Banaras at Assi Ghat", note: "With yoga and Vedic chanting.", icon: "music" },
-          { title: "Farewell breakfast", note: "At Assi and Lanka.", icon: "cup" },
-          { title: "Gift hamper", note: "To take home.", icon: "sparkle" },
-          { title: "Airport drop", note: "In your Innova Crysta.", icon: "car" },
+          { title: "Subah-e-Banaras at Assi Ghat", note: "Kashi's morning ceremony at the southern end of the ghats: a sunrise aarti, Vedic chanting, classical music and yoga by the river, with a yoga and chanting teacher.", icon: "music" },
+          { title: "Farewell breakfast", note: "A Banarasi breakfast at Assi and Lanka, at the old favourites of the university quarter.", icon: "cup" },
+          { title: "Gift hamper", note: "A farewell gift hamper to take home. Your trip film and photographs follow within 7 days.", icon: "sparkle" },
+          { title: "Airport drop", note: "Your Innova Crysta takes you to the airport in time for your flight.", icon: "car" },
         ],
       },
     ],
     included: [
-      "3 nights at The Hotel AKs Palace, twin sharing, with daily breakfast",
+      "3 nights at The Hotel AKS Palace or Radisson, twin sharing, with daily breakfast",
       "Welcome dinner, dinner on the music evening and a rooftop farewell gala dinner",
       "Farewell breakfast at Assi and Lanka, and a night food walk through the old city",
       "Saraswati puja on Vasant Panchami and Rudrabhishek with a pandit",
@@ -794,26 +796,34 @@ export const packages: TourPackage[] = [
     ],
     stays: [
       {
-        name: "The Hotel AKs Palace",
-        kicker: "3 nights · twin sharing",
-        line: "One hotel for the whole group, with daily breakfast. A single room is available for ₹20,000 more.",
-        features: ["3 nights", "Twin sharing", "Daily breakfast", "Single room on request"],
+        name: "The Hotel AKS Palace",
+        kicker: "₹34,999 per person + 5% GST",
+        line: "A new hotel on Ravindrapuri Road near Durgakund, about 700 m from Assi Ghat, with a rooftop restaurant.",
+        features: ["3 nights, twin sharing", "Daily breakfast", "Near Assi Ghat", "Everything else in the journey"],
         hotels: [],
         image: "/images/hotels/aks-palace/temple-view-room.jpg",
       },
+      {
+        name: "Radisson",
+        kicker: "₹59,999 per person + 5% GST",
+        line: "Stay at the Radisson, with the same journey, hosts and experiences.",
+        features: ["3 nights, twin sharing", "Daily breakfast", "Radisson hotel", "Everything else in the journey"],
+        hotels: [],
+        image: "/images/golden-boats.jpg",
+        featured: true,
+      },
     ],
     booking: {
-      price: "INR 99,999",
+      price: "INR 34,999",
       per: "per person + 5% GST",
       group: "Only 12 guests",
       kicker: "11–14 February 2027 · only 12 seats",
       departures: [{ dates: "11–14 February 2027", days: "Thu – Sun", seats: 12 }],
       tiers: [
-        { name: "Twin sharing", price: "INR 99,999", line: "Per person, sharing a room" },
-        { name: "Early bird", price: "INR 95,999", line: "Twin sharing · first 4 seats, until 10 January 2027" },
-        { name: "Single room", price: "INR 1,19,999", line: "Your own room (₹99,999 + ₹20,000)" },
+        { name: "The Hotel AKS Palace", price: "INR 34,999", line: "Per person, twin sharing" },
+        { name: "Radisson", price: "INR 59,999", line: "Per person, twin sharing" },
       ],
-      note: "Prices are per person plus 5% GST. Pay 50% to reserve your seat; the balance is due by 20 January 2027.",
+      note: "Prices are per person, twin sharing, plus 5% GST. Pay 50% to reserve your seat; the balance is due by 20 January 2027.",
     },
     goodFor: ["Couples", "Friends", "First visits", "Festival travellers"],
     faqs: [
@@ -824,7 +834,7 @@ export const packages: TourPackage[] = [
       },
       {
         q: "How much does it cost?",
-        a: "₹99,999 per person, twin sharing, plus 5% GST. The first 4 seats booked by 10 January 2027 are ₹95,999 plus GST. A single room is ₹20,000 more.",
+        a: "Per person, twin sharing, plus 5% GST: ₹34,999 with a stay at The Hotel AKS Palace, or ₹59,999 at the Radisson. Everything else in the journey is the same.",
         icon: "wallet",
       },
       {
@@ -839,13 +849,40 @@ export const packages: TourPackage[] = [
       },
       {
         q: "What if I need to cancel?",
-        a: "The cancellation charges for this journey are set out in writing before you pay. See our booking terms for how cancellation works, and we recommend travel insurance.",
+        a: "Cancel by 12 January 2027 and we refund 75%; 13–27 January, 50%; 28 January to 4 February, 25%; from 5 February, nothing. You can send someone in your place free up to 4 February, and if we fill your seat from a waiting list we refund you in full, minus ₹5,000.",
         icon: "plus",
       },
       {
         q: "What should I wear and pack?",
         a: "We plan it with you on a pre-trip call. February mornings and evenings on the river are cool, so bring a warm layer, and clothes that cover shoulders and knees for the temples.",
         icon: "shirt",
+      },
+    ],
+    terms: [
+      {
+        title: "Booking & payment",
+        content:
+          "Prices are per person, twin sharing, plus 5% GST: ₹34,999 with The Hotel AKS Palace, or ₹59,999 with the Radisson. A 50% advance reserves your seat and the balance is due by 20 January 2027. Your seat is confirmed once the advance is received and we confirm it to you in writing.",
+      },
+      {
+        title: "If you cancel",
+        content:
+          "Tell us in writing, by WhatsApp or email; the date we receive your message is the date of cancellation. Charges are a share of the total trip price. By 12 January 2027 (30 days or more before): we keep 25% and refund 75%. 13–27 January (15 to 29 days before): we keep 50% and refund 50%. 28 January to 4 February (7 to 14 days before): we keep 75% and refund 25%. From 5 February (less than 7 days before), or a no-show: no refund. There is no refund for parts of the journey you choose to skip once it has started.",
+      },
+      {
+        title: "Changes instead of cancelling",
+        content:
+          "You can send someone in your place free if you tell us by 4 February 2027. This is a fixed-date group departure, so the seat cannot move to other dates. If we fill your seat from a waiting list, we refund you in full, minus ₹5,000.",
+      },
+      {
+        title: "If we have to change or cancel",
+        content:
+          "If we cancel for any reason within our control, you get a full refund or another date, whichever you prefer. If the departure does not fill, we tell you at least 21 days before and refund you in full. If weather, floods, government orders, unrest or similar events stop the journey, we offer another date or a similar experience and refund whatever our hotels and partners return to us, minus anything already used. Timings and the order of a day may change for weather, safety or crowds; we keep the journey as close as we can to what you booked.",
+      },
+      {
+        title: "Refunds",
+        content:
+          "Refunds are paid to the method you paid with, within 14 working days. GST is refunded according to GST rules. We strongly recommend travel insurance that covers cancellation.",
       },
     ],
     shop: "kashi",

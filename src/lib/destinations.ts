@@ -119,7 +119,7 @@ export const destinations: Destination[] = [
         name: "Signature Kashi",
         format: "Festival",
         duration: "3N · 4D",
-        price: "INR 99,999",
+        price: "INR 34,999",
         summary: "11–14 February 2027, for 12 guests: Vasant Panchami, a private concert on the Ganga, Sarnath and Ramnagar Fort.",
         highlights: ["Saraswati puja on Vasant Panchami", "Music on the Ganga on your own boat", "Rudrabhishek, Sarnath and Ramnagar Fort"],
         feelings: ["awe", "indulgence"],

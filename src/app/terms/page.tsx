@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMeta({
   path: "/terms",
 });
 
-const UPDATED = "26 December 2026";
+const UPDATED = "30 December 2026";
 
 /** The general terms. Festival and fixed-date packages add their own, shown on their pages. */
 const sections: { id: string; title: string; body: React.ReactNode }[] = [
@@ -21,8 +21,8 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          These terms apply to every journey you book with WanderMate: private journeys, signature routes and tailor-made trips. Festival and
-          fixed-date packages, such as Dev Deepawali, depend on seats and rooms held for one date, so they carry stricter terms of their own,
+          These terms apply to every journey you book with WanderMate: private journeys, group departures, signature routes and tailor-made trips.
+          Some festival packages, such as Dev Deepawali, depend on seats and rooms held for one night, so they carry stricter terms of their own,
           shown on their page. Where a package&rsquo;s own terms differ from these, the package&rsquo;s terms apply.
         </p>
         <p>
@@ -31,7 +31,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
         </p>
         <p>
           Before you pay anything, we send you a written itinerary and quote. It lists what is included and excluded, the price, the payment
-          dates and the cancellation charges for your trip. That written quote, together with these terms, is our agreement.
+          dates, and any terms that differ from these. That written quote, together with these terms, is our agreement.
         </p>
       </>
     ),
@@ -62,30 +62,61 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    id: "changes",
-    title: "Changes you ask for",
-    body: (
-      <p>
-        You can ask to change dates, stays or experiences at any time. We will tell you in writing what is possible and whether it costs more,
-        including any charge a hotel or partner makes, before we make the change.
-      </p>
-    ),
-  },
-  {
     id: "cancellation",
     title: "If you cancel",
     body: (
       <>
         <p>
-          Tell us in writing, by email or WhatsApp. The date we receive your message is the date of cancellation.
+          Tell us in writing, by WhatsApp or email. The date we receive your message is the date of cancellation. Charges are a share of the
+          total trip price:
         </p>
-        <p>
-          Cancellation charges depend on what has already been booked and paid for you, such as hotel rooms, cars, guides, tickets and
-          permits, and on how close to travel you cancel. Your quote sets them out in writing before you pay. Anything we can recover from our
-          partners, we refund to you, by the method you paid with.
-        </p>
-        <p>We recommend travel insurance that covers cancellation, illness and medical care.</p>
+        <div className="not-prose overflow-x-auto">
+          <table className="w-full border-collapse text-left text-[0.95rem]">
+            <thead>
+              <tr className="border-b border-ink/20">
+                <th className="py-2 pr-4 font-medium">When you cancel</th>
+                <th className="py-2 pr-4 font-medium">We keep</th>
+                <th className="py-2 font-medium">We refund</th>
+              </tr>
+            </thead>
+            <tbody className="tabular-nums">
+              {[
+                ["30 days or more before your trip starts", "25%", "75%"],
+                ["15 to 29 days before", "50%", "50%"],
+                ["7 to 14 days before", "75%", "25%"],
+                ["Less than 7 days before, or no-show", "100%", "Nothing"],
+              ].map(([w, k, r]) => (
+                <tr key={w} className="border-b border-ink/10">
+                  <td className="py-2 pr-4">{w}</td>
+                  <td className="py-2 pr-4">{k}</td>
+                  <td className="py-2">{r}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>There is no refund for parts of the journey you choose to skip once it has started, such as a meal, a visit or a night.</p>
       </>
+    ),
+  },
+  {
+    id: "changes",
+    title: "Changes instead of cancelling",
+    body: (
+      <ul>
+        <li>
+          <strong>Send someone in your place:</strong> free, if you tell us at least 7 days before the trip starts.
+        </li>
+        <li>
+          <strong>Private journeys:</strong> you can move to new dates once, free, if you ask at least 15 days before. Any difference in hotel
+          rates is charged or refunded.
+        </li>
+        <li>
+          <strong>Group departures:</strong> you can&rsquo;t move to other dates. If we fill your seat from a waiting list, we refund you in full,
+          minus ₹5,000.
+        </li>
+        <li>Any other change to stays or experiences: we tell you in writing what is possible and what it costs before we make it.</li>
+      </ul>
     ),
   },
   {
@@ -98,14 +129,24 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
           know and keep the journey as close as we can to what you booked.
         </p>
         <p>
-          If we have to cancel your journey for a reason within our control, you can choose another date or a full refund of what you have
-          paid us.
+          If we have to cancel your journey for any reason within our control, you get a full refund or another date, whichever you prefer. If a
+          group departure does not fill, we tell you at least 21 days before and refund you in full.
         </p>
         <p>
-          Events beyond anyone&rsquo;s control, such as natural disasters, government orders, unrest or extreme weather, can stop a journey.
-          Then we offer an alternative of similar value or refund what our partners return to us.
+          If weather, floods, government orders, unrest or similar events stop the journey, we offer another date or a similar experience, and
+          refund whatever our hotels and partners return to us, minus anything already used.
         </p>
       </>
+    ),
+  },
+  {
+    id: "refunds",
+    title: "Refunds",
+    body: (
+      <p>
+        Refunds are paid to the method you paid with, within 14 working days. GST is refunded according to GST rules. We strongly recommend
+        travel insurance that covers cancellation, illness and medical care.
+      </p>
     ),
   },
   {
@@ -174,8 +215,7 @@ export default function TermsPage() {
             Booking terms
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink-2">
-            How booking, payment, changes and cancellation work. Before you pay anything, you get your itinerary, price and cancellation charges
-            in writing.
+            How booking, payment, changes and cancellation work. Before you pay anything, you get your itinerary and price in writing.
           </p>
           <p className="label mt-8 text-smoke">Last updated {UPDATED}</p>
         </div>

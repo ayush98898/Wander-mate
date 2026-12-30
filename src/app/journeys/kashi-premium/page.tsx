@@ -90,6 +90,7 @@ const faqs: { q: string; a: string }[] = [
   { q: "When is the best time to go?", a: `${SEASON}. Dev Deepawali, when every ghat is lit with lamps, falls in November.` },
   { q: "Can the days be changed?", a: "Yes. A slower day, a different hotel or an add-on: every detail can change." },
   { q: "How do I book and pay?", a: "Send us your dates and group size. You get a tailored itinerary and quote within 24 hours. A 50% advance confirms your booking; the balance is due 7 days before you travel." },
+  { q: "What if I need to cancel?", a: "Cancel 30 days or more before and we refund 75% of the trip price; 15 to 29 days, 50%; 7 to 14 days, 25%; less than 7 days, nothing. You can move to new dates once, free, if you ask at least 15 days before. The full policy is on our booking terms page." },
 ];
 
 export default function PremiumPage() {
