@@ -809,7 +809,7 @@ export const packages: TourPackage[] = [
         line: "Stay at the Radisson, with the same journey, hosts and experiences.",
         features: ["3 nights, twin sharing", "Daily breakfast", "Radisson hotel", "Everything else in the journey"],
         hotels: [],
-        image: "/images/golden-boats.jpg",
+        image: "/images/hotels/radisson/exterior.jpg",
         featured: true,
       },
     ],
