@@ -461,3 +461,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | mahabalipuram-lion-pillars.jpg | https://www.pexels.com/photo/24246707/ |
 | mahabalipuram-rock-cut-mandapa.jpg | https://www.pexels.com/photo/29089025/ |
 | mahabalipuram-ratha-bw.jpg | https://www.pexels.com/photo/37900327/ |
+| galle-fort-ramparts-night.jpg | https://www.pexels.com/photo/31032945/ |
+| galle-lighthouse-ramparts.jpg | https://www.pexels.com/photo/31194791/ |
+| galle-fort-street-lights.jpg | https://www.pexels.com/photo/31032930/ |
+| galle-clock-tower.jpg | https://www.pexels.com/photo/31194789/ |

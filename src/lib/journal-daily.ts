@@ -37,6 +37,7 @@ import g_durga_puja_kolkata_2026_guide from "@/content/guides/durga-puja-kolkata
 import g_fatehpur_sikri_guide from "@/content/guides/fatehpur-sikri-guide";
 import g_fes_medina_guide from "@/content/guides/fes-medina-guide";
 import g_florence_duomo_brunelleschi_dome_climb_guide from "@/content/guides/florence-duomo-brunelleschi-dome-climb-guide";
+import g_galle_fort_ramparts_walk_sri_lanka_guide from "@/content/guides/galle-fort-ramparts-walk-sri-lanka-guide";
 import g_ganga_aarti_timings_varanasi from "@/content/guides/ganga-aarti-timings-varanasi";
 import g_golden_temple_amritsar_guide from "@/content/guides/golden-temple-amritsar-guide";
 import g_grand_egyptian_museum_guide from "@/content/guides/grand-egyptian-museum-guide";
@@ -131,6 +132,7 @@ export const dailyPosts: Post[] = [
   g_fatehpur_sikri_guide,
   g_fes_medina_guide,
   g_florence_duomo_brunelleschi_dome_climb_guide,
+  g_galle_fort_ramparts_walk_sri_lanka_guide,
   g_ganga_aarti_timings_varanasi,
   g_golden_temple_amritsar_guide,
   g_grand_egyptian_museum_guide,
