@@ -15,6 +15,7 @@ import t_darjeeling from "@/content/travel-guides/darjeeling";
 import t_delhi from "@/content/travel-guides/delhi";
 import t_goa from "@/content/travel-guides/goa";
 import t_hampi from "@/content/travel-guides/hampi";
+import t_hyderabad from "@/content/travel-guides/hyderabad";
 import t_jaipur from "@/content/travel-guides/jaipur";
 import t_jaisalmer from "@/content/travel-guides/jaisalmer";
 import t_jim_corbett from "@/content/travel-guides/jim-corbett";
@@ -49,6 +50,7 @@ export const travelGuideFiles: TravelGuide[] = [
   t_delhi,
   t_goa,
   t_hampi,
+  t_hyderabad,
   t_jaipur,
   t_jaisalmer,
   t_jim_corbett,

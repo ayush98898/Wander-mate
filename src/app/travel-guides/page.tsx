@@ -55,6 +55,7 @@ const lines: Record<string, string> = {
   "jim-corbett": "India's first national park, for tigers and elephants.",
   thanjavur: "The Big Temple of the Cholas, bronzes and Tanjore crafts.",
   mahabalipuram: "The Shore Temple, the Five Rathas and Pallava rock-cut art.",
+  hyderabad: "The Charminar, Golconda Fort and the city of biryani.",
 };
 
 /** Stronger covers for a few guides, used on this page only. */

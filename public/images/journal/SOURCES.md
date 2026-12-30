@@ -465,3 +465,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | galle-lighthouse-ramparts.jpg | https://www.pexels.com/photo/31194791/ |
 | galle-fort-street-lights.jpg | https://www.pexels.com/photo/31032930/ |
 | galle-clock-tower.jpg | https://www.pexels.com/photo/31194789/ |
+| hyderabad-charminar.jpg | https://www.pexels.com/photo/34083893/ |
+| hyderabad-golconda-fort.jpg | https://www.pexels.com/photo/29221924/ |
+| hyderabad-golconda-bastion.jpg | https://www.pexels.com/photo/32672186/ |
+| hyderabad-chowmahalla-durbar.jpg | https://www.pexels.com/photo/20796489/ |
+| hyderabad-laad-bazaar-crowd.jpg | https://www.pexels.com/photo/19266334/ |
