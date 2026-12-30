@@ -470,3 +470,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | hyderabad-golconda-bastion.jpg | https://www.pexels.com/photo/32672186/ |
 | hyderabad-chowmahalla-durbar.jpg | https://www.pexels.com/photo/20796489/ |
 | hyderabad-laad-bazaar-crowd.jpg | https://www.pexels.com/photo/19266334/ |
+| kushinagar-parinirvana-stupa.jpg | https://www.pexels.com/photo/6480380/ |
+| vaishali-ashokan-pillar-stupa.jpg | https://www.pexels.com/photo/6480371/ |
+| kesariya-stupa.jpg | https://www.pexels.com/photo/6480372/ |
+| lumbini-maya-devi-temple.jpg | https://www.pexels.com/photo/6480377/ |
