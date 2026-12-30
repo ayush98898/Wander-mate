@@ -765,7 +765,7 @@ export const packages: TourPackage[] = [
       },
     ],
     included: [
-      "3 nights at The Hotel AKS Palace or Radisson, twin sharing, with daily breakfast",
+      "3 nights at The Hotel AKS Palace or Radisson Hotel Varanasi, twin sharing, with daily breakfast",
       "Welcome dinner, dinner on the music evening and a rooftop farewell gala dinner",
       "Farewell breakfast at Assi and Lanka, and a night food walk through the old city",
       "Saraswati puja on Vasant Panchami and Rudrabhishek with a pandit",
@@ -804,10 +804,10 @@ export const packages: TourPackage[] = [
         image: "/images/hotels/aks-palace/temple-view-room.jpg",
       },
       {
-        name: "Radisson",
+        name: "Radisson Hotel Varanasi",
         kicker: "₹59,999 per person + 5% GST",
-        line: "Stay at the Radisson, with the same journey, hosts and experiences.",
-        features: ["3 nights, twin sharing", "Daily breakfast", "Radisson hotel", "Everything else in the journey"],
+        line: "Stay at Radisson Hotel Varanasi, with the same journey, hosts and experiences.",
+        features: ["3 nights, twin sharing", "Daily breakfast", "A Radisson hotel", "Everything else in the journey"],
         hotels: [],
         image: "/images/hotels/radisson/exterior.jpg",
         featured: true,
@@ -821,7 +821,7 @@ export const packages: TourPackage[] = [
       departures: [{ dates: "11–14 February 2027", days: "Thu – Sun", seats: 12 }],
       tiers: [
         { name: "The Hotel AKS Palace", price: "INR 34,999", line: "Per person, twin sharing" },
-        { name: "Radisson", price: "INR 59,999", line: "Per person, twin sharing" },
+        { name: "Radisson Hotel Varanasi", price: "INR 59,999", line: "Per person, twin sharing" },
       ],
       note: "Prices are per person, twin sharing, plus 5% GST. Pay 50% to reserve your seat; the balance is due by 20 January 2027.",
     },
@@ -834,7 +834,7 @@ export const packages: TourPackage[] = [
       },
       {
         q: "How much does it cost?",
-        a: "Per person, twin sharing, plus 5% GST: ₹34,999 with a stay at The Hotel AKS Palace, or ₹59,999 at the Radisson. Everything else in the journey is the same.",
+        a: "Per person, twin sharing, plus 5% GST: ₹34,999 with a stay at The Hotel AKS Palace, or ₹59,999 at Radisson Hotel Varanasi. Everything else in the journey is the same.",
         icon: "wallet",
       },
       {
@@ -862,7 +862,7 @@ export const packages: TourPackage[] = [
       {
         title: "Booking & payment",
         content:
-          "Prices are per person, twin sharing, plus 5% GST: ₹34,999 with The Hotel AKS Palace, or ₹59,999 with the Radisson. A 50% advance reserves your seat and the balance is due by 20 January 2027. Your seat is confirmed once the advance is received and we confirm it to you in writing.",
+          "Prices are per person, twin sharing, plus 5% GST: ₹34,999 with The Hotel AKS Palace, or ₹59,999 with Radisson Hotel Varanasi. A 50% advance reserves your seat and the balance is due by 20 January 2027. Your seat is confirmed once the advance is received and we confirm it to you in writing.",
       },
       {
         title: "If you cancel",
