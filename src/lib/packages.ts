@@ -877,6 +877,7 @@ export const packages: TourPackage[] = [
     gallery: [
       { src: "/images/signature-kashi/sitar-and-tabla.jpg", alt: "A sitar player and a tabla player on a boat on the Ganga" },
       { src: "/images/signature-kashi/guests-celebrating.jpg", alt: "WanderMate guests jump for joy outside an old haveli in Varanasi" },
+      { src: "/images/signature-kashi/ratneshwar-temple.jpg", alt: "The leaning Ratneshwar temple by the Ganga in Varanasi" },
       { src: "/images/signature-kashi/lane-to-the-river.jpg", alt: "A lane in the old city opening onto boats on the Ganga" },
       { src: "/images/signature-kashi/sitar-and-tabla-guests.jpg", alt: "A guest films the sitar and tabla on the river" },
       { src: "/images/signature-kashi/temple-spires.jpg", alt: "Carved temple spires and a dome above the ghats of Varanasi" },
