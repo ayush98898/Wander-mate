@@ -681,10 +681,10 @@ export const packages: TourPackage[] = [
     tagline: "Four days on the Ganga for just 12 guests, as spring arrives in Kashi on Vasant Panchami and Valentine's weekend.",
     hero: { image: "/images/journal/kashi-golden-hour-ghats.jpg", alt: "The ghats of Varanasi in golden evening light" },
     stats: [
-      { value: "34,999", label: "INR from, per person + 5% GST", icon: "wallet" },
+      { value: "39,999", label: "INR per person + 5% GST", icon: "wallet" },
       { value: "11–14", label: "February 2027", icon: "calendar" },
       { value: "12", label: "guests only", icon: "users" },
-      { value: "3", label: "nights, AKS Palace or Radisson", icon: "moon" },
+      { value: "3", label: "nights at The Hotel AKS Palace", icon: "moon" },
     ],
     features: [
       {
@@ -765,7 +765,7 @@ export const packages: TourPackage[] = [
       },
     ],
     included: [
-      "3 nights at The Hotel AKS Palace or Radisson Hotel Varanasi, twin sharing, with daily breakfast",
+      "3 nights at The Hotel AKS Palace, twin sharing, with daily breakfast",
       "Welcome dinner, dinner on the music evening and a rooftop farewell gala dinner",
       "Farewell breakfast at Assi and Lanka, and a night food walk through the old city",
       "Saraswati puja on Vasant Panchami and Rudrabhishek with a pandit",
@@ -797,32 +797,19 @@ export const packages: TourPackage[] = [
     stays: [
       {
         name: "The Hotel AKS Palace",
-        kicker: "₹34,999 per person + 5% GST",
+        kicker: "₹39,999 per person + 5% GST",
         line: "A new hotel on Ravindrapuri Road near Durgakund, about 700 m from Assi Ghat, with a rooftop restaurant.",
-        features: ["3 nights, twin sharing", "Daily breakfast", "Near Assi Ghat", "Everything else in the journey"],
+        features: ["3 nights, twin sharing", "Daily breakfast", "About 700 m from Assi Ghat", "Rooftop restaurant"],
         hotels: [],
         image: "/images/hotels/aks-palace/temple-view-room.jpg",
       },
-      {
-        name: "Radisson Hotel Varanasi",
-        kicker: "₹59,999 per person + 5% GST",
-        line: "Stay at Radisson Hotel Varanasi, with the same journey, hosts and experiences.",
-        features: ["3 nights, twin sharing", "Daily breakfast", "A Radisson hotel", "Everything else in the journey"],
-        hotels: [],
-        image: "/images/hotels/radisson/exterior.jpg",
-        featured: true,
-      },
     ],
     booking: {
-      price: "INR 34,999",
-      per: "per person + 5% GST",
+      price: "INR 39,999",
+      per: "per person, twin sharing + 5% GST",
       group: "Only 12 guests",
       kicker: "11–14 February 2027 · only 12 seats",
       departures: [{ dates: "11–14 February 2027", days: "Thu – Sun", seats: 12 }],
-      tiers: [
-        { name: "The Hotel AKS Palace", price: "INR 34,999", line: "Per person, twin sharing" },
-        { name: "Radisson Hotel Varanasi", price: "INR 59,999", line: "Per person, twin sharing" },
-      ],
       note: "Prices are per person, twin sharing, plus 5% GST. Pay 50% to reserve your seat; the balance is due by 20 January 2027.",
     },
     goodFor: ["Couples", "Friends", "First visits", "Festival travellers"],
@@ -834,7 +821,7 @@ export const packages: TourPackage[] = [
       },
       {
         q: "How much does it cost?",
-        a: "Per person, twin sharing, plus 5% GST: ₹34,999 with a stay at The Hotel AKS Palace, or ₹59,999 at Radisson Hotel Varanasi. Everything else in the journey is the same.",
+        a: "₹39,999 per person, twin sharing, plus 5% GST, with 3 nights at The Hotel AKS Palace and everything listed under inclusions.",
         icon: "wallet",
       },
       {
@@ -862,7 +849,7 @@ export const packages: TourPackage[] = [
       {
         title: "Booking & payment",
         content:
-          "Prices are per person, twin sharing, plus 5% GST: ₹34,999 with The Hotel AKS Palace, or ₹59,999 with Radisson Hotel Varanasi. A 50% advance reserves your seat and the balance is due by 20 January 2027. Your seat is confirmed once the advance is received and we confirm it to you in writing.",
+          "The price is ₹39,999 per person, twin sharing, plus 5% GST, with 3 nights at The Hotel AKS Palace. A 50% advance reserves your seat and the balance is due by 20 January 2027. Your seat is confirmed once the advance is received and we confirm it to you in writing.",
       },
       {
         title: "If you cancel",
