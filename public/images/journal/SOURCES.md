@@ -452,3 +452,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | thanjavur-rajarajan-gopuram.jpg | https://www.pexels.com/photo/12752173/ |
 | thanjavur-temple-courtyard.jpg | https://www.pexels.com/photo/12752175/ |
 | thanjavur-cloister-mural.jpg | https://www.pexels.com/photo/13295839/ |
+| bibi-ka-maqbara-minarets.jpg | https://www.pexels.com/photo/16576182/ |
+| daulatabad-chand-minar-plain.jpg | https://www.pexels.com/photo/9224489/ |
+| bibi-ka-maqbara-through-gateway.jpg | https://www.pexels.com/photo/36696856/ |
+| daulatabad-chand-minar-arch.jpg | https://www.pexels.com/photo/9224488/ |
