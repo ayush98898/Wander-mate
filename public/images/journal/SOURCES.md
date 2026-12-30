@@ -474,3 +474,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | vaishali-ashokan-pillar-stupa.jpg | https://www.pexels.com/photo/6480371/ |
 | kesariya-stupa.jpg | https://www.pexels.com/photo/6480372/ |
 | lumbini-maya-devi-temple.jpg | https://www.pexels.com/photo/6480377/ |
+| bengaluru-vidhana-soudha-dusk.jpg | https://www.pexels.com/photo/29183748/ |
+| bengaluru-palace-courtyard.jpg | https://www.pexels.com/photo/17744269/ |
+| bengaluru-palace-arches.jpg | https://www.pexels.com/photo/11278773/ |
+| bengaluru-tipu-summer-palace.jpg | https://www.pexels.com/photo/15639641/ |
+| bengaluru-cubbon-park-gate.jpg | https://www.pexels.com/photo/19555932/ |
