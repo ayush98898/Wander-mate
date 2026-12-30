@@ -56,7 +56,7 @@ Where WanderMate has a destination, use it (`destination`, and `tours` from its 
 | 44 | kanyakumari | Kanyakumari | Tamil Nadu | |
 | 45 | rameswaram | Rameswaram | Tamil Nadu | temple-country |
 | 46 | thanjavur | Thanjavur | Tamil Nadu | temple-country ✓ 2026-12-29 |
-| 47 | mahabalipuram | Mahabalipuram | Tamil Nadu | |
+| 47 | mahabalipuram | Mahabalipuram | Tamil Nadu | ✓ 2026-12-30 |
 | 48 | tirupati | Tirupati and Tirumala | Andhra Pradesh | |
 | 49 | hyderabad | Hyderabad | Telangana | |
 | 50 | bengaluru | Bengaluru | Karnataka | |

@@ -456,3 +456,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | daulatabad-chand-minar-plain.jpg | https://www.pexels.com/photo/9224489/ |
 | bibi-ka-maqbara-through-gateway.jpg | https://www.pexels.com/photo/36696856/ |
 | daulatabad-chand-minar-arch.jpg | https://www.pexels.com/photo/9224488/ |
+| mahabalipuram-shore-temple-towers.jpg | https://www.pexels.com/photo/24246710/ |
+| mahabalipuram-shore-temple-complex.jpg | https://www.pexels.com/photo/30312131/ |
+| mahabalipuram-lion-pillars.jpg | https://www.pexels.com/photo/24246707/ |
+| mahabalipuram-rock-cut-mandapa.jpg | https://www.pexels.com/photo/29089025/ |
+| mahabalipuram-ratha-bw.jpg | https://www.pexels.com/photo/37900327/ |
