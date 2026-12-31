@@ -492,3 +492,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | fontainhas-painted-lane.jpg | https://www.pexels.com/photo/19346809/ |
 | fontainhas-blue-house.jpg | https://www.pexels.com/photo/19346817/ |
 | fontainhas-old-doorway.jpg | https://www.pexels.com/photo/19346794/ |
+| ahmedabad-atal-bridge.jpg | https://www.pexels.com/photo/22638521/ |
+| ahmedabad-hutheesing-gateway.jpg | https://www.pexels.com/photo/10986718/ |
+| ahmedabad-hutheesing-carvings.jpg | https://www.pexels.com/photo/10986713/ |
+| ahmedabad-dada-harir-stepwell.jpg | https://www.pexels.com/photo/19098729/ |
+| ahmedabad-adalaj-corridor.jpg | https://www.pexels.com/photo/14473725/ |

@@ -58,6 +58,7 @@ const lines: Record<string, string> = {
   hyderabad: "The Charminar, Golconda Fort and the city of biryani.",
   bengaluru: "Palaces, gardens and the pubs and cafés of the Garden City.",
   chennai: "Temples of Mylapore, the Marina and the winter music season.",
+  ahmedabad: "Pols, carved mosques, stepwells and a sky full of kites.",
 };
 
 /** Stronger covers for a few guides, used on this page only. */
