@@ -60,7 +60,7 @@ Where WanderMate has a destination, use it (`destination`, and `tours` from its 
 | 48 | tirupati | Tirupati and Tirumala | Andhra Pradesh | |
 | 49 | hyderabad | Hyderabad | Telangana | ✓ 2026-12-30 |
 | 50 | bengaluru | Bengaluru | Karnataka | ✓ 2026-12-30 |
-| 51 | chennai | Chennai | Tamil Nadu | |
+| 51 | chennai | Chennai | Tamil Nadu | ✓ 2026-12-31 |
 | 52 | ahmedabad | Ahmedabad | Gujarat | gujarat |
 | 53 | kutch | Kutch and the White Rann | Gujarat | gujarat |
 | 54 | dwarka-somnath | Dwarka and Somnath | Gujarat | gujarat |

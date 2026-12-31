@@ -483,3 +483,8 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | chefchaouen-blue-alley.jpg | https://www.pexels.com/photo/31661542/ |
 | chefchaouen-tiled-stairs.jpg | https://www.pexels.com/photo/5472522/ |
 | chefchaouen-rooftops-above.jpg | https://www.pexels.com/photo/18765302/ |
+| chennai-central-station.jpg | https://www.pexels.com/photo/8572309/ |
+| chennai-kapaleeshwarar-gopuram.jpg | https://www.pexels.com/photo/35282842/ |
+| chennai-marina-lighthouse.jpg | https://www.pexels.com/photo/31653799/ |
+| chennai-marina-fishing-boats.jpg | https://www.pexels.com/photo/8572300/ |
+| chennai-coast-aerial.jpg | https://www.pexels.com/photo/8572313/ |
