@@ -1,0 +1,281 @@
+import type { TravelGuide } from "@/lib/travel-guides";
+
+const guide: TravelGuide = {
+  slug: "hampi",
+  name: "Hampi",
+  altNames: ["Vijayanagara"],
+  state: "Karnataka",
+  published: "2026-12-24",
+  updated: "2026-12-24",
+  seo: {
+    title: "Hampi Travel Guide: Best Time, Days, Vittala, Tickets",
+    description:
+      "Hampi travel guide: best time to visit, how many days, the Vittala Temple, Virupaksha, the Royal Enclosure, Anegundi, tickets, food and how to get there.",
+    keywords: ["Hampi travel guide", "places to visit in Hampi", "best time to visit Hampi", "Hampi itinerary", "Vittala Temple tickets"],
+  },
+  answer:
+    "Hampi, in central Karnataka, is the ruined capital of the Vijayanagara empire, founded in 1336 and sacked in 1565, its temples and palaces scattered among giant granite boulders beside the Tungabhadra. A UNESCO site since 1986, it needs two to three days. October to February is best. The nearest station is Hosapete, about 13 km away, and Bengaluru is about 340 km.",
+  image: "/images/journal/hampi-boulders-sunset.jpg",
+  imageAlt: "Sunset over Hampi seen from a ruined stone pavilion on a hilltop, with heaps of granite boulders in the foreground and a hazy landscape of rocky hills, palm groves and fields stretching away under a soft evening sky",
+  imagePosition: "50% 55%",
+  glance: [
+    { k: "State", v: "Karnataka (Vijayanagara district)" },
+    { k: "Best time", v: "October to February" },
+    { k: "Days needed", v: "Two to three" },
+    { k: "Airport", v: "Jindal Vijaynagar, roughly 30 to 40 km, few flights; Hubballi, about 150 km" },
+    { k: "Railway", v: "Hosapete Junction, about 13 km" },
+    { k: "From Bengaluru", v: "About 340 to 365 km; overnight train or 6 to 7 hours by road" },
+    { k: "UNESCO", v: "Group of Monuments at Hampi, 1986" },
+  ],
+  highlights: [
+    "**Sunrise from Matanga or Hemakuta Hill**, with the ruins emerging from the boulders",
+    "**The stone chariot of the Vittala Temple**, in the morning before the crowds",
+    "**The Virupaksha Temple at evening worship**, still alive after centuries",
+    "**A coracle on the Tungabhadra**, between the rocks and the temples",
+    "**The Lotus Mahal and the Elephant Stables** in the Royal Centre",
+    "**Climbing Anjanadri Hill** across the river for the sunset",
+  ],
+  topPlaces: [
+    {
+      name: "Vittala Temple and the stone chariot",
+      kind: "Temple · UNESCO",
+      line: "The finest temple of Hampi, dedicated to Vishnu as Vittala and built and enlarged in the **16th century**, with its famous **stone chariot**, a shrine to Garuda, and a hall of slender **musical pillars**.",
+      time: "2 hours",
+      tip: "ASI ticket; also covers the Zenana Enclosure the same day",
+      image: "/images/journal/hampi-stone-chariot.jpg",
+      imageAlt: "The carved stone chariot in the courtyard of the Vittala Temple, Hampi",
+    },
+    {
+      name: "Virupaksha Temple",
+      kind: "Living temple",
+      line: "The temple of Shiva as Virupaksha and the goddess Pampa, in worship since before the empire, with an eastern gopuram about **50 metres** high rising over Hampi Bazaar.",
+      time: "1 hour",
+      tip: "Look for the pinhole image of the gopuram inside",
+    },
+    {
+      name: "The Royal Enclosure",
+      kind: "Palace ruins",
+      line: "The heart of the court, with the **Mahanavami Dibba**, a great stone platform carved with processions and dancers, and a beautifully restored **stepped tank**.",
+      time: "1.5 hours",
+      image: "/images/journal/hampi-stepped-tank.jpg",
+      imageAlt: "The geometric steps of the stepped tank in Hampi's Royal Enclosure",
+    },
+    {
+      name: "Lotus Mahal and the Elephant Stables",
+      kind: "Pavilion · stables",
+      line: "In the **Zenana Enclosure**, the Lotus Mahal blends Hindu and Islamic arches in a graceful two-storey pavilion, and the domed **Elephant Stables** stand nearby.",
+      time: "1 hour",
+    },
+    {
+      name: "Hemakuta Hill",
+      kind: "Hill · early temples",
+      line: "A sheet of granite above Hampi Bazaar scattered with early temples and pavilions, the easiest place for sunrise or sunset over the Virupaksha Temple.",
+      time: "1 hour",
+      tip: "Free; walk up from the bazaar",
+      image: "/images/journal/hampi-hemakuta-pavilion.jpg",
+      imageAlt: "A stone pavilion on the bare granite of Hemakuta Hill",
+    },
+    {
+      name: "Matanga Hill",
+      kind: "Viewpoint",
+      line: "The highest hill in the core of the site, with a small temple on top and the best sunrise view over the whole landscape of ruins and boulders.",
+      time: "2 hours with the climb",
+      tip: "Go with company and a torch before dawn",
+    },
+    {
+      name: "Lakshmi Narasimha and Badavilinga",
+      kind: "Monoliths",
+      line: "A giant seated **Narasimha**, the man-lion form of Vishnu, carved from a single boulder in the early **16th century**, and beside it the **Badavilinga**, a tall linga standing in water.",
+      time: "30 minutes",
+    },
+    {
+      name: "Hazara Rama Temple",
+      kind: "Royal temple",
+      line: "The royal chapel in the Royal Centre, its outer walls carved with bands of horses, elephants, dancers and soldiers, and inside with scenes from the **Ramayana**.",
+      time: "45 minutes",
+    },
+    {
+      name: "Achyutaraya Temple and the river path",
+      kind: "Temple · walk",
+      line: "A great temple of the 16th century in a quiet valley below Matanga Hill, with its ruined bazaar, on the riverside path from Hampi Bazaar to the Vittala Temple.",
+      time: "2 hours on foot",
+      image: "/images/journal/hampi-temple-boulder-hill.jpg",
+      imageAlt: "A ruined Hampi temple and colonnade below a hill of boulders",
+    },
+    {
+      name: "Anegundi and Anjanadri Hill",
+      kind: "Village · hilltop temple",
+      line: "Across the river, the older village of **Anegundi**, and **Anjanadri Hill**, believed to be the birthplace of Hanuman, with a temple on top reached by some 570 steps.",
+      time: "Half a day",
+      tip: "Climb for sunset",
+    },
+  ],
+  questions: [
+    {
+      q: "What is the best time to visit Hampi?",
+      a: "October to February, when the weather is dry and the mornings cool; December and January are busiest. From March to May, the granite heats up and midday temperatures can pass 38°C. The monsoon, from June to September, turns the fields green but can close coracle crossings and some paths.",
+    },
+    {
+      q: "How many days do you need in Hampi?",
+      a: "Two days for the essentials: one for the Sacred Centre around Hampi Bazaar and the Vittala Temple, one for the Royal Centre. A third day lets you cross the river to Anegundi and Anjanadri Hill, take a coracle and rest in the heat of the day.",
+    },
+    {
+      q: "How do you reach Hampi?",
+      a: "The nearest railway station is Hosapete Junction, about 13 km away, with an overnight train, the Hampi Express, from Bengaluru. Jindal Vijaynagar airport, roughly 30 to 40 km away, has few flights; Hubballi, about 150 km away, is often more practical. By road, Bengaluru is about 340 to 365 km.",
+    },
+    {
+      q: "What are the top places to visit in Hampi?",
+      a: "The **Vittala Temple and stone chariot**, the **Virupaksha Temple**, the **Royal Enclosure**, the **Lotus Mahal and Elephant Stables**, **Hemakuta Hill**, **Matanga Hill**, the **Lakshmi Narasimha** monolith, the **Hazara Rama Temple**, the **Achyutaraya Temple**, and **Anegundi and Anjanadri Hill** across the river.",
+    },
+    {
+      q: "How much is the ticket for Hampi?",
+      a: "Most of Hampi is free. The ASI charges for the Vittala Temple, with the same ticket covering the Zenana Enclosure, Lotus Mahal and Elephant Stables on that day; recent sources give about ₹40 for Indian visitors and ₹500 to ₹600 for foreign visitors. The Virupaksha Temple is free, with a small camera fee.",
+    },
+    {
+      q: "How do you get around Hampi?",
+      a: "On foot for the Sacred Centre, and by bicycle, scooter, auto-rickshaw or car for the wider site, which stretches over many kilometres. Battery buses run near the Vittala Temple. Start early, carry water, and plan your day by area.",
+    },
+    {
+      q: "Where should you stay in Hampi?",
+      a: "In guesthouses in Hampi village near the bazaar, across the river at Virupapur Gaddi and Anegundi for a quieter rural stay, or at Kamalapura and Hosapete for larger hotels. The river crossing by boat stops in the evening and may stop when the river is high.",
+    },
+    {
+      q: "What food should you try in Hampi?",
+      a: "South Indian breakfasts of dosa, idli and vada, a **Karnataka meal** on a banana leaf, and the north Karnataka speciality **jolada rotti**, sorghum flatbread, with curries. Bananas and sugar cane grow in the fields around the ruins.",
+    },
+    {
+      q: "Is Hampi safe to explore?",
+      a: "Yes, with care. Avoid climbing boulders and remote hills alone, especially in the dark, and go to sunrise viewpoints with others. Swimming in the Tungabhadra is dangerous because of currents and rocks. Dress modestly at temples.",
+    },
+  ],
+  body: [
+    {
+      t: "p",
+      text: "At first light on **Matanga Hill**, the landscape below looks unreal. Boulders of pink and grey granite lie heaped in every direction, balanced on one another as if a giant had piled them up and walked away. Between them run the green ribbons of banana plantations and paddy, the **Tungabhadra** glints as it winds among the rocks, and everywhere, half hidden in the stone, are temples, gateways and colonnades, the bones of a great city.",
+    },
+    {
+      t: "p",
+      text: "This was **Vijayanagara**, the capital of the empire that ruled much of southern India for more than two centuries, and said to have been one of the largest cities in the world in its day. Today it is **Hampi**, a village and a UNESCO World Heritage Site spread over a vast area of boulders, fields and ruins. This guide covers its history, how to see it well, a two- or three-day plan, tickets, food and crafts, and when to go. For a closer look at the main monuments, read our [Hampi Journal guide](/journal/hampi-travel-guide).",
+    },
+    { t: "h", text: "The City of Victory" },
+    {
+      t: "p",
+      text: "The empire was founded in **1336** by the brothers **Harihara** and **Bukka**, who chose a site already sacred: **Pampa Kshetra**, where the goddess Pampa is said to have married Shiva as Virupaksha, and the land of **Kishkindha** of the Ramayana. Under kings such as **Krishnadevaraya**, who reigned from about **1509 to 1529**, the city grew immensely rich, trading in diamonds, spices, cotton and horses; Persian and Portuguese visitors described its bazaars with wonder. In **1565**, after the **Battle of Talikota**, the city was plundered and burnt by the armies of the Deccan sultanates, and it was never rebuilt. UNESCO inscribed the **Group of Monuments at Hampi** in **1986**.",
+    },
+    {
+      t: "quote",
+      text: "Hampi is a city that the rocks have half taken back, and the rocks are as much the monument as the temples.",
+    },
+    { t: "h", text: "Seeing Hampi well" },
+    {
+      t: "p",
+      text: "Think of the site as two areas. The **Sacred Centre**, along the river around Hampi Bazaar, holds the great temples; the **Royal Centre**, a few kilometres south, holds the palaces, baths and public buildings of the court. Give each a day, and travel between them by bicycle, scooter or auto-rickshaw. Begin every day at dawn, rest in the middle of the day when the rocks are hottest, and come out again for the long golden afternoons. Climb a hill at least once, for sunrise or sunset: Hampi makes most sense from above.",
+    },
+    { t: "h3", text: "The river and the far bank" },
+    {
+      t: "p",
+      text: "The Tungabhadra is part of Hampi's beauty. Round **coracles**, woven boats like great baskets, still ferry people and goods between the rocks, and a short ride is one of the pleasures of a visit when the river is calm. On the far bank lies **Anegundi**, older than Vijayanagara itself, a village of lanes, small temples and fields, and above it the white temple of **Anjanadri Hill**. Ask locally about the boats: crossings stop in the evening and when the river runs high in the monsoon.",
+    },
+    {
+      t: "img",
+      src: "/images/journal/hampi-temple-boulder-hill.jpg",
+      alt: "A ruined Hampi temple with a carved stone tower and a long pillared colonnade standing on grass below a steep hill piled with huge granite boulders and scrub under a cloudy sky",
+      caption: "A temple and its colonnade below a hill of granite boulders at Hampi.",
+      credit: "Pexels",
+    },
+    {
+      t: "tip",
+      kind: "local",
+      title: "Hire a bicycle for the Royal Centre",
+      text: "The roads between the Royal Centre's monuments are mostly flat and quiet, and a bicycle lets you stop wherever you like. Start early, carry plenty of water, and leave the bicycle in the shade when you walk into the ruins.",
+    },
+    { t: "h3", text: "Reading the ruins" },
+    {
+      t: "p",
+      text: "Hampi is easier to love when you know what you are looking at. The great temples share a plan: a tall gateway tower, or **gopuram**, opening into a walled courtyard with the main shrine in the middle, pillared halls around it, and often a long **chariot street** running out from the gate, once lined with the stalls of a bazaar. In the Royal Centre, look for the mix of styles that made Vijayanagara distinctive: Hindu temples carved with Ramayana scenes beside pavilions and stables with arches and domes borrowed from the sultanates of the Deccan. Watch for the details on the walls and pillars: horses led by foreign traders, dancers in mid-step, hunting scenes, and the monkeys of Kishkindha. A good local guide, booked for at least a half day, brings all of this to life.",
+    },
+    { t: "h", text: "Hampi in two or three days" },
+    {
+      t: "table",
+      caption: "A plan for Hampi",
+      head: ["Day", "Morning", "Afternoon", "Evening"],
+      rows: [
+        ["1", "Sunrise on Hemakuta Hill; Virupaksha Temple", "Riverside path past Achyutaraya to the Vittala Temple", "Coracle ride; sunset from Hemakuta"],
+        ["2", "Lakshmi Narasimha and Badavilinga", "Royal Enclosure, Hazara Rama, Lotus Mahal and Elephant Stables", "Archaeological museum at Kamalapura"],
+        ["3", "Sunrise on Matanga Hill", "Cross the river to Anegundi", "Sunset from Anjanadri Hill"],
+      ],
+    },
+    { t: "h", text: "Tickets and timings" },
+    {
+      t: "table",
+      caption: "Hampi's main sights (reported fees; check before you go)",
+      head: ["Sight", "Entry", "Notes"],
+      rows: [
+        ["Vittala Temple", "ASI ticket: about ₹40 Indians, ₹500 to ₹600 foreign visitors", "About 8:30 AM to 5:30 PM; under-15s free"],
+        ["Zenana Enclosure, Lotus Mahal, Elephant Stables", "Same ticket, same day", "About 8:30 AM to 5:30 PM"],
+        ["Virupaksha Temple", "Free; small camera fee", "Early morning to midday, and evening"],
+        ["Royal Enclosure, Hemakuta, monoliths", "Free", "Daylight"],
+        ["Archaeological Museum, Kamalapura", "Small fee", "Usually closed on Fridays; check"],
+      ],
+    },
+    {
+      t: "tip",
+      kind: "know",
+      title: "The musical pillars are off limits",
+      text: "The Vittala Temple's musical pillars once rang with notes when struck, but tapping them is no longer allowed, to protect them. Guides may demonstrate the effect in other ways; please do not touch the pillars yourself.",
+    },
+    { t: "h", text: "Food, crafts and shopping" },
+    {
+      t: "p",
+      text: "Hampi's food is simple and good. Eat South Indian breakfasts of dosa and idli, a **Karnataka meal** at lunch, and in the north Karnataka style, **jolada rotti**, a crisp sorghum flatbread, with spicy curries and chutneys. Fresh bananas and coconut water are sold everywhere, and guesthouse cafés serve travellers' food. Look for **banana-fibre** crafts, made by local women's groups, and for the embroidery and mirror-work of the **Lambani** community, sold in the villages around Hampi and at Kamalapura.",
+    },
+    {
+      t: "img",
+      src: "/images/journal/hampi-stepped-tank.jpg",
+      alt: "Black and white view looking down into the stepped tank of the Royal Enclosure at Hampi, its precise granite steps descending in geometric tiers and landings towards a square pool at the bottom",
+      caption: "The restored stepped tank in the Royal Enclosure, its granite steps descending in tiers.",
+      credit: "Pexels",
+    },
+    {
+      t: "tip",
+      kind: "avoid",
+      title: "Do not climb alone in the dark",
+      text: "The boulder hills are beautiful at sunrise and sunset, but paths are rough and isolated. Go with others, carry a torch and water, and come down before it is fully dark.",
+    },
+    { t: "h", text: "When to go" },
+    {
+      t: "table",
+      caption: "Hampi through the year",
+      head: ["Months", "Weather", "What's on"],
+      rows: [
+        ["October to November", "Dry and warm; fields still green", "Diwali; the season begins"],
+        ["December to January", "Pleasant days, cool mornings", "Peak season; Makar Sankranti in January"],
+        ["February", "Warming", "Hampi Utsav was held from 13 to 15 February in 2026; the state has spoken of returning it to November"],
+        ["March to May", "Hot; granite radiates heat", "Few visitors; dawn and dusk only"],
+        ["June to September", "Monsoon; full river", "Green landscape; coracles may stop"],
+      ],
+    },
+    { t: "h", text: "Hampi with WanderMate" },
+    {
+      t: "p",
+      text: "Our [Hampi](/destinations/hampi) journeys include **Hampi in Private**, the ruins at their quietest hours with a private guide, **Hampi Unfiltered**, with a small group of independent travellers, and **Cradle of Temple Architecture**, which adds the early Chalukya temples of Badami, Aihole and Pattadakal. Like all our journeys outside Varanasi, they are planned on request; [tell us what you have in mind](/plan). For another great Indian site of carved stone, read our guide to [Mahabalipuram](/journal/mahabalipuram-shore-temple-arjunas-penance-guide).",
+    },
+  ],
+  faqs: [
+    { q: "Why is Hampi famous?", a: "It holds the ruins of Vijayanagara, capital of a great South Indian empire from 1336 until it was sacked in 1565, with hundreds of temples, palaces and other monuments set among granite boulders. It has been a UNESCO site since 1986." },
+    { q: "When is Hampi Utsav?", a: "The 2026 festival was held from 13 to 15 February. Karnataka's government has spoken of returning it to its old November slot, so check Karnataka Tourism for the next dates." },
+    { q: "Can you visit Hampi in one day?", a: "You can see the Virupaksha and Vittala temples and the Royal Enclosure in a long day, but two or three days are far better, with time for sunrise, sunset and the river." },
+  ],
+  sources: [
+    { name: "UNESCO: Group of Monuments at Hampi", url: "https://whc.unesco.org/en/list/241" },
+    { name: "Karnataka Tourism: Hampi Utsava", url: "https://karnatakatourism.org/en/events/hampi-utsav/" },
+    { name: "Karnataka Tourism: Anjanadri Hill", url: "https://karnatakatourism.org/en/attractions/anjanadri-hill" },
+    { name: "Incredible India: Anegundi", url: "https://incredibleindia.gov.in/en/karnataka/hampi/anegundi" },
+    { name: "Deccan Chronicle: Hampi Utsav to return to November", url: "https://www.deccanchronicle.com/amp/southern-states/karnataka/hampi-utsav-to-return-to-november-schedule-from-this-year-chief-minister-1937101" },
+  ],
+  destination: "hampi",
+  tours: ["hampi-in-private", "hampi-unfiltered", "cradle-of-temple-architecture"],
+  journal: ["hampi-travel-guide"],
+};
+
+export default guide;

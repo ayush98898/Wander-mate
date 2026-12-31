@@ -1,0 +1,287 @@
+import type { TravelGuide } from "@/lib/travel-guides";
+
+const guide: TravelGuide = {
+  slug: "jaisalmer",
+  name: "Jaisalmer",
+  altNames: ["The Golden City"],
+  state: "Rajasthan",
+  published: "2026-12-23",
+  updated: "2026-12-23",
+  seo: {
+    title: "Jaisalmer Travel Guide: Golden Fort, Dunes, Best Time",
+    description:
+      "Jaisalmer travel guide: best time to visit, how many days, the living fort and its Jain temples, carved havelis, Sam and Khuri dunes, desert camps and food.",
+    keywords: ["Jaisalmer travel guide", "places to visit in Jaisalmer", "Jaisalmer Fort", "best time to visit Jaisalmer", "Sam sand dunes"],
+  },
+  answer:
+    "Jaisalmer, the Golden City, rises from the Thar desert in western Rajasthan around a living fort founded by Rawal Jaisal in 1156 and inscribed by UNESCO in 2013. Spend two or three days: the fort and its Jain temples, the carved havelis, Gadisar Lake, and a night among the dunes at Sam or Khuri. October to March is best. It is about 285 km from Jodhpur.",
+  image: "/images/journal/jaisalmer-dunes-camel-cart.jpg",
+  imageAlt: "Two camels pulling a cart of travellers across the pale sand dunes near Jaisalmer, their saddles hung with bright red and orange cloth, under a clear evening sky",
+  imagePosition: "50% 60%",
+  glance: [
+    { k: "State", v: "Rajasthan" },
+    { k: "Best time", v: "October to March" },
+    { k: "Days needed", v: "Two to three" },
+    { k: "Airport", v: "Jaisalmer Airport, seasonal flights; Jodhpur, about 285 km" },
+    { k: "Railway", v: "Jaisalmer station, in town" },
+    { k: "From Jodhpur", v: "About 285 km, 5 to 6 hours by road" },
+    { k: "UNESCO", v: "Jaisalmer Fort, Hill Forts of Rajasthan, 2013" },
+  ],
+  highlights: [
+    "**The fort glowing gold** at sunset from the Vyas Chhatri or a rooftop",
+    "**The Jain temples inside the fort**, carved like lace in yellow stone",
+    "**The facades of Patwon ki Haveli**, every balcony a screen of stone",
+    "**Dawn at Gadisar Lake**, with the chhatris reflected in still water",
+    "**A night on the dunes**, under a sky full of stars",
+    "**The empty lanes of Kuldhara**, abandoned two centuries ago",
+  ],
+  topPlaces: [
+    {
+      name: "Jaisalmer Fort",
+      kind: "Living fort · UNESCO",
+      line: "Founded by **Rawal Jaisal** in **1156**, its walls of yellow sandstone ring a hill above the town, and some 3,000 to 4,000 people still live inside, among palaces, temples, homes and shops; part of the **Hill Forts of Rajasthan** UNESCO site since **2013**.",
+      time: "Half a day",
+      tip: "Enter at opening, before the shops set up",
+      image: "/images/journal/jaisalmer-fort-city.jpg",
+      imageAlt: "Jaisalmer Fort's golden ramparts above the old town's flat roofs",
+    },
+    {
+      name: "Jain temples of the fort",
+      kind: "Temples",
+      line: "A cluster of interconnected **Jain** temples inside the fort, built over several centuries, with pillars, ceilings and walls carved in fine detail from yellow stone.",
+      time: "1 hour",
+      tip: "Usually open to visitors in the mornings; leather not allowed",
+    },
+    {
+      name: "Patwon ki Haveli",
+      kind: "Merchant mansion · museum",
+      line: "A row of five mansions built for a family of wealthy traders in the 19th century, with facades of carved balconies and screens; one now holds a museum of the household life of the period.",
+      time: "1 hour",
+      image: "/images/journal/jaisalmer-patwon-haveli.jpg",
+      imageAlt: "The carved sandstone balconies and screens of Patwon ki Haveli",
+    },
+    {
+      name: "Salim Singh and Nathmal havelis",
+      kind: "Havelis",
+      line: "Two more great mansions of the old town: **Salim Singh ki Haveli**, built around **1815** for a prime minister of the state, with its peacock-shaped brackets, and **Nathmal ki Haveli**, guarded by stone elephants.",
+      time: "1 hour",
+    },
+    {
+      name: "Gadisar Lake",
+      kind: "Lake · chhatris",
+      line: "The town's old reservoir, dug in the **14th century** under Maharawal **Gadsi Singh**, ringed with small temples, ghats and chhatris, and entered through the carved **Tilon ki Pol** gateway.",
+      time: "1 hour",
+      tip: "Best at sunrise",
+      image: "/images/journal/jaisalmer-gadisar-lake.jpg",
+      imageAlt: "A domed chhatri on a platform in the water of Gadisar Lake",
+    },
+    {
+      name: "Bada Bagh",
+      kind: "Royal cenotaphs",
+      line: "A garden of sandstone chhatris, the cenotaphs of the rulers of Jaisalmer, on a low ridge about **6 km** north of town.",
+      time: "1 hour",
+      tip: "Lovely in the late afternoon",
+    },
+    {
+      name: "Sam Sand Dunes",
+      kind: "Desert dunes",
+      line: "The best-known dunes, about **40 km** west of town, with camel rides, jeep safaris, desert camps and sunset crowds.",
+      time: "An evening and a night",
+      image: "/images/journal/jaisalmer-dunes-camel-rider.jpg",
+      imageAlt: "A camel and riders on the open dunes of the Thar near Jaisalmer",
+    },
+    {
+      name: "Khuri",
+      kind: "Desert dunes · village",
+      line: "A village with dunes about 45 km south-west of town, usually quieter than Sam, with mud-walled houses and smaller camps.",
+      time: "An evening and a night",
+    },
+    {
+      name: "Kuldhara",
+      kind: "Abandoned village",
+      line: "A village of the **Paliwal** Brahmins about 18 to 20 km west of town, abandoned in the early 19th century, with roofless houses and a temple standing in the scrub; why it emptied is still debated.",
+      time: "1 hour",
+    },
+    {
+      name: "Lodurva",
+      kind: "Old capital · Jain temple",
+      line: "The earlier capital of the Bhati rulers, about 15 km north-west, now marked by a finely carved and rebuilt **Jain** temple in the desert.",
+      time: "1 hour",
+    },
+  ],
+  questions: [
+    {
+      q: "What is the best time to visit Jaisalmer?",
+      a: "October to March, when days are warm and nights cool; desert nights in December and January can drop close to freezing, especially in camps. April to June is extremely hot. The Desert Festival is held in February, around the full moon of Magh.",
+    },
+    {
+      q: "How many days do you need in Jaisalmer?",
+      a: "Two to three days. Spend one on the fort, its Jain temples and the havelis, an afternoon at Gadisar Lake and Bada Bagh, and an evening and night in the dunes at Sam or Khuri, with Kuldhara on the way.",
+    },
+    {
+      q: "How do you reach Jaisalmer?",
+      a: "Jaisalmer is about 285 km from Jodhpur, five to six hours by road, and has a railway station with trains from Jodhpur, Jaipur and Delhi. Jaisalmer Airport has flights mainly in the winter season; check current schedules.",
+    },
+    {
+      q: "What are the top places to visit in Jaisalmer?",
+      a: "**Jaisalmer Fort**, the **Jain temples of the fort**, **Patwon ki Haveli**, **Salim Singh and Nathmal havelis**, **Gadisar Lake**, **Bada Bagh**, **Sam Sand Dunes**, **Khuri**, **Kuldhara** and **Lodurva**.",
+    },
+    {
+      q: "Is there an entry fee for Jaisalmer Fort?",
+      a: "Entry to the fort is free, as it is a living town. The fort palace museum charges a ticket, reported at about ₹50 for Indian visitors and ₹250 for foreign visitors. The Jain temples and havelis have their own small fees or donations. Check at the gate.",
+    },
+    {
+      q: "Is it better to stay inside or outside the fort?",
+      a: "Outside. The fort's old drainage was never built for hotels, and water seeping into the soft foundations has damaged its walls. Staying in the town below, with a view of the fort, helps protect it and is just as atmospheric.",
+    },
+    {
+      q: "Sam or Khuri: which dunes are better?",
+      a: "Sam is larger and closer to town but busy, with many camps and evening crowds. Khuri is quieter and more rural. For the empty desert, ask your camp to take you on foot or by camel away from the main dunes.",
+    },
+    {
+      q: "What food should you try in Jaisalmer?",
+      a: "**Ker sangri**, desert beans and berries; **dal baati churma**; **gatte ki sabzi**; **pyaaz kachori**; and the local sweet **ghotua laddoo**. Desert camps usually serve a Rajasthani thali by the fire.",
+    },
+    {
+      q: "What should you know before a desert camp?",
+      a: "Choose a licensed camp with clean toilets and fixed tents, ask exactly what is included, and agree the price of camel and jeep rides beforehand. Bring warm layers for the night, and keep the dunes clean.",
+    },
+  ],
+  body: [
+    {
+      t: "p",
+      text: "Seen from the road at sunset, **Jaisalmer** looks like something rising out of the sand rather than built on it. The walls and towers of the fort, the same yellow as the desert around them, glow gold and then amber, and below them the town spreads out in the same stone, with carved balconies and flat roofs where washing dries in the wind. Beyond the last houses, the **Thar** desert runs west towards the border, broken only by scrub, windmills and dunes.",
+    },
+    {
+      t: "p",
+      text: "Jaisalmer was the capital of the **Bhati** Rajputs and a rich staging post on the caravan routes that crossed the desert. When those routes faded, it became a remote outpost, and that remoteness preserved it. Today it is one of the most beautiful towns in India, and one of the few where people still live inside a medieval fort. This guide covers its history, how to see it well, a two- or three-day plan, tickets, food and crafts, and when to go.",
+    },
+    { t: "h", text: "A caravan city of yellow stone" },
+    {
+      t: "p",
+      text: "**Rawal Jaisal**, a Bhati ruler, founded the fort in **1156**, moving his capital from **Lodurva** to a ridge that rose from the desert. The city grew rich on the trade in spices, silk, opium and salt that passed by camel between India and Central Asia, and its merchants, many of them **Jain**, built temples and mansions of ever greater refinement. Sieges and legends of Rajput valour came with the wealth. In the 19th century, the rise of sea trade through Bombay and later the partition of 1947, which closed the old routes west, left Jaisalmer isolated. Tourism, and the Indian army's presence on the frontier, brought it back to life. In **2013** the fort was inscribed by UNESCO as one of the **Hill Forts of Rajasthan**.",
+    },
+    {
+      t: "quote",
+      text: "In Jaisalmer the stone, the sand and the light are all the same colour, and the whole town seems made of the desert itself.",
+    },
+    { t: "h", text: "Seeing Jaisalmer well" },
+    {
+      t: "p",
+      text: "Walk. The fort and the old town are small and full of lanes too narrow for cars, and the best of Jaisalmer is in its details: the carved brackets of a balcony, a painted doorway, a temple bell, a cow asleep in a gateway. Enter the fort early, before the shops spread their textiles across the lanes, and go first to the Jain temples, which usually admit visitors only in the mornings. Spend the afternoon among the havelis of the lower town, and the evening at **Gadisar Lake** or on a rooftop facing the fort. Keep one evening and night for the desert.",
+    },
+    { t: "h3", text: "Inside the living fort" },
+    {
+      t: "p",
+      text: "Jaisalmer Fort is a town within a town. Climb through its massive gates, past walls lined with round stones once ready to be rolled onto attackers, and you come to the square before the **Raj Mahal**, the royal palace, now a museum with views over the whole town. Beyond it the lanes wind among houses, temples, guesthouses and shops, where families have lived for generations. Treat it as a neighbourhood, not a museum: walk quietly, ask before photographing people, and buy from the residents' shops.",
+    },
+    {
+      t: "img",
+      src: "/images/journal/jaisalmer-fort-city.jpg",
+      alt: "The golden sandstone ramparts of Jaisalmer Fort curving above a lane, with a rooftop hung with colourful embroidered textiles for sale in the foreground and the flat roofs of the old town stretching to the horizon under a blue sky with white clouds",
+      caption: "The ramparts of Jaisalmer Fort above the old town, with textiles for sale on a rooftop below.",
+      credit: "Pexels",
+    },
+    {
+      t: "tip",
+      kind: "know",
+      title: "Why to stay outside the fort",
+      text: "The fort stands on soft sandstone, and the water used by its many hotels and homes has seeped into its foundations, causing parts of the walls to collapse. Conservation groups ask visitors to stay in the town below. You will still see the fort from your window.",
+    },
+    { t: "h3", text: "A night in the desert" },
+    {
+      t: "p",
+      text: "Most visitors drive out to the dunes in the afternoon, ride a camel to watch the sunset, and spend the night in a camp of tents with a dinner of Rajasthani food and folk music by the fire. It can be crowded at **Sam**, where dozens of camps stand side by side and jeeps race over the sand. For a quieter night, choose a smaller camp at **Khuri** or further out, ask your hosts to walk you away from the lights after dinner, and simply look up: on a clear winter night the sky over the Thar is thick with stars. Wake before dawn to see the first light on the ripples of sand, when the dunes are empty again.",
+    },
+    {
+      t: "img",
+      src: "/images/journal/jaisalmer-dunes-camel-rider.jpg",
+      alt: "A lone camel with two riders crossing wide, pale, wind-rippled sand dunes in the Thar desert near Jaisalmer, with a figure walking ahead under a hazy sky",
+      caption: "A camel and riders crossing the open dunes of the Thar near Jaisalmer.",
+      credit: "Pexels",
+    },
+    { t: "h", text: "Jaisalmer in two or three days" },
+    {
+      t: "table",
+      caption: "A plan for Jaisalmer",
+      head: ["Day", "Morning", "Afternoon", "Evening"],
+      rows: [
+        ["1", "The fort at opening; Jain temples; palace museum", "Patwon ki Haveli, Salim Singh and Nathmal havelis", "Sunset over the fort from Vyas Chhatri or a rooftop"],
+        ["2", "Gadisar Lake at sunrise", "Bada Bagh, Lodurva and Kuldhara", "Sam or Khuri dunes; night in a desert camp"],
+        ["3", "Sunrise on the dunes", "Back to town for the markets", "Depart, or a quiet dinner facing the fort"],
+      ],
+    },
+    { t: "h", text: "Tickets and timings" },
+    {
+      t: "table",
+      caption: "Jaisalmer's main sights (reported fees; check at the gate)",
+      head: ["Sight", "Entry", "Notes"],
+      rows: [
+        ["Jaisalmer Fort", "Free", "A living town, open all day"],
+        ["Fort palace museum", "About ₹50 Indians, ₹250 foreign visitors", "Daytime"],
+        ["Jain temples", "Small fee or donation", "Usually mornings only; no leather"],
+        ["Patwon ki Haveli", "About ₹50 Indians, ₹200 foreign visitors", "Roughly 9 AM to 6 PM"],
+        ["Gadisar Lake", "Free; boating extra", "Best at sunrise"],
+        ["Bada Bagh and Kuldhara", "Small fees", "Daytime"],
+      ],
+    },
+    {
+      t: "tip",
+      kind: "avoid",
+      title: "Do not book a camp blind",
+      text: "Touts at the station and bus stand sell desert camps and camel safaris with unclear terms. Book through a recommended operator, ask whether the tents are fixed with proper toilets, and agree the price of every ride before you set out.",
+    },
+    { t: "h", text: "Food, crafts and shopping" },
+    {
+      t: "p",
+      text: "Jaisalmer's food is the food of the desert, made to keep and to need little water. Try **ker sangri**, a dish of dried desert beans and berries, **dal baati churma**, **gatte ki sabzi** made with gram-flour dumplings, and **pyaaz kachori** for breakfast. The local sweet is **ghotua laddoo**. In the fort and the bazaars below, look for **mirror-work embroidery** and patchwork quilts, block-printed and tie-dyed textiles, leather goods, camel-wool shawls and small carvings in the yellow Jaisalmer stone. Bargain politely, and ask for receipts for larger purchases.",
+    },
+    {
+      t: "img",
+      src: "/images/journal/jaisalmer-patwon-haveli.jpg",
+      alt: "The tall carved facade of Patwon ki Haveli in Jaisalmer, storey upon storey of golden sandstone balconies, arches and latticed screens glowing in warm sunlight",
+      caption: "The carved balconies and screens of Patwon ki Haveli, built for a family of merchants.",
+      credit: "Pexels",
+    },
+    {
+      t: "tip",
+      kind: "local",
+      title: "Watch the sunset from Vyas Chhatri",
+      text: "Just north of the fort, the cenotaphs of Vyas Chhatri face the fort across the old town. Arrive half an hour before sunset and watch the walls change colour, with musicians sometimes playing among the domes.",
+    },
+    { t: "h", text: "When to go" },
+    {
+      t: "table",
+      caption: "Jaisalmer through the year",
+      head: ["Months", "Weather", "What's on"],
+      rows: [
+        ["October to November", "Warm days, cool nights", "Diwali; the desert season opens"],
+        ["December to January", "Clear and cool; cold desert nights", "Peak season; Christmas and New Year crowds"],
+        ["February", "Pleasant, warming", "Desert Festival around Magh Purnima (2027 expected 18 to 20 February; confirm)"],
+        ["March", "Warm", "Holi; the season ends"],
+        ["April to September", "Very hot; brief monsoon", "Few visitors; many camps close"],
+      ],
+    },
+    { t: "h", text: "Jaisalmer with WanderMate" },
+    {
+      t: "p",
+      text: "Our [Rajputana](/destinations/rajputana) journeys centre on Jodhpur, Udaipur and Jaipur, and we plan private journeys across Rajasthan on request, so Jaisalmer and a night in the desert can be added on from Jodhpur; [tell us what you have in mind](/plan). Read our [Jodhpur travel guide](/travel-guides/jodhpur) for the city on the way, our [Jaipur travel guide](/travel-guides/jaipur), and our guide to [the Pushkar camel fair](/journal/pushkar-fair-2026-guide).",
+    },
+  ],
+  faqs: [
+    { q: "Who founded Jaisalmer?", a: "Rawal Jaisal, a Bhati Rajput ruler, founded the fort and city in 1156, moving his capital from Lodurva." },
+    { q: "Do people still live inside Jaisalmer Fort?", a: "Yes. Some 3,000 to 4,000 people live inside, which makes it one of the few living forts in the world, with homes, temples, shops and guesthouses." },
+    { q: "When is the Jaisalmer Desert Festival?", a: "It is held in February, ending on the full moon of Magh. For 2027 it is expected on 18 to 20 February, but confirm with Rajasthan Tourism before booking." },
+  ],
+  sources: [
+    { name: "UNESCO: Hill Forts of Rajasthan", url: "https://whc.unesco.org/en/list/247/" },
+    { name: "Incredible India: Sam Sand Dunes", url: "https://incredibleindia.gov.in/en/rajasthan/jaisalmer/sam-sand-dunes" },
+    { name: "Incredible India: Patwon ki Haveli", url: "https://www.incredibleindia.gov.in/en/rajasthan/jaisalmer/patwon-ki-haveli" },
+    { name: "Incredible India: Salim Singh ki Haveli", url: "https://www.incredibleindia.gov.in/en/rajasthan/jaisalmer/salim-singh-ki-haveli" },
+    { name: "Wikipedia: Jaisalmer Fort", url: "https://en.wikipedia.org/wiki/Jaisalmer_Fort" },
+  ],
+  destination: "rajputana",
+  journal: ["pushkar-fair-2026-guide", "amber-fort-jaipur-guide"],
+};
+
+export default guide;

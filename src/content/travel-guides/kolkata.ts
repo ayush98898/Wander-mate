@@ -1,0 +1,280 @@
+import type { TravelGuide } from "@/lib/travel-guides";
+
+const guide: TravelGuide = {
+  slug: "kolkata",
+  name: "Kolkata",
+  altNames: ["Calcutta"],
+  state: "West Bengal",
+  published: "2026-12-25",
+  updated: "2026-12-25",
+  seo: {
+    title: "Kolkata Travel Guide: Best Time, Durga Puja, Days",
+    description:
+      "Kolkata travel guide: best time to visit, how many days, the Victoria Memorial, Howrah Bridge, Kumartuli, Dakshineswar, Durga Puja, food and getting around.",
+    keywords: ["Kolkata travel guide", "places to visit in Kolkata", "best time to visit Kolkata", "Durga Puja Kolkata", "Kolkata food guide"],
+  },
+  answer:
+    "Kolkata, capital of West Bengal and of British India until 1911, is a city of the Hooghly river, colonial avenues, temples, books and food. Spend three or four days: the Victoria Memorial, Howrah Bridge and the ghats, Kumartuli, Dakshineswar and Belur Math, and the old north. November to February is best; Durga Puja in autumn is its great festival.",
+  image: "/images/journal/kolkata-victoria-memorial-front.jpg",
+  imageAlt: "The white marble Victoria Memorial in Kolkata with its great central dome, corner turrets and bronze angel on top, seen across green trees and gardens under a blue sky with white clouds",
+  imagePosition: "50% 45%",
+  glance: [
+    { k: "State", v: "West Bengal (state capital)" },
+    { k: "Best time", v: "November to February; Durga Puja in September or October" },
+    { k: "Days needed", v: "Three to four" },
+    { k: "Airport", v: "Netaji Subhas Chandra Bose International, about 15 km from the centre" },
+    { k: "Railway", v: "Howrah and Sealdah, with trains from across India" },
+    { k: "From Delhi", v: "About two hours by air; around 17 hours by the fastest trains" },
+    { k: "UNESCO", v: "Durga Puja in Kolkata, Intangible Cultural Heritage (2021)" },
+  ],
+  highlights: [
+    "**A ferry under Howrah Bridge** at sunset",
+    "**The Victoria Memorial** at first light, from the gardens",
+    "**Clay goddesses taking shape** in the lanes of Kumartuli",
+    "**Coffee and books** on College Street",
+    "**A Bengali lunch** of fish, rice and mishti doi",
+    "**Park Street lit up** at Christmas",
+  ],
+  topPlaces: [
+    {
+      name: "Victoria Memorial",
+      kind: "Memorial · museum",
+      line: "A white **Makrana** marble hall designed by **William Emerson**, begun in **1906** and opened in **1921**, with galleries on the history of the city set in wide gardens.",
+      time: "2 to 3 hours",
+      tip: "Galleries are usually closed on Mondays",
+      image: "/images/journal/kolkata-victoria-memorial-garden.jpg",
+      imageAlt: "The Victoria Memorial seen across its gardens, with trees and flower beds",
+    },
+    {
+      name: "Howrah Bridge and the Hooghly",
+      kind: "Bridge · river",
+      line: "The great steel cantilever bridge over the Hooghly, opened in **1943**, best seen from a ferry, with the flower market at **Mullick Ghat** beneath it.",
+      time: "2 hours",
+      tip: "Take a ferry across at sunset",
+      image: "/images/journal/kolkata-howrah-bridge-lights.jpg",
+      imageAlt: "Howrah Bridge lit up at night above a curving road with light trails",
+    },
+    {
+      name: "Dakshineswar and Belur Math",
+      kind: "Temples · river",
+      line: "The **Kali** temple of **1855** where Sri Ramakrishna lived, and across the river the Ramakrishna Mission headquarters, linked by a short ferry.",
+      time: "Half a day",
+      tip: "Phones are not allowed inside Dakshineswar",
+    },
+    {
+      name: "Kumartuli",
+      kind: "Craft quarter",
+      line: "The potters' quarter on the river in the north of the city, where families of artisans sculpt the clay images of Durga and other deities for the festivals.",
+      time: "1 to 2 hours",
+      tip: "Busiest, and most rewarding, in the weeks before Durga Puja",
+    },
+    {
+      name: "Dalhousie and Esplanade",
+      kind: "Colonial centre",
+      line: "The old heart of the British city around **BBD Bagh**, with the red Writers' Building, the General Post Office and St John's Church, and the busy streets of Esplanade beyond.",
+      time: "Half a day on foot",
+      image: "/images/journal/kolkata-taxi-esplanade.jpg",
+      imageAlt: "A yellow Ambassador taxi on a wet street at Esplanade, Kolkata",
+    },
+    {
+      name: "College Street",
+      kind: "Book market · café",
+      line: "Calcutta's book street, a mile of stalls and shops around the university, with the high-ceilinged **Indian Coffee House** above them.",
+      time: "2 hours",
+    },
+    {
+      name: "Jorasanko and the Marble Palace",
+      kind: "North Kolkata · heritage houses",
+      line: "**Jorasanko Thakur Bari**, the Tagore family house where **Rabindranath Tagore** was born in **1861**, now a museum, and nearby the **Marble Palace** of **1835**, crowded with sculpture and paintings.",
+      time: "Half a day",
+      tip: "The Marble Palace needs a free permit obtained in advance",
+    },
+    {
+      name: "Indian Museum",
+      kind: "Museum",
+      line: "Founded in **1814**, the oldest museum in India, with sculpture from Bharhut and Gandhara, coins, textiles and natural history.",
+      time: "2 to 3 hours",
+    },
+    {
+      name: "Kalighat Temple",
+      kind: "Temple",
+      line: "One of the most sacred Kali temples in India, crowded and intense, in the south of the city near Tolly's Nullah.",
+      time: "1 hour",
+      tip: "Ignore touts offering quick darshan for money",
+    },
+    {
+      name: "Park Street and South Park Street Cemetery",
+      kind: "Street · historic cemetery",
+      line: "The city's old street of restaurants, bakeries and music, lit up at Christmas, and at its end the overgrown 18th-century **South Park Street Cemetery** of the East India Company.",
+      time: "An evening",
+    },
+  ],
+  questions: [
+    {
+      q: "What is the best time to visit Kolkata?",
+      a: "November to February, when the air is cool and dry and the city is at its liveliest, with Christmas on Park Street and the book fair in winter. **Durga Puja**, in late September or October, is the great festival but brings vast crowds. March to June is hot and humid, and the monsoon from June to September brings heavy rain.",
+    },
+    {
+      q: "How many days do you need in Kolkata?",
+      a: "Three days cover the essentials: the Victoria Memorial and Maidan, the river and Howrah Bridge, and the north with Kumartuli, Jorasanko and College Street. Add a fourth day for Dakshineswar and Belur Math, and more for the Sundarbans or Shantiniketan.",
+    },
+    {
+      q: "How do you reach Kolkata?",
+      a: "Netaji Subhas Chandra Bose International Airport, about 15 km from the centre, has flights from across India and abroad. By rail, **Howrah** and **Sealdah** are the main stations. In the city, the Metro is the quickest way around, including the line under the Hooghly between Esplanade and Howrah, opened in 2024.",
+    },
+    {
+      q: "What are the top places to visit in Kolkata?",
+      a: "The **Victoria Memorial**, **Howrah Bridge and the Hooghly**, **Dakshineswar and Belur Math**, **Kumartuli**, **Dalhousie and Esplanade**, **College Street**, **Jorasanko and the Marble Palace**, the **Indian Museum**, **Kalighat** and **Park Street**.",
+    },
+    {
+      q: "When is Durga Puja in 2027?",
+      a: "The main days are expected to fall in early October 2027, with Mahalaya in late September and Vijaya Dashami around 9 October, according to published calendars. Exact dates depend on the Bengali almanac, so confirm them closer to the time.",
+    },
+    {
+      q: "What should you eat in Kolkata?",
+      a: "Bengali fish dishes such as **macher jhol** and **shorshe ilish** in season, **kosha mangsho**, a slow-cooked mutton, the city's **kathi rolls**, **phuchka** from street stalls, and sweets: **rosogolla**, **sandesh** and **mishti doi**. Christmas cakes and old bakeries are a Park Street tradition.",
+    },
+    {
+      q: "Where should you stay in Kolkata?",
+      a: "Around Park Street and the Maidan for restaurants and easy access to the Victoria Memorial, in a heritage hotel near Esplanade and Dalhousie, or in Salt Lake and New Town for modern hotels near the airport.",
+    },
+    {
+      q: "Is Kolkata safe for visitors?",
+      a: "Kolkata is generally considered one of the friendlier big cities in India. Take the usual care with bags in crowds, use metered or app taxis, and dress modestly at temples. Traffic is heavy, so cross roads carefully.",
+    },
+    {
+      q: "Does Kolkata still have trams and yellow taxis?",
+      a: "The yellow Ambassador taxis are still part of the city, though fewer each year. The tram network, the oldest in India, has shrunk sharply and only limited services remain, so check what is running before you plan a ride.",
+    },
+  ],
+  body: [
+    {
+      t: "p",
+      text: "At dusk on the Hooghly, the ferry from Howrah pushes out into a wide brown river, and the great steel frame of **Howrah Bridge** rises overhead, its girders black against a pink sky. On the far bank, the marigold sellers of **Mullick Ghat** are packing up, bathers climb the steps, and the city's evening traffic, yellow taxis, buses and hand-pulled carts, roars across the bridge above. The boat lands among the old ghats of north Kolkata, and a few minutes' walk away the lanes are full of tea stalls and argument.",
+    },
+    {
+      t: "p",
+      text: "**Kolkata**, known until 2001 as **Calcutta**, is the capital of West Bengal and was the capital of British India until **1911**. It is a city of grand, fading colonial buildings, of temples and churches, of the river, and above all of people: argumentative, cultured and proud of their food, books, cinema and festivals. This guide covers its history, how to see it well, a three-day plan, tickets, food and shopping, and when to go.",
+    },
+    { t: "h", text: "The capital of the Raj" },
+    {
+      t: "p",
+      text: "In **1690** the English East India Company set up a trading settlement on the Hooghly at the village of Sutanuti, and the city grew around **Fort William**. After the Battle of **Plassey** in **1757**, Calcutta became the capital of the Company's territories and then of British India, and its merchants, clerks and scholars filled it with palaces, offices, churches and colleges. It was also the home of the **Bengal Renaissance**, the 19th-century flowering of literature, reform and art associated with figures such as **Rammohun Roy** and **Rabindranath Tagore**. The capital moved to Delhi in **1911**, and the city later suffered famine, partition and decline, but it never lost its cultural pride.",
+    },
+    {
+      t: "quote",
+      text: "Kolkata is a city best understood on foot and by boat, in its lanes, its bookstalls and its river, more than in its monuments.",
+    },
+    { t: "h", text: "Seeing Kolkata well" },
+    {
+      t: "p",
+      text: "Divide the city into three parts. The **Maidan**, the great open park at the centre, holds the Victoria Memorial, St Paul's Cathedral and the Indian Museum on its edges. The **old British centre** around BBD Bagh and Esplanade is best walked on a Sunday morning, when the offices are closed and the streets are quiet. **North Kolkata**, with Kumartuli, Jorasanko, College Street and the old mansions of the Bengali aristocracy, is the city at its most characterful. Use the **Metro**, India's first, for long hops, ride a **ferry** whenever you can, and take a yellow taxi at least once for the experience.",
+    },
+    {
+      t: "img",
+      src: "/images/journal/kolkata-street-night.jpg",
+      alt: "A wide Kolkata street at night after rain, with a yellow taxi crossing an intersection, traffic cones on the wet road reflecting red and blue lights, and lit-up shop signs on the buildings behind",
+      caption: "A yellow taxi crossing a wet Kolkata street at night.",
+      credit: "Pexels",
+    },
+    {
+      t: "tip",
+      kind: "local",
+      title: "Take the ferry, not the taxi",
+      text: "The ferries across the Hooghly between Howrah and the Kolkata ghats are cheap, quick and give you the best view of the city. Combine them with the Metro and you can cross the city faster than by road at rush hour.",
+    },
+    { t: "h3", text: "Durga Puja" },
+    {
+      t: "p",
+      text: "For five days each autumn, Kolkata becomes a vast open-air gallery. Thousands of neighbourhood committees build **pandals**, temporary pavilions of bamboo and cloth, some of them astonishing works of art, to house clay images of the goddess **Durga** made in Kumartuli. The city stays up all night touring them, and on the last day the images are carried to the river for immersion. In **2021** UNESCO added Durga Puja in Kolkata to its list of the Intangible Cultural Heritage of Humanity. See our [Durga Puja guide](/journal/durga-puja-kolkata-2026-guide) for how to plan around it.",
+    },
+    { t: "h3", text: "Beyond the city" },
+    {
+      t: "p",
+      text: "Kolkata is the gateway to the rest of Bengal. The **Sundarbans**, the great mangrove delta of the Ganga and Brahmaputra and home of the Bengal tiger, is usually visited on a two- or three-day boat trip from the city. To the north, **Shantiniketan**, the university town founded by Tagore, and the terracotta temples of **Bishnupur** make a fine journey of a few days, and the hills of [Darjeeling](/travel-guides/darjeeling) are an overnight train or a short flight away.",
+    },
+    { t: "h", text: "Kolkata in three days" },
+    {
+      t: "table",
+      caption: "A plan for Kolkata",
+      head: ["Day", "Morning", "Afternoon", "Evening"],
+      rows: [
+        ["1", "Victoria Memorial and the Maidan", "Indian Museum; Park Street lunch", "Park Street and its restaurants"],
+        ["2", "Dalhousie and BBD Bagh on foot", "College Street and the Coffee House", "Ferry under Howrah Bridge at sunset"],
+        ["3", "Dakshineswar and Belur Math by ferry", "Kumartuli, Jorasanko and the Marble Palace", "Kalighat, or a Bengali dinner"],
+      ],
+    },
+    { t: "h", text: "Tickets and timings" },
+    {
+      t: "table",
+      caption: "Kolkata's main sights (fees and hours change; check locally)",
+      head: ["Sight", "Entry", "Notes"],
+      rows: [
+        ["Victoria Memorial", "Ticket; higher for foreign visitors", "Galleries usually closed on Mondays and national holidays"],
+        ["Indian Museum", "Ticket", "Usually closed on Mondays"],
+        ["Marble Palace", "Free, with a permit", "Permit in advance from the tourism office; restricted days"],
+        ["Jorasanko Thakur Bari", "Ticket", "Check opening days before you go"],
+        ["Dakshineswar and Belur Math", "Free", "Closed in the middle of the day; phones restricted"],
+        ["Hooghly ferries", "Small fares", "Services change with the season and weather"],
+      ],
+    },
+    {
+      t: "tip",
+      kind: "know",
+      title: "Get the Marble Palace permit first",
+      text: "The Marble Palace is still a private house, and visitors need a free permit, usually issued by the West Bengal tourism office near BBD Bagh, ideally a day ahead. Carry identification. Photography inside is not allowed.",
+    },
+    { t: "h", text: "Food, books and crafts" },
+    {
+      t: "p",
+      text: "Food is the city's great passion. Eat fish the Bengali way, in a light **jhol** or with mustard, try **kosha mangsho** and **luchi** for a weekend breakfast, and snack on **phuchka**, the city's sharp and tangy version of pani puri, and the **kathi roll**, said to have been invented here. Finish with **rosogolla**, **sandesh** or **mishti doi**, set in clay pots, from one of the old sweet shops. Browse for secondhand and new books on **College Street**, and look for **Bengal handloom** saris, **terracotta**, **kantha** embroidery and **Kalighat paintings**, bold watercolours once sold to pilgrims at the temple.",
+    },
+    {
+      t: "img",
+      src: "/images/journal/kolkata-victoria-memorial-pond.jpg",
+      alt: "The white domes of the Victoria Memorial reflected in a still pond in its gardens, framed by green trees and overhanging leaves under a pale evening sky",
+      caption: "The Victoria Memorial reflected in a pond in its gardens.",
+      credit: "Pexels",
+    },
+    {
+      t: "tip",
+      kind: "avoid",
+      title: "Avoid the midday heat and the rush hours",
+      text: "From March to June, sightsee early and late and rest in the middle of the day. Avoid crossing the city by road between about 9 and 11 in the morning and 5 and 8 in the evening, when traffic barely moves; take the Metro instead.",
+    },
+    { t: "h", text: "When to go" },
+    {
+      t: "table",
+      caption: "Kolkata through the year",
+      head: ["Months", "Weather", "What's on"],
+      rows: [
+        ["November to February", "Cool and dry", "Christmas on Park Street; the Kolkata Book Fair, usually in January or February"],
+        ["March to May", "Hot and humid", "Poila Boishakh, the Bengali New Year, in mid-April"],
+        ["June to September", "Monsoon; heavy rain", "Rath Yatra; Kumartuli busy making images"],
+        ["September to October", "Warm, clearing", "Durga Puja, then Kali Puja and Diwali"],
+      ],
+    },
+    { t: "h", text: "Kolkata with WanderMate" },
+    {
+      t: "p",
+      text: "Our [Kolkata](/destinations/kolkata) journeys include **Old Calcutta**, through colonial avenues, North Kolkata's mansions and a ferry on the Hooghly, **Durga Puja in Kolkata** for the festival, and **Tagore and Terracotta**, out to Shantiniketan and Bengal's temple towns. Like all our journeys outside Varanasi, they are planned privately on request; [tell us what you have in mind](/plan). Before you go, read our guides to [the Victoria Memorial and old Calcutta](/journal/victoria-memorial-old-calcutta-guide) and to [Dakshineswar, Belur Math and the Hooghly ferry](/journal/hooghly-ferry-dakshineswar-belur-math-guide).",
+    },
+  ],
+  faqs: [
+    { q: "When did Calcutta become Kolkata?", a: "The city's official name was changed from Calcutta to Kolkata in 2001, matching its Bengali pronunciation." },
+    { q: "When was Howrah Bridge built?", a: "It was opened in 1943. It is a steel cantilever bridge over the Hooghly and was renamed Rabindra Setu in 1965, after Tagore, though it is still known as Howrah Bridge." },
+    { q: "Is Durga Puja a UNESCO heritage?", a: "Yes. Durga Puja in Kolkata was inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity in 2021." },
+  ],
+  sources: [
+    { name: "Victoria Memorial Hall", url: "https://victoriamemorial-cal.org/" },
+    { name: "UNESCO: Durga Puja in Kolkata", url: "https://ich.unesco.org/en/RL/durga-puja-in-kolkata-01503" },
+    { name: "Incredible India: Victoria Memorial", url: "https://incredibleindia.gov.in/en/west-bengal/kolkata/victoria-memorial" },
+    { name: "PIB: Esplanade to Howrah Maidan underwater Metro", url: "https://pib.gov.in/PressReleasePage.aspx?PRID=2011855" },
+    { name: "Wikipedia: Marble Palace (Kolkata)", url: "https://en.wikipedia.org/wiki/Marble_Palace_(Kolkata)" },
+  ],
+  destination: "kolkata",
+  tours: ["old-calcutta", "durga-puja-in-kolkata", "tagore-and-terracotta"],
+  journal: ["victoria-memorial-old-calcutta-guide", "hooghly-ferry-dakshineswar-belur-math-guide", "durga-puja-kolkata-2026-guide"],
+};
+
+export default guide;

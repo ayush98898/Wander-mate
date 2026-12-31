@@ -1,0 +1,283 @@
+import type { TravelGuide } from "@/lib/travel-guides";
+
+const guide: TravelGuide = {
+  slug: "udaipur",
+  name: "Udaipur",
+  altNames: ["City of Lakes"],
+  state: "Rajasthan",
+  published: "2026-12-20",
+  updated: "2026-12-20",
+  seo: {
+    title: "Udaipur Travel Guide: Best Time, Days, Lakes, Palaces",
+    description:
+      "Udaipur travel guide: best time to visit, how many days, the City Palace, a boat on Lake Pichola, Jag Mandir, Sajjangarh at sunset, Ranakpur and Kumbhalgarh.",
+    keywords: ["Udaipur travel guide", "places to visit in Udaipur", "best time to visit Udaipur", "Udaipur itinerary", "City of Lakes"],
+  },
+  answer:
+    "Udaipur, the City of Lakes in southern Rajasthan, was founded in 1559 by Maharana Udai Singh II of Mewar. Spend two to three days: the City Palace, a boat on Lake Pichola to Jag Mandir, the Jagdish Temple, Sajjangarh at sunset, and a day trip to Ranakpur and Kumbhalgarh. October to March is the best time. It is about 400 km from Jaipur.",
+  image: "/images/journal/udaipur-city-palace-aerial.jpg",
+  imageAlt: "Aerial view of Udaipur: the long cream and gold facade of the City Palace glowing in late sun beside Lake Pichola, with the dense white and coloured houses of the old city spreading to the hills and more of the lake beyond",
+  imagePosition: "50% 45%",
+  glance: [
+    { k: "State", v: "Rajasthan" },
+    { k: "Founded", v: "1559, by Maharana Udai Singh II" },
+    { k: "Best time", v: "October to March" },
+    { k: "Days needed", v: "Two to three" },
+    { k: "Airport", v: "Maharana Pratap Airport, Dabok, about 22 km from the city" },
+    { k: "Railway", v: "Udaipur City station" },
+    { k: "From Jaipur", v: "About 400 km" },
+  ],
+  highlights: [
+    "**A boat on Lake Pichola at sunset**, with the City Palace turning gold above the water",
+    "**The City Palace courtyards** in the morning, before the crowds",
+    "**Dharohar folk dances** in the courtyard of Bagore ki Haveli in the evening",
+    "**Sunset from Sajjangarh**, the Monsoon Palace on its hilltop",
+    "**The 1,444 carved pillars of Ranakpur**, no two alike",
+    "**The walls of Kumbhalgarh** snaking over the Aravalli hills",
+  ],
+  topPlaces: [
+    {
+      name: "City Palace",
+      kind: "Royal palace and museum",
+      line: "Rajasthan's largest palace complex, built over several centuries by the Maharanas of Mewar on the shore of Lake Pichola, with courtyards, mirror-work rooms and terraces over the water.",
+      time: "3 hours",
+      tip: "Opening time, about 9:30 AM",
+      image: "/images/journal/udaipur-city-palace-aerial.jpg",
+      imageAlt: "The City Palace of Udaipur above Lake Pichola, with the old city around it",
+    },
+    {
+      name: "Lake Pichola",
+      kind: "Lake · boat ride",
+      line: "The lake at the heart of the city, enlarged by Udai Singh II, with palaces, ghats and havelis along its shores. A boat ride shows the city as it was meant to be seen.",
+      time: "1 hour",
+      tip: "Late afternoon",
+      image: "/images/journal/udaipur-pichola-waterfront-dusk.jpg",
+      imageAlt: "Havelis and old buildings along the waterfront of Lake Pichola at dusk",
+    },
+    {
+      name: "Jag Mandir",
+      kind: "Island palace",
+      line: "A palace on an island in the south of Lake Pichola, begun around **1616** and completed under Maharana Jagat Singh I, reached by boat.",
+      time: "1 hour",
+      tip: "Combine with the boat ride",
+      image: "/images/journal/udaipur-jag-mandir.jpg",
+      imageAlt: "Jag Mandir, a low white palace with domed pavilions and palms on its island in Lake Pichola",
+    },
+    {
+      name: "Jagdish Temple",
+      kind: "Temple",
+      line: "A temple to Vishnu on a high terrace near the City Palace, completed in **1651** by Maharana Jagat Singh I and carved all over with figures.",
+      time: "45 minutes",
+      tip: "Dress modestly; shoes off",
+    },
+    {
+      name: "Bagore ki Haveli",
+      kind: "Haveli museum · evening dance",
+      line: "An 18th-century mansion on the waterfront at **Gangaur Ghat**, now a museum, with an evening programme of Rajasthani folk dance in its courtyard.",
+      time: "1 hour, plus the show",
+      tip: "Arrive early for a seat",
+    },
+    {
+      name: "Sajjangarh (Monsoon Palace)",
+      kind: "Hilltop palace · viewpoint",
+      line: "A palace built by Maharana **Sajjan Singh** in the late 19th century on a hill west of the city, with wide views over the lakes and the Aravallis.",
+      time: "1.5 hours",
+      tip: "Sunset",
+    },
+    {
+      name: "Fateh Sagar Lake",
+      kind: "Lake",
+      line: "The second great lake of the city, north of Pichola, with a promenade, boating and an island garden; lively in the evenings.",
+      time: "1 hour",
+    },
+    {
+      name: "Saheliyon ki Bari",
+      kind: "Garden",
+      line: "The Garden of the Maidens, with lawns, pools, marble pavilions and fountains, built for the women of the royal court.",
+      time: "45 minutes",
+    },
+    {
+      name: "Ranakpur Jain Temple",
+      kind: "Temple · day trip",
+      line: "A great marble Jain temple in the Aravalli hills, about **90 to 100 km** from Udaipur, with **1,444** carved pillars, no two of them alike.",
+      time: "Half a day",
+      tip: "Combine with Kumbhalgarh",
+    },
+    {
+      name: "Kumbhalgarh Fort",
+      kind: "Hill fort · UNESCO",
+      line: "A vast Mewar fort on a ridge of the Aravallis, about **80 to 90 km** north of Udaipur, with walls that run for kilometres over the hills. One of the Hill Forts of Rajasthan listed by UNESCO in **2013**.",
+      time: "3 hours",
+      tip: "A long day with Ranakpur",
+    },
+  ],
+  questions: [
+    {
+      q: "What is the best time to visit Udaipur?",
+      a: "October to March, when days are warm and evenings cool, and the lakes are usually full after the monsoon. April to June is very hot. July to September brings the monsoon, when the hills turn green. The Shilpgram craft festival is held in the last days of December, and Gangaur in March or April.",
+    },
+    {
+      q: "How many days do you need in Udaipur?",
+      a: "Two days cover the city: the City Palace, Lake Pichola and Jag Mandir, the Jagdish Temple and old city on one day, and Sajjangarh, Fateh Sagar and the gardens on the other. Add a third day for Ranakpur and Kumbhalgarh.",
+    },
+    {
+      q: "How do you reach Udaipur?",
+      a: "Maharana Pratap Airport at Dabok is about 22 km from the city, around 40 to 50 minutes by road, with flights from Delhi, Mumbai and other cities. Udaipur City is the main railway station. By road Udaipur is about 400 km from Jaipur, and it links well with Jodhpur via Ranakpur.",
+    },
+    {
+      q: "What are the top places to visit in Udaipur?",
+      a: "The **City Palace**, a boat on **Lake Pichola**, **Jag Mandir**, the **Jagdish Temple**, **Bagore ki Haveli** and its evening dances, **Sajjangarh** at sunset, **Fateh Sagar Lake**, **Saheliyon ki Bari**, and day trips to **Ranakpur** and **Kumbhalgarh**.",
+    },
+    {
+      q: "How do tickets work for the City Palace and the lake?",
+      a: "The City Palace Museum, run by the royal family's trust, has its own ticket, with extra tickets for some galleries such as the Crystal Gallery. Boat rides on Lake Pichola leave from jetties near the palace, with separate tickets and seasonal timings. Fees change, so check at the counters.",
+    },
+    {
+      q: "Where should you stay in Udaipur?",
+      a: "Stay near Lake Pichola for views and walking access: around Lal Ghat and Gangaur Ghat on the east shore, or across the water at Hanuman Ghat and Ambrai. Many old havelis are now hotels with rooftop terraces. The Lake Palace, on its island, is a luxury hotel open only to guests.",
+    },
+    {
+      q: "What food should you try in Udaipur?",
+      a: "Rajasthani dishes such as **dal baati churma**, **gatte ki sabzi** and **laal maas**, a Rajasthani thali, and sweets from the old city. Many rooftop restaurants face the lake; dinner at sunset is part of the Udaipur experience.",
+    },
+    {
+      q: "Why is Udaipur called the City of Lakes?",
+      a: "Because it is built around a chain of lakes, made and enlarged by the Maharanas of Mewar: Lake Pichola, Fateh Sagar and others. Palaces, ghats and temples line their shores.",
+    },
+    {
+      q: "Is Udaipur safe for tourists?",
+      a: "Yes, Udaipur is calm and generally safe. Take care on the steep, narrow lanes of the old city, where scooters move fast, and agree fares with auto-rickshaws before you set off.",
+    },
+  ],
+  body: [
+    {
+      t: "p",
+      text: "Late in the afternoon the boats push off from the jetty below the **City Palace**, and the noise of the old city falls away behind you. Out on **Lake Pichola** the water is still and green, a temple bell sounds from a ghat, and the long facade of the palace begins to turn from cream to gold. Ahead, two white palaces float on their islands, and as the sun drops behind the Aravalli hills the whole lake glows.",
+    },
+    {
+      t: "p",
+      text: "**Udaipur** is the gentlest of Rajasthan's great cities: smaller than Jaipur, greener than Jodhpur, built around water and hills. It was the capital of the Maharanas of Mewar, and it is still full of their palaces, temples and gardens. This guide covers the history, how to see it well, a two- or three-day plan, tickets, food and crafts, and when to go.",
+    },
+    { t: "h", text: "The capital of Mewar" },
+    {
+      t: "p",
+      text: "The rulers of **Mewar**, of the **Sisodia** clan, once ruled from the great fort of **Chittorgarh**. In **1559**, after years of war with the Mughals, Maharana **Udai Singh II** founded a new capital in a valley protected by the Aravalli hills, beside a lake he enlarged. His son **Maharana Pratap** fought the emperor Akbar and became Rajasthan's great hero of resistance. Over the following centuries the Maharanas built the City Palace piece by piece along the shore, raised the island palaces of **Jag Mandir** and, between **1743 and 1746**, **Jag Niwas**, now the Lake Palace hotel, and in **1651** the **Jagdish Temple**. The family's trust still looks after much of the City Palace today.",
+    },
+    {
+      t: "quote",
+      text: "In Udaipur the palaces were built to be seen from the water, and the water was made to hold them.",
+    },
+    { t: "h", text: "Seeing Udaipur well" },
+    {
+      t: "p",
+      text: "Udaipur is best on foot and by boat. The old city climbs from the east shore of Lake Pichola, with the City Palace at its head and the Jagdish Temple a few minutes' walk away; its lanes run down to ghats where people bathe and wash in the mornings. Do the palace early, when its courtyards are quiet, and take to the water in the late afternoon. In the evening, cross to the west shore of the lake for the view back to the old city and the palace lit up.",
+    },
+    { t: "h3", text: "The City Palace, slowly" },
+    {
+      t: "p",
+      text: "The City Palace is not one building but many, added by ruler after ruler over several centuries, and the route through it climbs and turns through courtyards, narrow stairs and galleries. Look for the inlaid glass and mirror-work of the private apartments, the miniature paintings of court life and hunts, and the upper terraces with their views over Lake Pichola to Jag Mandir and the hills. Allow at least two to three hours, and more if you like museums; it is worth hiring an audio guide or a guide at the gate to understand who built what.",
+    },
+    { t: "h3", text: "Beyond the city" },
+    {
+      t: "p",
+      text: "The two great day trips from Udaipur go north into the Aravallis. **Ranakpur**, built in the 15th century and dedicated to **Adinath**, the first Jain tirthankara, is a forest of white marble pillars and domes, its carving so fine that the marble looks almost like lace. **Kumbhalgarh**, raised by **Rana Kumbha** in the same century and said to be the birthplace of Maharana Pratap, is a fortress on a mountain, its walls running for kilometres along the ridges. Both are long drives on hill roads; leave early, and consider staying a night near Kumbhalgarh or going on to Jodhpur rather than returning.",
+    },
+    {
+      t: "img",
+      src: "/images/journal/udaipur-jag-mandir.jpg",
+      alt: "Jag Mandir in Lake Pichola, Udaipur: a long, low white palace with small domed pavilions and a line of palm trees on its island, in bright blue water, with green hills and scattered clouds behind",
+      caption: "Jag Mandir on its island in Lake Pichola, with the Aravalli hills behind.",
+      credit: "Pexels",
+    },
+    {
+      t: "tip",
+      kind: "local",
+      title: "The sunset boat",
+      text: "The boats from the City Palace jetty are busiest in the hour before sunset, and that is the time to be on the water. Buy your ticket earlier in the day if you can, and sit on the side facing the palace.",
+    },
+    { t: "h", text: "Udaipur in two or three days" },
+    {
+      t: "table",
+      caption: "A plan for Udaipur",
+      head: ["Day", "Morning", "Afternoon", "Evening"],
+      rows: [
+        ["1", "City Palace at opening", "Jagdish Temple and the old city lanes; boat on Lake Pichola to Jag Mandir", "Dharohar dances at Bagore ki Haveli"],
+        ["2", "Saheliyon ki Bari and Fateh Sagar", "A miniature painting workshop, or rest", "Sunset at Sajjangarh"],
+        ["3", "Drive to Kumbhalgarh", "Ranakpur Jain Temple", "Return to Udaipur, or go on to Jodhpur"],
+      ],
+    },
+    { t: "h", text: "Tickets and timings" },
+    {
+      t: "table",
+      caption: "Udaipur's main sights (fees and hours change; check locally)",
+      head: ["Sight", "Ticket", "Usual hours"],
+      rows: [
+        ["City Palace Museum", "Own ticket; extra for some galleries", "About 9:30 AM to 5:30 PM"],
+        ["Lake Pichola boat ride", "Separate ticket; sunset rides cost more", "Daytime, timings vary by season"],
+        ["Bagore ki Haveli", "Museum ticket; separate ticket for the evening dance", "Day; dance in the evening"],
+        ["Sajjangarh", "Entry and vehicle fees", "Day to sunset"],
+        ["Jagdish Temple", "Free", "Morning to evening; may close at midday"],
+        ["Ranakpur Jain Temple", "Fee for non-Jain visitors; camera fee", "Visiting hours for tourists are limited; check"],
+      ],
+    },
+    {
+      t: "tip",
+      kind: "know",
+      title: "Ranakpur's rules",
+      text: "Ranakpur is a working Jain temple with strict rules: cover your shoulders and legs, remove shoes and leather items, and keep to the visiting hours for tourists. Plan the day so you arrive within them.",
+    },
+    { t: "h", text: "Food, shopping and crafts" },
+    {
+      t: "p",
+      text: "Udaipur is known for **miniature painting** in the Mewar style, and small studios around the City Palace and the old city sell work and sometimes teach. Look too for silver jewellery, textiles, wooden toys and puppets. Eat Rajasthani food, **dal baati churma**, **gatte ki sabzi** and a thali, in the old city, and at least once dine on a rooftop above the lake.",
+    },
+    {
+      t: "tip",
+      kind: "avoid",
+      title: "The art school pitch",
+      text: "You may be invited into a painting 'school' or 'museum' that turns out to be a shop. There is nothing wrong with buying there, but take your time, compare prices, and ask to see the artist at work before paying for anything said to be old or hand-painted.",
+    },
+    {
+      t: "img",
+      src: "/images/journal/udaipur-lake-palace.jpg",
+      alt: "The Lake Palace in Udaipur, a long white palace of terraces, arches and small domes rising straight from the grey-blue water of Lake Pichola, with low hills behind under a cloudy, misty sky",
+      caption: "The Lake Palace, built between 1743 and 1746 as Jag Niwas, on a cloudy day.",
+      credit: "Pexels",
+    },
+    { t: "h", text: "When to go" },
+    {
+      t: "table",
+      caption: "Udaipur through the year",
+      head: ["Months", "Weather", "What's on"],
+      rows: [
+        ["October to November", "Warm days, pleasant evenings, lakes full", "Diwali"],
+        ["December to February", "Cool mornings, sunny days", "Shilpgram craft festival (about 21 to 30 December); Christmas and New Year crowds"],
+        ["March to April", "Warming up", "Holi; Gangaur, with processions to the lake"],
+        ["May to June", "Very hot", "Few visitors"],
+        ["July to September", "Monsoon, green hills", "Sajjangarh and the hills at their best"],
+      ],
+    },
+    { t: "h", text: "Udaipur with WanderMate" },
+    {
+      t: "p",
+      text: "We plan private journeys in [Rajasthan](/destinations/rajputana) on request. **Udaipur Lakes and Palaces** takes the city slowly, by boat and through its palaces, and **Rajputana in Private** links Udaipur with Jodhpur and Jaipur by way of Ranakpur. Read our [Jaipur travel guide](/travel-guides/jaipur) and our guides to [Amber Fort](/journal/amber-fort-jaipur-guide) and [the Pushkar Fair](/journal/pushkar-fair-2026-guide), and for the Mughal side of the north, our [Agra travel guide](/travel-guides/agra).",
+    },
+  ],
+  faqs: [
+    { q: "Can you visit the Lake Palace in Udaipur?", a: "The Lake Palace is a luxury hotel, and only guests and those with restaurant reservations can usually go there. You can see it well from a boat on Lake Pichola or from the City Palace." },
+    { q: "Is Udaipur worth visiting?", a: "Yes. It is one of the most beautiful and relaxed cities in India, with lakes, palaces, temples and easy day trips to Ranakpur and Kumbhalgarh." },
+    { q: "How far is Ranakpur from Udaipur?", a: "About 90 to 100 km, two to three hours by road through the Aravalli hills. It is often combined with Kumbhalgarh in a long day, or visited on the way to Jodhpur." },
+  ],
+  sources: [
+    { name: "Incredible India: Udaipur", url: "https://www.incredibleindia.gov.in/en/rajasthan/udaipur" },
+    { name: "Incredible India: City Palace, Udaipur", url: "https://www.incredibleindia.gov.in/en/rajasthan/udaipur/city-palace" },
+    { name: "Incredible India: Jagdish Temple", url: "https://www.incredibleindia.gov.in/en/rajasthan/udaipur/jagdish-temple" },
+    { name: "Incredible India: Ranakpur Jain Temple", url: "https://www.incredibleindia.gov.in/en/rajasthan/udaipur/must-visit-ranakpur-jain-temple" },
+    { name: "UNESCO: Hill Forts of Rajasthan", url: "https://whc.unesco.org/en/list/247" },
+  ],
+  destination: "rajputana",
+  tours: ["udaipur-lakes-and-palaces", "rajputana-in-private"],
+  journal: ["amber-fort-jaipur-guide", "pushkar-fair-2026-guide"],
+};
+
+export default guide;
