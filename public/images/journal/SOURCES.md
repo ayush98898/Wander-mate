@@ -479,3 +479,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | bengaluru-palace-arches.jpg | https://www.pexels.com/photo/11278773/ |
 | bengaluru-tipu-summer-palace.jpg | https://www.pexels.com/photo/15639641/ |
 | bengaluru-cubbon-park-gate.jpg | https://www.pexels.com/photo/19555932/ |
+| chefchaouen-sunset-spanish-mosque.jpg | https://www.pexels.com/photo/210478/ |
+| chefchaouen-blue-alley.jpg | https://www.pexels.com/photo/31661542/ |
+| chefchaouen-tiled-stairs.jpg | https://www.pexels.com/photo/5472522/ |
+| chefchaouen-rooftops-above.jpg | https://www.pexels.com/photo/18765302/ |

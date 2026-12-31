@@ -26,6 +26,7 @@ import g_buddha_last_journey_vaishali_kushinagar_lumbini_guide from "@/content/g
 import g_bukhara_travel_guide from "@/content/guides/bukhara-travel-guide";
 import g_buying_banarasi_silk_saree_varanasi from "@/content/guides/buying-banarasi-silk-saree-varanasi";
 import g_cappadocia_balloons_goreme_rock_churches_guide from "@/content/guides/cappadocia-balloons-goreme-rock-churches-guide";
+import g_chefchaouen_blue_city_morocco_guide from "@/content/guides/chefchaouen-blue-city-morocco-guide";
 import g_chhath_puja_varanasi_2026 from "@/content/guides/chhath-puja-varanasi-2026";
 import g_chiang_mai_temples_doi_suthep_guide from "@/content/guides/chiang-mai-temples-doi-suthep-guide";
 import g_chittorgarh_fort_vijay_stambh_guide from "@/content/guides/chittorgarh-fort-vijay-stambh-guide";
@@ -122,6 +123,7 @@ export const dailyPosts: Post[] = [
   g_bukhara_travel_guide,
   g_buying_banarasi_silk_saree_varanasi,
   g_cappadocia_balloons_goreme_rock_churches_guide,
+  g_chefchaouen_blue_city_morocco_guide,
   g_chhath_puja_varanasi_2026,
   g_chiang_mai_temples_doi_suthep_guide,
   g_chittorgarh_fort_vijay_stambh_guide,
