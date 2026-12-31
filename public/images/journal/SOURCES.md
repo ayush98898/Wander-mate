@@ -488,3 +488,7 @@ From Pexels, free for commercial use under the Pexels licence (https://www.pexel
 | chennai-marina-lighthouse.jpg | https://www.pexels.com/photo/31653799/ |
 | chennai-marina-fishing-boats.jpg | https://www.pexels.com/photo/8572300/ |
 | chennai-coast-aerial.jpg | https://www.pexels.com/photo/8572313/ |
+| panaji-immaculate-conception-church.jpg | https://www.pexels.com/photo/35333495/ |
+| fontainhas-painted-lane.jpg | https://www.pexels.com/photo/19346809/ |
+| fontainhas-blue-house.jpg | https://www.pexels.com/photo/19346817/ |
+| fontainhas-old-doorway.jpg | https://www.pexels.com/photo/19346794/ |
